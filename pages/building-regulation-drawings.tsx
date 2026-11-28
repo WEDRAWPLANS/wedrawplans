@@ -435,9 +435,12 @@ export default function BuildingRegulationDrawingsPage() {
                 >
                   Building Regulations
                 </Link>
+                <Link href="/commercial" className="hover:text-black">Commercial</Link>
+                <Link href="/case-studies" className="hover:text-black">Our Projects</Link>
                 <Link href="/areas" className="hover:text-black">
                   Areas We Cover
                 </Link>
+                <Link href="/price-guide" className="hover:text-black">Price Guide</Link>
               </div>
 
               <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
