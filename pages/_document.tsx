@@ -6,7 +6,9 @@ class MyDocument extends Document {
     return (
       <Html lang="en">
         <Head>
+          <link rel="icon" type="image/png" sizes="192x192" href="/wedrawplans-favicon.png" />
           <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+          <link rel="apple-touch-icon" href="/wedrawplans-favicon.png" />
           <script
             id="wedrawplans-business-schema"
             type="application/ld+json"
