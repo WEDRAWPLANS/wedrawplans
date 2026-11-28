@@ -175,13 +175,13 @@ export default function CaseStudiesHub({ indexable }: PageProps) {
           <div className="mx-auto max-w-7xl px-5 pb-12 pt-12 sm:px-8 sm:pb-16 sm:pt-16">
             <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#247b82]">WEDRAWPLANS · Selected projects</p>
             <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-[1.13] tracking-tight text-[#20373b] sm:text-5xl lg:text-[54px]">
-              Planning approvals &amp; project case studies
+              Planning Approvals &amp; Sample Case Studies
             </h1>
             <p className="mt-6 max-w-3xl text-[16px] leading-8 text-[#52666a]">
-              Explore architectural drawing projects across London and the surrounding areas. Each case study explains the proposed works, the planning route and the decision, helping you understand how we can assist with a similar property.
+              Explore a selection of our architectural drawing projects and successful planning approvals across London and the surrounding areas. View real examples of house extensions, loft conversions, garage conversions, new builds and other residential developments to see how we can assist with your own property.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="#browse-projects" className="rounded-full border border-[#86b5b9] bg-white px-6 py-3 text-sm font-semibold text-[#236c73] hover:bg-[#eef7f6]">Browse approved projects</Link>
+              <Link href="#browse-projects" className="rounded-full border border-[#86b5b9] bg-white px-6 py-3 text-sm font-semibold text-[#236c73] hover:bg-[#eef7f6]">Browse sample case studies</Link>
               <Link href={QUOTE} className="rounded-full bg-[#51aab8] px-6 py-3 text-sm font-semibold text-white hover:bg-[#318e9c]">Get your fixed-fee quote</Link>
               <Link href="/areas" className="inline-flex items-center text-[13px] font-semibold text-[#236c73] underline-offset-4 hover:underline">Find drawing services in your borough →</Link>
             </div>
