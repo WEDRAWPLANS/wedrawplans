@@ -4,7 +4,7 @@ import WhatsAppIcon from "./WhatsAppIcon";
 
 const PHONE_DISPLAY = "020 3654 8508";
 const PHONE_LINK = "tel:+442036548508";
-const WHATSAPP_LINK = "https://wa.me/442036548508?text=Hello%20WEDRAWPLANS%2C%20I%20would%20like%20a%20fixed-fee%20quote%20for%20architectural%20drawings";
+const WHATSAPP_LINK = "https://wa.me/442036548508?text=Hi%20WEDRAWPLANS%2C%20my%20postcode%20is%20%5B%20%5D%20and%20I%20would%20like%20a%20fixed-fee%20quote%20for%20%5B%20%5D";
 const GOOGLE_PROFILE = "https://share.google/D3KId64vHtHSKPALr";
 const QUOTE = "/get-drawings-quote";
 
@@ -53,7 +53,10 @@ export function CaseStudyHeader() {
             <Link href="/loft-conversion-plans" className="hover:text-black">Loft Drawings</Link>
             <Link href="/new-build-plans" className="hover:text-black">New Build Drawings</Link>
             <Link href="/building-regulation-drawings" className="hover:text-black">Building Regulations</Link>
+            <Link href="/commercial" className="hover:text-black">Commercial</Link>
+            <Link href="/case-studies" className="hover:text-black">Our Projects</Link>
             <Link href="/areas" className="hover:text-black">Areas We Cover</Link>
+            <Link href="/price-guide" className="hover:text-black">Price Guide</Link>
           </nav>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <a href={PHONE_LINK} className="inline-flex items-center gap-2 rounded-full bg-[#20243b] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#161a2f]">
@@ -151,6 +154,9 @@ export function CaseStudyFooter() {
               <Link href="/case-studies" className="hover:text-white">Planning Approvals &amp; Projects</Link>
               <Link href="/new-build-plans" className="hover:text-white">New Build</Link>
               <Link href="/commercial" className="hover:text-white">Commercial</Link>
+              <Link href="/price-guide" className="hover:text-white">Price Guide</Link>
+              <Link href="/#contact" className="hover:text-white">Contact</Link>
+              <Link href="/verified-planning-approvals" className="hover:text-white">Verified Planning Approvals</Link>
             </nav>
             <div className="mt-6 text-[11px] text-white/45">Copyright {new Date().getFullYear()} WEDRAWPLANS. All rights reserved.</div>
           </div>
