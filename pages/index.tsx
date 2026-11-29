@@ -1,3 +1,5 @@
+import {CoreConversion,CoreProofBar,CoreServiceSchema,CoreFaq} from "../components/CoreConversion";
+import QuoteSteps from "../components/QuoteSteps";
 import GrangeRoadPromo from "../components/GrangeRoadPromo";
 import IntentAreaDirectory from "../components/IntentAreaDirectory";
 import BarnetCombinedExtensionPromo from "../components/BarnetCombinedExtensionPromo";
@@ -633,16 +635,23 @@ export default function IndexPage() {
       const footer = document.querySelector("footer");
       const formIsPast = Boolean(form && form.getBoundingClientRect().bottom < 0);
       const footerIsVisible = Boolean(footer && footer.getBoundingClientRect().top < window.innerHeight);
-      setShowFloatingQuote(formIsPast && !footerIsVisible);
+      const active = document.activeElement;
+      const editing = active instanceof HTMLElement && Boolean(active.closest("form"));
+      const visibleForm = Array.from(document.querySelectorAll("form")).some(f=>{const r=f.getBoundingClientRect();return r.width>0&&r.height>0&&r.top<window.innerHeight&&r.bottom>0;});
+      setShowFloatingQuote(formIsPast && !footerIsVisible && !editing && !visibleForm);
     };
 
     updateFloatingQuote();
     window.addEventListener("scroll", updateFloatingQuote, { passive: true });
     window.addEventListener("resize", updateFloatingQuote);
+    document.addEventListener("focusin", updateFloatingQuote);
+    document.addEventListener("focusout", updateFloatingQuote);
 
     return () => {
       window.removeEventListener("scroll", updateFloatingQuote);
       window.removeEventListener("resize", updateFloatingQuote);
+      document.removeEventListener("focusin", updateFloatingQuote);
+      document.removeEventListener("focusout", updateFloatingQuote);
     };
   }, []);
 
@@ -780,7 +789,7 @@ export default function IndexPage() {
       heroStartTimeRef.current = Date.now();
     }
 
-    // One visible form and one submission step; no extra click to reveal fields.
+    // Final submission uses the unchanged existing handler.
     await submitLead("homepage_hero");
   }
 
@@ -807,10 +816,10 @@ export default function IndexPage() {
   return (
     <>
       <Head>
-        <title>London Planning & Extension Drawings | Fixed Fees | WEDRAWPLANS</title>
+        <title>Architectural Drawings London | Planning From £750 | WEDRAWPLANS</title>
         <meta
           name="description"
-          content="Fixed-fee planning, extension and loft drawings across London. Clear quotes, fast survey booking and help with council applications. Enquire today."
+          content="London and M25 extension, loft and architectural planning drawings from £750 for qualifying schemes. Explore recorded council decisions and get a written fixed-fee quote."
         />
         <meta
           name="keywords"
@@ -819,10 +828,10 @@ export default function IndexPage() {
         <link rel="canonical" href="https://www.wedrawplans.co.uk/" />
         <meta name="robots" content="index,follow,max-image-preview:large" />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="London Planning & Extension Drawings | Fixed Fees | WEDRAWPLANS" />
+        <meta property="og:title" content="Architectural Drawings London | Planning From £750 | WEDRAWPLANS" />
         <meta
           property="og:description"
-          content="WEDRAWPLANS helps London homeowners with professional extension and loft drawings, clear fixed-fee quotes, planning applications and Building Regulations support."
+          content="London and M25 extension, loft and architectural planning drawings from £750 for qualifying schemes. Explore recorded council decisions and get a written fixed-fee quote."
         />
         <meta property="og:url" content="https://www.wedrawplans.co.uk/" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -832,6 +841,7 @@ export default function IndexPage() {
           rel="stylesheet"
         />
       </Head>
+      <CoreServiceSchema kind="home"/>
 
       <div className="min-h-screen bg-[#f8f4f0] pb-24 text-slate-900 lg:pb-0">
         <header className="sticky top-0 z-[60] border-b border-slate-200 bg-[#fdf8f3]/95 backdrop-blur">
@@ -1165,6 +1175,7 @@ export default function IndexPage() {
           </div>
         )}
 
+        <CoreProofBar kind="home" anchor="#home-quote"/>
         <section className="wdp-home-hero border-b border-slate-200 bg-[#fdf8f3] pt-6 lg:pt-10">
           <div className="wdp-home-hero-inner mx-auto max-w-6xl px-4 pb-8 lg:px-6 lg:pb-12">
             <div className="wdp-home-hero-grid grid gap-6 lg:grid-cols-[1.02fr_0.98fr] lg:items-start lg:gap-10">
@@ -1259,8 +1270,25 @@ export default function IndexPage() {
 
                     <form id="home-quote" ref={heroFormRef} onSubmit={handleHeroSubmit} className="wdp-home-quote-form mx-auto mt-3 w-full min-w-0 max-w-[520px] scroll-mt-28">
                       <input type="text" name="company" autoComplete="off" tabIndex={-1} className="hidden" />
-                      <div className="wdp-home-quote-fields space-y-3">
-                        <div className="space-y-1.5">
+                      <div className="wdp-home-quote-fields space-y-3"><QuoteSteps first={<><div className="space-y-1.5"><label htmlFor="home-project-type" className="block text-left text-xs font-semibold">What would you like to build?</label><select id="home-project-type" name="service" value={heroService} required onFocus={()=>trackHeroFormStart("project_type")} onChange={e=>{setHeroService(e.target.value);trackHeroServiceSelect(e.target.value);}} className="h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base"><option value="">Choose project type</option><option value="House extension drawings">Rear / side extension</option><option value="Loft conversion drawings">Loft conversion</option><option value="Building regulation drawings">Building Regulations</option><option value="Property conversion drawings">Flat conversion / new build</option><option value="Homeowner project enquiry">Other / not sure</option></select></div><div className="space-y-1.5">
+                          <label htmlFor="home-postcode" className="block text-left text-[12px] font-semibold text-[#203e4a]">Property postcode</label>
+                          <input
+                            id="home-postcode"
+                            ref={heroPostcodeRef}
+                            name="postcode"
+                            autoComplete="postal-code"
+                            required
+                            value={heroPostcode}
+                            onChange={(e) => setHeroPostcode(e.target.value)}
+                            onFocus={() => trackHeroFormStart("postcode")}
+                            placeholder="e.g. NW7 — complete full postcode before sending"
+                            className="h-12 w-full min-w-0 rounded-[12px] border border-slate-200 bg-white px-3.5 text-[16px] text-slate-800 outline-none transition focus:border-[#64b7c4]"
+                          />
+                          {postcodeIntel.coverageLabel ? (
+                            <p className="text-left text-[12px] font-medium text-[#2f7f4f]">✓ {postcodeIntel.coverageLabel}</p>
+                          ) : null}
+                        </div>
+                        </>} second={<><div className="space-y-1.5">
                           <label htmlFor="home-project-brief" className="block text-left text-[12px] font-semibold text-[#203e4a]">
                             What would you like to build or change?
                           </label>
@@ -1275,24 +1303,6 @@ export default function IndexPage() {
                             placeholder="Briefly describe your project..."
                             className="min-h-[76px] w-full min-w-0 resize-y rounded-[14px] border border-slate-200 bg-white px-3.5 py-3 text-[16px] leading-6 text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-[#64b7c4]"
                           />
-                        </div>
-                        <div className="space-y-1.5">
-                          <label htmlFor="home-postcode" className="block text-left text-[12px] font-semibold text-[#203e4a]">Property postcode</label>
-                          <input
-                            id="home-postcode"
-                            ref={heroPostcodeRef}
-                            name="postcode"
-                            autoComplete="postal-code"
-                            required
-                            value={heroPostcode}
-                            onChange={(e) => setHeroPostcode(e.target.value)}
-                            onFocus={() => trackHeroFormStart("postcode")}
-                            placeholder="e.g. NW7 3AA"
-                            className="h-12 w-full min-w-0 rounded-[12px] border border-slate-200 bg-white px-3.5 text-[16px] text-slate-800 outline-none transition focus:border-[#64b7c4]"
-                          />
-                          {postcodeIntel.coverageLabel ? (
-                            <p className="text-left text-[12px] font-medium text-[#2f7f4f]">✓ {postcodeIntel.coverageLabel}</p>
-                          ) : null}
                         </div>
                         <div className="space-y-1.5">
                           <label htmlFor="home-contact-name" className="block text-left text-[12px] font-semibold text-[#203e4a]">Your name</label>
@@ -1357,8 +1367,7 @@ export default function IndexPage() {
                             Use the detailed quote form
                           </Link>
                         </p>
-                      </div>
-                    </form>
+                      </>}/></div></form>
 
                     <div className="mt-4 hidden flex-wrap justify-center gap-2 sm:flex">
                       <div className="rounded-full border border-[#d7e8ee] bg-white px-3 py-1 text-[11px] font-medium text-slate-700">
@@ -1407,6 +1416,7 @@ export default function IndexPage() {
           </div>
         </section>
 
+        <CoreConversion kind="home" anchor="#home-quote"/>
         <section className="border-b border-slate-200 bg-white py-4">
           <div className="mx-auto max-w-6xl px-4 lg:px-6">
             <div className="grid gap-3 text-center md:grid-cols-3 md:text-left">
@@ -1416,7 +1426,7 @@ export default function IndexPage() {
               />
               <TrustStripItem
                 title="Fast response"
-                body="Quick quotes, rapid contact and initial survey availability within 48 hours."
+                body="Quick quotes, rapid contact and survey booking subject to availability."
               />
               <TrustStripItem
                 title="Built for approvals"
@@ -1866,6 +1876,7 @@ export default function IndexPage() {
         <HomeGoogleReviews googleProfileUrl={GOOGLE_BUSINESS_PROFILE_LINK} googleReviewsUrl="https://search.google.com/local/reviews?placeid=ChIJ1YtyjfQXdkgR8A8NeJLecA8" />
 
         <IntentAreaDirectory context="home" />
+        <CoreFaq kind="home"/>
         <footer className="border-t border-[#2a3050] bg-[#20243b]">
           <div className="mx-auto max-w-6xl px-4 py-10 lg:px-6">
             <div className="flex flex-col items-center text-center">
