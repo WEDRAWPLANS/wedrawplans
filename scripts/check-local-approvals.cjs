@@ -153,7 +153,8 @@ if(process.argv.includes("--check-built")){
 const corePages=[["/","home-quote","index"],["/extension-plans","extension-quote","extension-plans"],["/loft-conversion-plans","loft-quote","loft-conversion-plans"],["/building-regulation-drawings","quote-form","building-regulation-drawings"],["/new-build-plans","new-build-quote","new-build-plans"]];
 for(const [route,anchor,file] of corePages){
  const source=fs.readFileSync(path.join(root,"pages",file+".tsx"),"utf8");
- assert(source.includes("<CoreProofBar")&&source.includes("<CoreConversion")&&source.includes("<CoreFaq")&&source.includes("<CoreServiceSchema")&&source.includes("<QuoteSteps"),"Missing conversion integration "+route);
+ if(route==="/"){assert(!source.includes("<CoreProofBar")&&!source.includes("<QuoteSteps")&&source.includes("onSubmit={handleHeroSubmit}"),"Original homepage not restored");}
+ else assert(source.includes("<CoreProofBar")&&source.includes("<CoreConversion")&&source.includes("<CoreFaq")&&source.includes("<CoreServiceSchema")&&source.includes("<QuoteSteps"),"Missing conversion integration "+route);
  assert(source.includes('id="'+anchor+'"'),"Missing existing form anchor "+route);
  assert(!source.includes(forbiddenBrand),"Incorrect brand "+route);
 }
@@ -180,6 +181,11 @@ if(process.argv.includes("--check-built")){
   const orgs=nodes.filter(n=>[n["@type"]].flat().some(t=>["Organization","LocalBusiness","ProfessionalService","HomeAndConstructionBusiness","Corporation"].includes(t))||n["@id"]===orgId);
   assert.equal(orgs.length,1,"Duplicate or missing core organisation "+route);
   assert.equal(orgs[0]["@id"],orgId);
+  if(route==="/"){
+   assert(html.includes('id="home-quote"')&&html.includes('id="home-contact-email"')&&html.includes('id="home-contact-phone"')&&html.includes('id="home-postcode"'),"Restored homepage enquiry fields missing");
+   assert(!html.includes('data-quote-steps="true"')&&!html.includes('aria-label="Planning evidence and homeowner journey"'),"Unwanted homepage conversion block returned");
+   console.log("Restored homepage checks passed: canonical, sitemap, organisation, original enquiry fields, no unwanted proof strip.");
+  }else{
   const svcs=nodes.filter(n=>n["@type"]==="Service");
   assert.equal(svcs.length,1,"Duplicate or missing service "+route);
   assert.equal(svcs[0]["@id"],canonical+"#service");
@@ -197,6 +203,7 @@ if(process.argv.includes("--check-built")){
   if(route!=="/")assert.equal(nodes.filter(n=>n["@type"]==="BreadcrumbList").length,1,"Missing or duplicate service breadcrumb "+route);
   assert(html.includes('id="'+anchor+'"')&&html.includes('data-quote-steps="true"'),"Missing staged enquiry "+route);
   assert(html.includes('id="core-conversion"')&&html.includes("recorded London council decisions"),"Missing proof / packages "+route);
+  }
   for(const tag of html.matchAll(/<title[^>]*>([\s\S]*?)<\/title>|<meta\b[^>]*\b(?:name|property)="(?:description|og:title|og:description)"[^>]*>/gi))scanText(tag[1]||tag[0],route+" metadata");
   const linked=[...html.matchAll(/href="(\/areas\/[a-z0-9-]+(?:\/[a-z0-9-]+)?|\/case-studies\/[a-z0-9-]+|\/extension-plans|\/loft-conversion-plans|\/building-regulation-drawings|\/new-build-plans)"/g)].map(m=>m[1]);
   // Validate all directly linked local and case-study destinations on the five pages.
@@ -209,5 +216,5 @@ if(process.argv.includes("--check-built")){
     assert(fs.existsSync(path.join(output,link.slice(1)+".html"))||fs.existsSync(path.join(output,link.slice(1)+".js")),"Unknown internal local/project link "+route+" -> "+link);
   }
  }
- console.log("Core conversion checks passed: 5/5 pages, 48 total local/core URLs, canonical tags, single organisation and service nodes, unique visible FAQ schema, staged enquiry anchors and selected internal links.");
+ console.log("Core conversion checks passed: 5/5 pages, 48 total local/core URLs; restored homepage checks and four service-page conversion/schema checks, canonical tags and selected internal links.");
 }
