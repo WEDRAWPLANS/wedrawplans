@@ -1,3 +1,5 @@
+import {CoreConversion,CoreProofBar,CoreServiceSchema,CoreFaq} from "../components/CoreConversion";
+import QuoteSteps from "../components/QuoteSteps";
 import HomeownerServiceJourney from "../components/HomeownerServiceJourney";
 import { businessReference } from "../data/businessSchema";
 import BuildingRegProofShowcase from "../components/BuildingRegProofShowcase";
@@ -21,9 +23,9 @@ const PHONE_TEL = "+442036548508";
 const EMAIL = "info@wedrawplans.com";
 const PAGE_URL = "https://www.wedrawplans.co.uk/building-regulation-drawings";
 const PAGE_TITLE =
-  "Fixed-Fee Building Regulation Drawings London | WEDRAWPLANS";
+  "Building Regulations Drawings London | Fixed Fees | WEDRAWPLANS";
 const PAGE_DESCRIPTION =
-  "Building Regulation and Building Control drawing packs for London extensions, lofts and conversions. Clear fixed-fee quotes, technical details and structural coordination.";
+  "Technical drawings for London and M25 extensions, lofts and conversions. See real project examples, construction details and separately scoped structural coordination.";
 const HERO_IMAGE = "/images/case-studies/cranbourne-drive-hoddesdon-combined/bc-3d-views.webp";
 const SECOND_IMAGE = "/images/building-regulations-detail.jpg";
 const LOGO_IMAGE = "/images/wedrawplans-logo.png";
@@ -390,15 +392,10 @@ export default function BuildingRegulationDrawingsPage() {
         <meta name="twitter:description" content={PAGE_DESCRIPTION} />
         <meta name="twitter:image" content={HERO_IMAGE} />
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
+        
+        
       </Head>
+      <CoreServiceSchema kind="building"/>
 
       <div className="min-h-screen bg-[#f8f4f0] text-slate-900">
         <header className="sticky top-0 z-[60] border-b border-slate-200 bg-[#fdf8f3]/95 backdrop-blur">
@@ -477,6 +474,7 @@ export default function BuildingRegulationDrawingsPage() {
         </header>
 
         <main>
+        <CoreProofBar kind="building" anchor="#quote-form"/>
           <section className="border-b border-slate-200 bg-gradient-to-br from-[#eaf4f6] via-[#f7fafb] to-white">
             <div className="mx-auto max-w-6xl px-4 py-8 lg:px-6 lg:py-10">
               <div className="grid gap-8 lg:grid-cols-[1.04fr,0.96fr] lg:items-start">
@@ -486,9 +484,7 @@ export default function BuildingRegulationDrawingsPage() {
                       Building Control technical drawing packs
                     </p>
 
-                    <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight text-[#173c4c] sm:text-[42px]">
-                      Building Regulations Drawings in London — Ready for the Next Stage
-                    </h1>
+                    <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight text-[#173c4c] sm:text-[42px]">Building Regulations Drawings in London &amp; M25</h1>
 
                     <p className="mt-3 text-[13px] font-semibold tracking-[0.08em] text-slate-800">
                       Extensions • Loft conversions • New homes • Building Control technical packs
@@ -625,6 +621,57 @@ export default function BuildingRegulationDrawingsPage() {
                     </p>
 
                     <form className="mt-6 space-y-4" onSubmit={handleSubmit} onFocusCapture={(e) => { if (e.currentTarget.dataset.wdpStarted) return; e.currentTarget.dataset.wdpStarted = "1"; trackEvent("form_start", { form_name: "building_regulations_quote", page_path: "/building-regulation-drawings" }); }}>
+<QuoteSteps first={<>
+<div>
+                        <label
+                          htmlFor="postcode"
+                          className="mb-2 block text-sm font-medium text-slate-900"
+                        >
+                          Site postcode
+                        </label>
+                        <input
+                          id="postcode" required
+                          type="text"
+                          value={form.postcode}
+                          onChange={(e) =>
+                            setForm((prev) => ({ ...prev, postcode: e.target.value }))
+                          }
+                          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-slate-500"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="projectType"
+                          className="mb-2 block text-sm font-medium text-slate-900"
+                        >
+                          Project type
+                        </label>
+                        <select
+                          id="projectType"
+                          value={form.projectType}
+                          onChange={(e) =>
+                            setForm((prev) => ({
+                              ...prev,
+                              projectType: e.target.value,
+                            }))
+                          }
+                          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-slate-500"
+                        >
+                          <option>Building Regulation Drawings</option>
+                          <option>Extension Building Regulation Drawings</option>
+                          <option>Loft Conversion Building Regulation Drawings</option>
+                          <option>New Build Building Regulation Drawings</option>
+                          <option>Conversion Building Regulation Drawings</option>
+                          <option>Commercial Building Regulation Drawings</option>
+                          <option>Structural Coordination Package</option>
+                          <option>New Flats / Residential Building Technical Drawings</option>
+                          <option>Higher-Risk / Specialist Residential Technical Enquiry</option>
+                        </select>
+                      </div>
+
+                      
+</>} second={<>
                       <div>
                         <label
                           htmlFor="name"
@@ -691,54 +738,6 @@ export default function BuildingRegulationDrawingsPage() {
 
                       <div>
                         <label
-                          htmlFor="postcode"
-                          className="mb-2 block text-sm font-medium text-slate-900"
-                        >
-                          Site postcode
-                        </label>
-                        <input
-                          id="postcode"
-                          type="text"
-                          value={form.postcode}
-                          onChange={(e) =>
-                            setForm((prev) => ({ ...prev, postcode: e.target.value }))
-                          }
-                          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-slate-500"
-                        />
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="projectType"
-                          className="mb-2 block text-sm font-medium text-slate-900"
-                        >
-                          Project type
-                        </label>
-                        <select
-                          id="projectType"
-                          value={form.projectType}
-                          onChange={(e) =>
-                            setForm((prev) => ({
-                              ...prev,
-                              projectType: e.target.value,
-                            }))
-                          }
-                          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-slate-500"
-                        >
-                          <option>Building Regulation Drawings</option>
-                          <option>Extension Building Regulation Drawings</option>
-                          <option>Loft Conversion Building Regulation Drawings</option>
-                          <option>New Build Building Regulation Drawings</option>
-                          <option>Conversion Building Regulation Drawings</option>
-                          <option>Commercial Building Regulation Drawings</option>
-                          <option>Structural Coordination Package</option>
-                          <option>New Flats / Residential Building Technical Drawings</option>
-                          <option>Higher-Risk / Specialist Residential Technical Enquiry</option>
-                        </select>
-                      </div>
-
-                      <div>
-                        <label
                           htmlFor="message"
                           className="mb-2 block text-sm font-medium text-slate-900"
                         >
@@ -792,7 +791,9 @@ export default function BuildingRegulationDrawingsPage() {
                         Planning and Building Control approvals are separate; structural calculations are
                         included only when agreed in the written fee scope.
                       </p>
-                    </form>
+                    
+</>}/>
+</form>
                   </aside>
 
                   <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-md">
@@ -816,6 +817,7 @@ export default function BuildingRegulationDrawingsPage() {
               </div>
             </div>
           </section>
+        <CoreConversion kind="building" anchor="#quote-form"/>
         <HomeownerServiceJourney current="building" quoteAnchor="#quote-form" />
 
           <BuildingRegProofShowcase />
@@ -1145,41 +1147,7 @@ export default function BuildingRegulationDrawingsPage() {
             </div>
           </section>
 
-          <section className="border-b border-slate-200 bg-white py-12">
-            <div className="mx-auto max-w-6xl px-4 lg:px-6">
-              <div className="max-w-3xl">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-red-700">
-                  Building Regulation drawing questions
-                </p>
-                <h2 className="mt-2 text-[24px] font-black leading-tight tracking-tight text-slate-950 sm:text-[32px]">
-                  Frequently asked questions
-                </h2>
-              </div>
-
-              <div className="mt-8 grid gap-4">
-                <FaqItem
-                  question="Do I need planning approval before Building Regulation drawings?"
-                  answer="In many cases, the planning route comes first where permission or lawful development confirmation is required. Once the planning position is clear, the technical package can be prepared for Building Control and construction. Some internal alterations may not need planning but can still need Building Regulation approval."
-                />
-                <FaqItem
-                  question="Can you prepare Building Regulation drawings if another designer prepared the planning drawings?"
-                  answer="Yes. We can review the approved planning drawings or existing design information and prepare a separate technical package, subject to the quality and level of information available."
-                />
-                <FaqItem
-                  question="Are Building Regulation drawings useful for builders?"
-                  answer="Yes. A good technical pack should support both Building Control review and construction pricing. It gives builders clearer information on build ups, structure, sections, junctions and key details."
-                />
-                <FaqItem
-                  question="Can you coordinate with a structural engineer?"
-                  answer="Yes. Many projects require structural calculations, beams, padstones and structural notes. We can coordinate the architectural technical drawings with structural engineer information where required."
-                />
-                <FaqItem
-                  question="How quickly can you start?"
-                  answer="We can usually review the project quickly and arrange an initial survey within 48 hours in many cases, subject to access and availability. The drawing programme depends on the project size and information available."
-                />
-              </div>
-            </div>
-          </section>
+          <CoreFaq kind="building"/>
 
           <section className="border-b border-slate-200 bg-[#f8f4f0] py-12">
             <div className="mx-auto max-w-6xl px-4 lg:px-6">
