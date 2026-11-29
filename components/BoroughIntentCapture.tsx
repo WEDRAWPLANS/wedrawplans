@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { boroughIntent } from "../data/boroughIntent";
 import { BOROUGH_QUOTE_ANCHOR, hasLondonBoroughQuote } from "../data/londonAreas";
+import LocalApprovalEvidence from "./LocalApprovalEvidence";
 import { caseStudyBySlug } from "../data/caseStudies";
 
 type Props = { slug: string };
@@ -48,7 +49,7 @@ export default function BoroughIntentCapture({ slug }: Props) {
             </article>
           ))}
         </div>
-        {evidence.length > 0 ? (
+        {hasLocalQuote ? <LocalApprovalEvidence slug={slug} /> : evidence.length > 0 ? (
           <div className="mt-8 rounded-xl border border-teal-200 bg-white p-5">
             <h3 className="text-lg font-semibold text-[#173e46]">Approved WEDRAWPLANS work in {info.name}</h3>
             <p className="mt-1 text-sm leading-6 text-slate-700">
