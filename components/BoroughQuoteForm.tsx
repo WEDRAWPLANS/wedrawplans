@@ -58,7 +58,7 @@ export default function BoroughQuoteForm({ boroughName, formId, outwardPostcode 
           <label htmlFor={formId + "-postcode"} className={fieldLabel}>
             Property postcode <span className="text-[#b64740]">*</span>
           </label>
-          <input id={formId + "-postcode"} name="postcode" required autoComplete="postal-code" defaultValue={outwardPostcode || ""}
+          <input id={formId + "-postcode"} name="postcode" required autoComplete="postal-code" defaultValue={outwardPostcode || ""} pattern={outwardPostcode ? "[A-Za-z]{1,2}[0-9][A-Za-z0-9]?\\s*[0-9][A-Za-z]{2}" : undefined} title={outwardPostcode ? "Enter the full property postcode" : undefined}
             inputMode="text" autoCapitalize="characters" spellCheck={false} placeholder={outwardPostcode ? outwardPostcode + " — enter full postcode" : "e.g. SW1A 1AA"} className={control} />
           {outwardPostcode && <p className="mt-1 text-xs text-slate-600">Please complete your full property postcode; edit the district if necessary.</p>}
         </div>
