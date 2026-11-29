@@ -68,6 +68,10 @@ const historic: Row[] = [
 // Dates below appear in the current case-study data. Incomplete or multi-decision
 // records are intentionally not counted until the individual dates are confirmed.
 const existing: Row[] = [
+  ["barnet","Mill Hill","NW7","Sunbury Avenue","20/3400/HSE","2020-10-12",H,"Permission granted","Single-storey rear extension replacing the earlier kitchen"],
+  ["barnet","Mill Hill","NW7","Sunbury Avenue","20/5459/HSE","2021-01-28",H,"Permission granted","Two-storey rear extension"],
+  ["barnet","Mill Hill","NW7","Sunbury Avenue","20/5460/HSE","2021-03-08",H,"Permission granted","Two-storey side extension"],
+  ["barnet","Mill Hill","NW7","Sunbury Avenue","21/2335/HSE","2021-08-17",H,"Permission granted","Two-storey side extension following demolition of garage"],
   ["camden","Swiss Cottage","NW3","Hornby Close","2026/1634/P","2026-06-11",H,"Permission granted","Garage conversion to habitable accommodation with glazed front window"],
   ["wandsworth","Furzedown","SW16","Pendle Road","PA2026/0478/CLP","2026-11-25",L,"Certificate granted (proposed)","Rear dormer and three front rooflights"],
   ["barnet","Finchley","N3","Regents Park Road","23/2690/191","2023-08-08",L,"Certificate granted (existing use)","Existing self-contained ground-floor dwelling in mixed-use property"],
@@ -89,7 +93,7 @@ const galleryRefs = new Set(["16/2012/192","2026/1634/P","PA2026/0478/CLP","23/2
 const toSlug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const makeApproval = (row: Row, evidenceSource: Approval["evidenceSource"]): Approval => {
   const [boroughSlug,district,outwardPostcode,street,applicationRef,decisionDate,applicationType,outcome,summary,conservationArea] = row;
-  const item = caseStudies.find(c => c.approved && c.relatedArea === "/areas/" + boroughSlug && c.authority === authorities[boroughSlug] && c.reference === applicationRef);
+  const item = caseStudies.find(c => c.approved && c.relatedArea === "/areas/" + boroughSlug && c.authority === authorities[boroughSlug] && (c.reference === applicationRef || c.decisions?.some(d => d.reference === applicationRef)));
   const slug = item?.slug || toSlug(street + "-" + district + "-" + applicationRef);
   return { id: boroughSlug + ":" + applicationRef, slug, boroughSlug, boroughName: authorities[boroughSlug], district, outwardPostcode, street, applicationRef, decisionDate, applicationType, outcome, summary, conservationArea, hasFullDrawingsGallery: !!item && galleryRefs.has(applicationRef), existingCaseStudySlug: item?.slug, councilUrl: (boroughSlug === "barnet" ? BARNET_COUNCIL_DOCUMENTS[applicationRef] : undefined) || item?.councilApplicationUrl || councilSearch[boroughSlug] || "", evidenceSource };
 };
