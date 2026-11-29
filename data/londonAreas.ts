@@ -84,10 +84,9 @@ const targetedAreaMetadata: Partial<Record<LondonAreaName, { title: string; desc
 
 export function getLondonAreaMetadata(areaName: LondonAreaName) {
   const targeted = targetedAreaMetadata[areaName];
-  if (targeted) return targeted;
-  const location = searchAreaNames[areaName] ?? areaName;
   return {
-    title: `Architectural Drawings in ${location} | Extension, Loft & Planning Plans | WEDRAWPLANS`,
-    description: `Fixed-fee architectural drawings in ${location} for house extensions, loft conversions, flats & building regulations. Fast local site surveys within 48 hours and full council planning submission. Call 020 3654 8508.`,
+    title: `Architectural Drawings ${areaName} | Planning & Building Regs — WEDRAWPLANS`,
+    description: targeted?.description || `Architectural drawings, planning application support and Building Regulations drawings across ${areaName}. Property-specific guidance and written fixed-fee quotations. Call 020 3654 8508.`,
   };
 }
+export const boroughHubHeading = (areaName: string) => "Architectural Drawings & Planning Applications in " + areaName;
