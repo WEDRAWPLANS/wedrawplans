@@ -146,7 +146,7 @@ export default function EalingAreaPage() {
                 </p>
 
                 <h1 className="mt-2 max-w-xl text-[27px] font-bold leading-[1.16] tracking-tight text-[#172b39] sm:text-[34px]">
-                  House Extension & Loft Conversion Plans in Ealing
+                  Architectural Drawings &amp; Planning Applications in Ealing
                 </h1>
 
                 <div className="mt-5 overflow-hidden rounded-2xl border border-[#cbded9] bg-white shadow-[0_12px_35px_-26px_rgba(21,59,73,0.55)]">

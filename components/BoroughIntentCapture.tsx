@@ -2,6 +2,9 @@ import React from "react";
 import Link from "next/link";
 import { boroughIntent } from "../data/boroughIntent";
 import { BOROUGH_QUOTE_ANCHOR, hasLondonBoroughQuote } from "../data/londonAreas";
+import LocalApprovalEvidence from "./LocalApprovalEvidence";
+import BoroughPostcodeMatrix from "./BoroughPostcodeMatrix";
+import FixedFeePackageStrip from "./FixedFeePackageStrip";
 import { caseStudyBySlug } from "../data/caseStudies";
 
 type Props = { slug: string };
@@ -48,7 +51,7 @@ export default function BoroughIntentCapture({ slug }: Props) {
             </article>
           ))}
         </div>
-        {evidence.length > 0 ? (
+        {hasLocalQuote ? <><BoroughPostcodeMatrix slug={slug} /><LocalApprovalEvidence slug={slug} /></> : evidence.length > 0 ? (
           <div className="mt-8 rounded-xl border border-teal-200 bg-white p-5">
             <h3 className="text-lg font-semibold text-[#173e46]">Approved WEDRAWPLANS work in {info.name}</h3>
             <p className="mt-1 text-sm leading-6 text-slate-700">
@@ -84,6 +87,7 @@ export default function BoroughIntentCapture({ slug }: Props) {
             </p>
           </div>
         </div>
+        {hasLocalQuote && <FixedFeePackageStrip />}
         <div className="mt-8 flex flex-wrap items-center gap-3 rounded-xl bg-[#173e46] p-5 text-white">
           <div className="min-w-0 flex-1">
             <h3 className="text-lg font-semibold">Get a fixed-fee drawing quote in {info.name}</h3>

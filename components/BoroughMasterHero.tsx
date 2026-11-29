@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import BoroughQuoteForm from "./BoroughQuoteForm";
-import { BOROUGH_QUOTE_ANCHOR } from "../data/londonAreas";
+import { boroughHubHeading, hasLondonBoroughQuote, LONDON_AREAS, BOROUGH_QUOTE_ANCHOR } from "../data/londonAreas";
 
 type BoroughHeaderProps = {
   boroughName: string;
@@ -93,7 +93,7 @@ export default function BoroughMasterHero({ boroughName, formId, headline, showc
             {boroughName} architectural drawings
           </p>
           <h1 className="mt-2 max-w-xl break-words text-[27px] font-bold leading-[1.16] tracking-tight text-[#172b39] sm:text-[34px]">
-            {headline}
+            {LONDON_AREAS.some(([name,path]) => name === boroughName && hasLondonBoroughQuote(path)) ? boroughHubHeading(boroughName) : headline}
           </h1>
           <div className="mt-5 overflow-hidden rounded-2xl border border-[#cbded9] bg-white shadow-[0_12px_35px_-26px_rgba(21,59,73,0.55)]">
             <div className="h-1 bg-[#267b83]" />
