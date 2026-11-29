@@ -198,6 +198,12 @@ if(process.argv.includes("--check-built")){
   assert(html.includes('id="'+anchor+'"')&&html.includes('data-quote-steps="true"'),"Missing staged enquiry "+route);
   assert(html.includes('id="core-conversion"')&&html.includes("Selected examples of our projects"),"Missing proof / packages "+route);
   assert(!/\d+ recorded London council decisions in our planning register/i.test(html),"Public register-count headline "+route);
+  const leadAnchor=html.indexOf('id="'+anchor+'"');
+  const serviceHeading=html.search(/<h1\b/i);
+  const evidenceBlock=html.indexOf('aria-label="Planning evidence and homeowner journey"');
+  const conversionBlock=html.indexOf('id="core-conversion"');
+  assert(serviceHeading>=0&&leadAnchor>serviceHeading&&evidenceBlock>leadAnchor&&conversionBlock>leadAnchor,"Service and enquiry must precede project examples on "+route);
+
   if(route==="/"){
     const gallery=html.indexOf('aria-label="Selected architectural design visualisations"');
     const form=html.indexOf('id="home-quote"');
