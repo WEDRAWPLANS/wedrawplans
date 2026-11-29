@@ -118,6 +118,11 @@ if(process.argv.includes("--check-built")){
   assert(canonicalTags.some(t=>t.includes('href="https://www.wedrawplans.co.uk'+route+'"')),"Wrong canonical "+route);
   assert(sitemap.includes("<loc>https://www.wedrawplans.co.uk"+route+"</loc>"),"Missing sitemap route "+route);
   const scripts=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>JSON.parse(m[1]));
+  const nodes=scripts.flatMap(s=>Array.isArray(s["@graph"])?s["@graph"]:[s]);
+  const orgTypes=new Set(["Organization","LocalBusiness","ProfessionalService","HomeAndConstructionBusiness","ArchitecturalService","Corporation"]);
+  const orgs=nodes.filter(n=>[n["@type"]].flat().some(t=>orgTypes.has(t))||n["@id"]==="https://www.wedrawplans.co.uk/#organization");
+  assert.equal(orgs.length,1,"Duplicate or missing organisation schema "+route);
+  assert.equal(orgs[0]["@id"],"https://www.wedrawplans.co.uk/#organization","Unexpected organisation identity "+route);
   const graph=scripts.find(s=>Array.isArray(s["@graph"])&&s["@graph"].some(n=>n["@id"]==="https://www.wedrawplans.co.uk"+route+"#service"));
   assert(graph,"Missing local service graph "+route);
   const svc=graph["@graph"].find(n=>n["@type"]==="Service");
@@ -132,6 +137,8 @@ if(process.argv.includes("--check-built")){
   for(const a of expected){
     assert(list.itemListElement.some(e=>e.item.identifier===a.applicationRef),"Missing schema approval "+route);
     assert(html.includes(a.applicationRef),"Missing visible decision reference "+route);
+    const entry=list.itemListElement.find(e=>e.item.identifier===a.applicationRef);
+    assert(!entry.item.url || entry.item.url.startsWith("https://www.wedrawplans.co.uk/case-studies/"),"Unsafe outbound council item URL "+route);
   }
   for(const n of graph["@graph"]){if(n["@type"]==="ItemList")for(const e of n.itemListElement){scanText(e.item.name,route+" item name");scanText(e.item.description,route+" item description");}}
   for(const tag of html.matchAll(/<title[^>]*>([\s\S]*?)<\/title>|<meta\b[^>]*\b(?:name|property)="(?:description|og:title|og:description)"[^>]*>/gi))scanText(tag[1]||tag[0],route+" metadata");
@@ -140,5 +147,5 @@ if(process.argv.includes("--check-built")){
   else assert(html.includes('value="'+page.postcode+'"'),"Missing postcode prefill "+route);
   checked++;
  }
- console.log("Generated HTML checks passed: "+checked+" local URLs, canonical tags, sitemap, local service/item/breadcrumb JSON-LD, decision references and enquiry anchors.");
+ console.log("Generated HTML checks passed: "+checked+" local URLs, canonical tags, sitemap, local service/item/breadcrumb JSON-LD, decision references, safe evidence links, single organisation node and enquiry anchors.");
 }
