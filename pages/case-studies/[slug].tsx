@@ -1,4 +1,5 @@
 import Head from "next/head";
+import { LocalCaseStudyLinks } from "../../components/LocalApprovalEvidence";
 import Link from "next/link";
 import { GetStaticPaths, GetStaticProps } from "next";
 import { caseStudies, caseStudyBySlug, categoryForCaseStudy, CaseStudy } from "../../data/caseStudies";
@@ -358,7 +359,7 @@ export default function CaseStudyPage({ item, indexable }: PageProps) {
               </div>
               <div className="flex flex-col items-start gap-3 lg:items-end">
                 <Link href={quoteHref} className="rounded-full bg-[#51aab8] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#318e9c]">Get your fixed-fee quote</Link>
-                <Link href={item.relatedArea} className="text-[13px] font-semibold text-[#236d76] underline-offset-4 hover:underline">See local drawing services →</Link>
+                <LocalCaseStudyLinks item={item} />
               </div>
             </div>
           </div>
