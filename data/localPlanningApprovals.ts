@@ -28,6 +28,7 @@ const councilSearch: Record<string, string> = {
   wandsworth: "https://www.wandsworth.gov.uk/search-planning-applications",
   lambeth: "https://www.lambeth.gov.uk/planning-building-control/planning-applications/search-submit-comment-applications",
   greenwich: "https://planning.royalgreenwich.gov.uk/online-applications/",
+  "waltham-forest": "https://www.walthamforest.gov.uk/planning-and-building-control/planning-applications/find-application",
 };
 const H: PlanningRoute = "Householder Planning";
 const F: PlanningRoute = "Full Planning";
