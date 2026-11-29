@@ -1175,96 +1175,47 @@ export default function IndexPage() {
           </div>
         )}
 
-        <CoreProofBar kind="home" anchor="#home-quote"/>
-        <section className="wdp-home-hero border-b border-slate-200 bg-[#fdf8f3] pt-6 lg:pt-10">
-          <div className="wdp-home-hero-inner mx-auto max-w-6xl px-4 pb-8 lg:px-6 lg:pb-12">
-            <div className="wdp-home-hero-grid grid gap-6 lg:grid-cols-[1.02fr_0.98fr] lg:items-start lg:gap-10">
+        <section aria-label="Selected architectural design visualisations" className="bg-white px-4 pt-4 sm:px-6 lg:pt-5">
+          <div className="mx-auto max-w-[1440px]">
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-3">
+              {[
+                {src:"/images/case-studies/sistova-road-wandsworth-extension-basement/01-before-after-3d-design-views.webp",alt:"Selected architectural design views of an approved Wandsworth house extension",label:"House extensions",href:"/extension-plans"},
+                {src:"/images/case-studies/grange-road-edgware-side-extension/br-01-ground-floor-services.webp",alt:"Sample Building Regulations technical drawing for an Edgware extension",label:"Building Regulations",href:"/building-regulation-drawings"},
+                {src:"/images/case-studies/sutton-wallington-loft-conversion-2026/drawing-01-3d-before-after.webp",alt:"Selected architectural design views of an approved Sutton loft conversion",label:"Loft conversions",href:"/loft-conversion-plans"},
+              ].map((item,index)=>(
+                <Link key={item.href} href={item.href} className="group block min-w-0 overflow-hidden rounded-md border border-slate-200 bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#236f7b]">
+                  <div className="relative h-[76px] overflow-hidden bg-[#f7f7f5] sm:h-[148px] lg:h-[205px]">
+                    <Image src={item.src} alt={item.alt} fill priority={index===0} sizes="(max-width: 640px) 33vw, (max-width: 1440px) 33vw, 470px" className="object-contain transition duration-300 group-hover:scale-[1.02]" />
+                  </div>
+                  <div className="flex min-h-[38px] items-center justify-between gap-1 px-2 py-2 text-[10px] font-semibold leading-tight text-[#203e4a] sm:px-4 sm:text-sm"><span>{item.label}</span><span aria-hidden="true" className="hidden text-[#236f7b] sm:inline">→</span></div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="wdp-home-hero border-b border-slate-200 bg-white pt-5 lg:pt-8">
+          <div className="wdp-home-hero-inner mx-auto max-w-6xl px-4 pb-7 lg:px-6 lg:pb-9">
+            <div className="wdp-home-hero-grid grid gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
               <div className="text-center lg:text-left">
-                <div className="hidden lg:block">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-red-700">
-                    London architectural drawing specialists
-                  </p>
-
-                  <h1 className="mt-3 text-[26px] font-semibold uppercase leading-[1.3] tracking-[0.14em] text-slate-900 xl:text-[34px]">
-                    Planning Drawings for London House Extensions & Loft Conversions
-                  </h1>
-
-                  <p className="mt-3 max-w-[640px] text-[15px] font-medium leading-7 text-slate-800">
-                    Fixed-fee drawing packages for rear extensions, side returns and loft conversions.
-                    Send your postcode to start a tailored planning or Building Regulations quote.
-                  </p>
-
-                  <div className="mt-5 max-w-[640px] text-[14px] leading-7 text-slate-700">
-                    <p>
-                      WEDRAWPLANS prepares existing and proposed plans, elevations and technical drawing packs for
-                      London homeowners planning extensions, loft conversions and other residential alterations.
-                      We explain whether planning permission, a Lawful Development Certificate or Building Regulations
-                      drawings may be needed before confirming the work included in your fixed-fee quote.
-                    </p>
-                    <p className="mt-3">
-                      No drawings or photos are needed for your first enquiry. Send your postcode and a short
-                      description; we will review the project and explain the next steps.
-                    </p>
-                    <p className="mt-3">
-                      Call{" "}
-                      <a
-                        href={PHONE_LINK}
-                        className="font-semibold underline"
-                        onClick={() => trackLeadEvent("phone_click")}
-                      >
-                        {PHONE_DISPLAY}
-                      </a>{" "}
-                      or use the form to get your fixed quote started now.
-                    </p>
-                  </div>
-
-                  <div className="mt-6 grid gap-4 text-[13px] md:grid-cols-3">
-                    <MiniTrustCard title="Fixed price" body="Clear quoting with no vague pricing." />
-                    <MiniTrustCard title="Fast turnaround" body="Quick response and fast survey booking." />
-                    <MiniTrustCard title="London experts" body="Planning drawings informed by local council requirements." />
-                  </div>
-
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    <a
-                      href={WHATSAPP_LINK}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center rounded-full bg-[#25D366] px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-white shadow-sm hover:bg-[#1ebe57]"
-                    >
-                      <span className="mr-2 inline-flex" aria-hidden="true"><WhatsAppIcon size={20} /></span>
-                      <span>WhatsApp us now</span>
-                    </a>
-                    <a
-                      href={PHONE_LINK}
-                      onClick={() => trackLeadEvent("phone_click")}
-                      className="inline-flex items-center rounded-full border border-slate-300 bg-white px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-slate-900 shadow-sm hover:border-slate-400"
-                    >
-                      <span className="mr-2" aria-hidden="true">📞</span>
-                      <span>Call {PHONE_DISPLAY}</span>
-                    </a>
-                  </div>
-                </div>
-
-                <div className="lg:hidden">
-                  <p className="wdp-home-mobile-overline text-[11px] font-semibold uppercase tracking-[0.24em] text-red-700">
-                    London architectural drawing specialists
-                  </p>
-
-                  <h1 className="wdp-home-mobile-title mx-auto mt-3 max-w-[520px] text-[21px] font-semibold uppercase leading-[1.34] tracking-[0.08em] text-slate-900 sm:text-[24px]">
-                    House Extension, Loft Conversion and Building Regulation Drawings in London
-                  </h1>
+                <p className="text-[10px] font-bold uppercase tracking-[0.20em] text-red-700 sm:text-xs">Architectural drawing consultants · London &amp; M25</p>
+                <h1 className="mt-2 text-[25px] font-bold leading-[1.16] tracking-tight text-[#20243b] sm:text-[36px] lg:text-[42px]">Architectural drawings for your London home</h1>
+                <p className="mt-3 text-sm leading-6 text-slate-700 sm:text-base">House extensions, loft conversions, Building Regulations and new-build design. From your first ideas to clear, professional plans.</p>
+                <p className="mt-3 text-[19px] font-bold text-[#236f7b] sm:text-[24px]">Planning drawings from £750</p>
+                <p className="mt-1 text-xs leading-5 text-slate-600">For qualifying straightforward extension or loft planning/LDC packages. Exact scope and separate costs confirmed in your written quote.</p>
+                <div className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-semibold text-[#236f7b] lg:justify-start">
+                  <Link href="/case-studies" className="underline underline-offset-4">Explore sample projects →</Link>
+                  <Link href="/price-guide" className="underline underline-offset-4">View our price guide →</Link>
                 </div>
               </div>
-
-              <div className="lg:pt-2">
-                <div className="wdp-home-quote-shell mx-auto w-full min-w-0 max-w-[620px] rounded-[20px] bg-white p-2.5 shadow-[0_14px_35px_rgba(15,23,42,0.09)] sm:p-4 lg:p-5">
-                  <div className="wdp-home-quote-inner min-w-0 rounded-[16px] bg-white px-2.5 py-3 sm:border sm:border-slate-200/80 sm:bg-[#f7fafc] sm:px-6 sm:py-5">
+              <div className="min-w-0">
+                <div className="wdp-home-quote-shell mx-auto w-full min-w-0 max-w-[620px] rounded-2xl border border-slate-200 bg-[#f7faf9] p-3 shadow-sm sm:p-5">
+                  <div className="wdp-home-quote-inner min-w-0 px-1 py-1 sm:px-2 sm:py-1">
                     <div className="text-center">
                       <p className="wdp-home-quote-title mx-auto max-w-[430px] text-[16px] font-semibold leading-6 text-slate-800">
                       Request your fixed-fee drawing quote
                       </p>
                       <p className="wdp-home-quote-caption mx-auto mt-2 max-w-[500px] text-[12px] leading-5 text-slate-600">
-                        Tell us about your proposed work and property postcode. We will reply with a clear quotation and next steps. No drawings are needed.
+                        Tell us what you have in mind. No drawings needed.
                       </p>
                     </div>
 
@@ -1281,7 +1232,7 @@ export default function IndexPage() {
                             value={heroPostcode}
                             onChange={(e) => setHeroPostcode(e.target.value)}
                             onFocus={() => trackHeroFormStart("postcode")}
-                            placeholder="e.g. NW7 — complete full postcode before sending"
+                            placeholder="e.g. NW7 or your full postcode"
                             className="h-12 w-full min-w-0 rounded-[12px] border border-slate-200 bg-white px-3.5 text-[16px] text-slate-800 outline-none transition focus:border-[#64b7c4]"
                           />
                           {postcodeIntel.coverageLabel ? (
@@ -1369,23 +1320,11 @@ export default function IndexPage() {
                         </p>
                       </>}/></div></form>
 
-                    <div className="mt-4 hidden flex-wrap justify-center gap-2 sm:flex">
-                      <div className="rounded-full border border-[#d7e8ee] bg-white px-3 py-1 text-[11px] font-medium text-slate-700">
-                        ✓ Fixed price
-                      </div>
-                      <div className="rounded-full border border-[#d7e8ee] bg-white px-3 py-1 text-[11px] font-medium text-slate-700">
-                        ✓ Fast turnaround
-                      </div>
-                      <div className="rounded-full border border-[#d7e8ee] bg-white px-3 py-1 text-[11px] font-medium text-slate-700">
-                        ✓ London experts
-                      </div>
-                    </div>
-
-                    <div className="mx-auto mt-4 hidden max-w-[460px] gap-3 sm:grid sm:grid-cols-2">
+                    <div className="mx-auto mt-3 hidden max-w-[460px] gap-2 sm:grid sm:grid-cols-2">
                       <a
                         href={PHONE_LINK}
                         onClick={() => trackLeadEvent("phone_click")}
-                        className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[#20243b] px-5 text-[15px] font-semibold text-white shadow-[0_8px_18px_rgba(15,23,42,0.22)]"
+                        className="inline-flex min-h-10 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-2 text-[13px] font-semibold text-[#20243b]"
                       >
                         <span className="mr-2" aria-hidden="true">📞</span>
                         <span>Call {PHONE_DISPLAY}</span>
@@ -1395,20 +1334,12 @@ export default function IndexPage() {
                         href={WHATSAPP_LINK}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[#58a45d] px-5 text-[15px] font-semibold text-white shadow-[0_8px_18px_rgba(34,197,94,0.18)]"
+                        className="inline-flex min-h-10 w-full items-center justify-center rounded-lg border border-green-300 bg-white px-2 text-[13px] font-semibold text-green-800"
                       >
                         <span className="mr-2 inline-flex" aria-hidden="true"><WhatsAppIcon size={20} /></span>
                         <span>WhatsApp us now</span>
                       </a>
                     </div>
-
-                    <p className="mt-3 hidden text-center text-[12px] leading-5 text-slate-700 sm:block">
-                      Send your house photo on WhatsApp for quick guidance and a faster quote.
-                    </p>
-
-                    <p className="mt-3 text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-600">
-                      Planning drawings specialists
-                    </p>
                   </div>
                 </div>
               </div>
@@ -1416,7 +1347,7 @@ export default function IndexPage() {
           </div>
         </section>
 
-        <CoreConversion kind="home" anchor="#home-quote"/>
+        <section aria-label="Our architectural services" className="border-b border-slate-200 bg-white py-5"><div className="mx-auto grid max-w-6xl grid-cols-2 gap-2 px-4 sm:grid-cols-4 lg:px-6">{[{name:"House Extensions",href:"/extension-plans"},{name:"Loft Conversions",href:"/loft-conversion-plans"},{name:"Building Regulations",href:"/building-regulation-drawings"},{name:"New Builds & Conversions",href:"/new-build-plans"}].map(service=><Link key={service.href} href={service.href} className="flex min-h-11 items-center justify-center gap-2 rounded-md border border-slate-200 px-2 py-2 text-center text-xs font-semibold text-[#203e4a] hover:border-[#236f7b] sm:text-sm">{service.name}<span aria-hidden="true" className="text-[#236f7b]">→</span></Link>)}</div></section>
         <section className="border-b border-slate-200 bg-white py-4">
           <div className="mx-auto max-w-6xl px-4 lg:px-6">
             <div className="grid gap-3 text-center md:grid-cols-3 md:text-left">
@@ -1494,7 +1425,7 @@ export default function IndexPage() {
         <section aria-label="Sample of WEDRAWPLANS planning-approved projects" className="bg-white pb-2 pt-9 sm:pt-12">
           <div className="mx-auto max-w-6xl px-4 lg:px-6">
             <p className="text-[11px] font-bold uppercase tracking-[.17em] text-[#26786e]">Sample of WEDRAWPLANS approved projects</p>
-            <h2 className="mt-2 max-w-3xl text-[24px] font-semibold leading-tight text-[#244952] sm:text-[31px]">Approved extension and loft projects</h2>
+            <h2 className="mt-2 max-w-3xl text-[24px] font-semibold leading-tight text-[#244952] sm:text-[31px]">Selected examples of our successful projects</h2>
             <p className="mt-2 max-w-3xl text-[13px] leading-7 text-[#577277]">Explore selected planning-approved extensions and loft schemes, original architectural drawings and the decisions behind the projects.</p>
           </div>
         </section>
@@ -1793,6 +1724,9 @@ export default function IndexPage() {
           </div>
         </section>
 
+        <CoreProofBar kind="home" anchor="#home-quote"/>
+        <CoreConversion kind="home" anchor="#home-quote"/>
+        <section className="border-b border-slate-200 bg-white px-4 py-7"><div className="mx-auto max-w-6xl"><h2 className="text-xl font-semibold text-[#203e4a]">Architectural drawing services for London homeowners</h2><p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">WEDRAWPLANS prepares existing and proposed plans, elevations and technical drawing packs for extensions, loft conversions and residential alterations. We explain whether planning permission, a Lawful Development Certificate or Building Regulations drawings may be needed before confirming the work included in your fixed-fee quote. No drawings or photos are needed for your first enquiry.</p></div></section>
         <section id="price-guide" className="border-b border-slate-200 bg-white py-10">
           <div className="mx-auto max-w-6xl px-4 lg:px-6">
             <h2 className="text-[18px] font-semibold uppercase tracking-[0.16em] text-slate-900">
