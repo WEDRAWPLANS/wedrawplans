@@ -15,10 +15,9 @@ const coreServices = [
 
 export const businessSchema = {
   "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
+  "@type": ["HomeAndConstructionBusiness", "ProfessionalService"],
   ...businessReference,
   name: "WEDRAWPLANS",
-  legalName: "WEDRAWPLANS LTD",
   url: siteUrl,
   telephone: "+442036548508",
   email: "info@wedrawplans.com",
