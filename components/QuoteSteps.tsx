@@ -11,7 +11,7 @@ export default function QuoteSteps({first,second}:{first:ReactNode;second:ReactN
  useEffect(()=>{
   const postcode=initial.current?.querySelector<HTMLInputElement>('input[name="postcode"],input[id="postcode"]');
   if(postcode){
-   postcode.pattern=step===1?"[A-Za-z]{1,2}[0-9][A-Za-z0-9]?(?:\\\\s*[0-9][A-Za-z]{2})?":"[A-Za-z]{1,2}[0-9][A-Za-z0-9]?\\\\s*[0-9][A-Za-z]{2}";
+   postcode.pattern=step===1?"[A-Za-z]{1,2}[0-9][A-Za-z0-9]?(?:\\s*[0-9][A-Za-z]{2})?":"[A-Za-z]{1,2}[0-9][A-Za-z0-9]?\\s*[0-9][A-Za-z]{2}";
    postcode.title=step===1?"Enter a UK outward or full postcode":"Enter your full property postcode before submitting";
   }
  },[step]);
