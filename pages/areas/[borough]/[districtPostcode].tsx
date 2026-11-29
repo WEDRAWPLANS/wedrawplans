@@ -1,4 +1,5 @@
 import Head from "next/head";
+import {CoreServiceLinks} from "../../../components/CoreConversion";
 import BoroughQuoteForm from "../../../components/BoroughQuoteForm";
 import FixedFeePackageStrip from "../../../components/FixedFeePackageStrip";
 import Link from "next/link";
@@ -69,8 +70,9 @@ export default function DistrictPostcodePage({borough,districtPostcode,indexable
           <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-teal-800">
             <Link className="underline" href={"/areas/"+borough}>Architectural drawings in {name}</Link>
             {activePostcodePages.filter(p=>p.borough===borough && p.path!==page.path).map(p=><Link key={p.path} className="underline" href={"/areas/"+borough+"/"+p.path}>Planning drawings in {p.name} {p.postcode}</Link>)}
-            <Link className="underline" href="/extension-plans">Extension plans</Link><Link className="underline" href="/loft-conversion-plans">Loft conversion drawings</Link><Link className="underline" href="/building-regulation-drawings">Building Regulations drawings</Link>
+            
           </div>
+          <CoreServiceLinks />
         </section>
       </div>
       <CaseStudyFooter/>
