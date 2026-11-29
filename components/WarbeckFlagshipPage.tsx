@@ -1,4 +1,5 @@
 import Head from "next/head";
+import { LocalCaseStudyLinks } from "./LocalApprovalEvidence";
 import Image from "next/image";
 import Link from "next/link";
 import type { CaseStudy } from "../data/caseStudies";
@@ -152,6 +153,7 @@ export default function WarbeckFlagshipPage({ item, indexable }: { item: CaseStu
             </div>
           </aside>
         </section>
+        <div className="mx-auto max-w-7xl px-5 py-6"><LocalCaseStudyLinks item={item} /></div>
         <CaseStudyBottom quoteHref="#case-study-quote" projectType="home refurbishment or loft conversion" />
         <CaseStudyFooter />
       </main>
