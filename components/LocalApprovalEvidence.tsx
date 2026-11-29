@@ -7,7 +7,9 @@ import { approvalsFor, publicLocation, formatDecisionDate, boroughDisplayName, a
 
 const site = "https://www.wedrawplans.co.uk";
 const isBorough = (slug: string) => LONDON_AREAS.some(([,path]) => path === "/areas/" + slug);
-const href = (a: Approval) => a.hasFullDrawingsGallery && a.existingCaseStudySlug ? "/case-studies/" + a.existingCaseStudySlug : a.councilUrl || (a.existingCaseStudySlug ? "/case-studies/" + a.existingCaseStudySlug : "");
+// Public evidence cards never expose legacy council portal session/query URLs.
+// The authority and application reference remain visible for manual lookup.
+const href = (a: Approval) => a.existingCaseStudySlug ? "/case-studies/" + a.existingCaseStudySlug : "";
 export function ApprovalCards({ rows }: { rows: Approval[] }) {
   return <div className="grid gap-3 md:grid-cols-2">
     {rows.map(a => <article key={a.id} className="rounded-xl border border-slate-200 bg-white p-5">
@@ -22,8 +24,8 @@ export function ApprovalCards({ rows }: { rows: Approval[] }) {
         {a.conservationArea && <div><dt className="inline font-semibold">Conservation area: </dt><dd className="inline">{a.conservationArea}</dd></div>}
       </dl>
       {!a.hasFullDrawingsGallery && <p className="mt-3 text-xs text-slate-600">Council decision record · {a.evidenceSource === "owner-supplied historic record" ? "historic archive" : "project archive"}</p>}
-      {href(a) && <Link href={href(a)} className="mt-3 inline-block text-sm font-semibold text-teal-800 underline underline-offset-4">{a.hasFullDrawingsGallery ? "View project drawings" : "Search official council record"} →</Link>}
-      {!a.hasFullDrawingsGallery && a.existingCaseStudySlug && <Link href={"/case-studies/" + a.existingCaseStudySlug} className="ml-3 mt-3 inline-block text-sm font-semibold text-teal-800 underline underline-offset-4">Existing case study →</Link>}
+      {href(a) && <Link href={href(a)} className="mt-3 inline-block text-sm font-semibold text-teal-800 underline underline-offset-4">{a.hasFullDrawingsGallery ? "View project drawings" : "View project record"} →</Link>}
+      <p className="mt-2 text-xs text-slate-600">To check the official decision, search {a.boroughName}’s planning register using reference {a.applicationRef}.</p>
     </article>)}
   </div>;
 }
