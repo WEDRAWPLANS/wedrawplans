@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { CaseStudy } from "../data/caseStudies";
 import { LONDON_AREAS } from "../data/londonAreas";
 import { londonBoroughPostcodes } from "../data/londonBoroughPostcodes";
-import { approvalsFor, publicLocation, formatDecisionDate, postcodePageFor, boroughDisplayName, activePostcodePages, type Approval } from "../data/localPlanningApprovals";
+import { approvalsFor, publicLocation, formatDecisionDate, boroughDisplayName, activePostcodePages, type Approval } from "../data/localPlanningApprovals";
 
 const site = "https://www.wedrawplans.co.uk";
 const isBorough = (slug: string) => LONDON_AREAS.some(([,path]) => path === "/areas/" + slug);
@@ -32,7 +32,6 @@ export function localSchema(borough: string, rows: Approval[], pathname: string,
   const postcodes = district ? Array.from(new Set(rows.map(a => a.outwardPostcode))) : (londonBoroughPostcodes[borough]?.primaryPostcodes || []).map(p=>p.postcode);
   const crumbs = [{name:"Home",item:site},{name:"Areas We Cover",item:site+"/areas"},{name,item:site+"/areas/"+borough},...(district ? [{name:district,item:site+pathname}] : [])];
   return {"@context":"https://schema.org","@graph":[
-    {"@type":"ProfessionalService","@id":site+"/#organization",name:"WEDRAWPLANS",url:site,telephone:"+442036548508"},
     {"@type":"Service","@id":site+pathname+"#service",name:"Architectural drawings in "+(district || name),serviceType:"Planning and Building Regulations drawings",url:site+pathname,provider:{"@id":site+"/#organization"},areaServed:[{"@type":"AdministrativeArea",name},...postcodes.map(p=>({"@type":"Place",name:p+" (within "+name+")",address:{"@type":"PostalAddress",postalCode:p,addressRegion:name,addressCountry:"GB"}}))],offers:{"@type":"Offer",name:"Qualifying architectural planning drawings",priceSpecification:{"@type":"PriceSpecification",minPrice:750,priceCurrency:"GBP"},description:"Straightforward single-storey extension or loft conversion planning or LDC drawings; scope and fees confirmed in writing.",url:site+"/price-guide"}},
     {"@type":"ItemList",name:"Council planning decisions in "+(district || name),numberOfItems:rows.length,itemListElement:rows.map((a,i)=>({"@type":"ListItem",position:i+1,item:{"@type":"CreativeWork",name:publicLocation(a)+" · "+a.applicationRef,description:a.summary,datePublished:a.decisionDate,identifier:a.applicationRef,...(href(a)?{url:href(a).startsWith("/")?site+href(a):href(a)}:{})}}))},
     {"@type":"BreadcrumbList",itemListElement:crumbs.map((c,i)=>({"@type":"ListItem",position:i+1,...c}))}
