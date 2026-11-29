@@ -196,7 +196,15 @@ if(process.argv.includes("--check-built")){
   }
   if(route!=="/")assert.equal(nodes.filter(n=>n["@type"]==="BreadcrumbList").length,1,"Missing or duplicate service breadcrumb "+route);
   assert(html.includes('id="'+anchor+'"')&&html.includes('data-quote-steps="true"'),"Missing staged enquiry "+route);
-  assert(html.includes('id="core-conversion"')&&html.includes("recorded London council decisions"),"Missing proof / packages "+route);
+  assert(html.includes('id="core-conversion"')&&html.includes("Selected examples of our projects"),"Missing proof / packages "+route);
+  assert(!/\d+ recorded London council decisions in our planning register/i.test(html),"Public register-count headline "+route);
+  if(route==="/"){
+    const gallery=html.indexOf('aria-label="Selected architectural design visualisations"');
+    const form=html.indexOf('id="home-quote"');
+    const proof=html.indexOf('aria-label="Planning evidence and homeowner journey"');
+    assert(gallery>=0&&gallery<form&&form<proof,"Homepage visual / enquiry / evidence order");
+    assert.equal((html.match(/<h1\b/gi)||[]).length,1,"Homepage must have one H1");
+  }
   for(const tag of html.matchAll(/<title[^>]*>([\s\S]*?)<\/title>|<meta\b[^>]*\b(?:name|property)="(?:description|og:title|og:description)"[^>]*>/gi))scanText(tag[1]||tag[0],route+" metadata");
   const linked=[...html.matchAll(/href="(\/areas\/[a-z0-9-]+(?:\/[a-z0-9-]+)?|\/case-studies\/[a-z0-9-]+|\/extension-plans|\/loft-conversion-plans|\/building-regulation-drawings|\/new-build-plans)"/g)].map(m=>m[1]);
   // Validate all directly linked local and case-study destinations on the five pages.
