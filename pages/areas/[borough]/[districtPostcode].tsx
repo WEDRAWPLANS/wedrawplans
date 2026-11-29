@@ -1,4 +1,6 @@
 import Head from "next/head";
+import BoroughQuoteForm from "../../../components/BoroughQuoteForm";
+import FixedFeePackageStrip from "../../../components/FixedFeePackageStrip";
 import Link from "next/link";
 import type { GetStaticPaths, GetStaticProps } from "next";
 import { CaseStudyHeader, CaseStudyFooter } from "../../../components/CaseStudyChrome";
@@ -13,12 +15,12 @@ export default function DistrictPostcodePage({borough,districtPostcode,indexable
   const name = boroughDisplayName(borough);
   const pathname = "/areas/"+borough+"/"+page.path;
   const canonical = "https://www.wedrawplans.co.uk"+pathname;
-  const title = "Planning Drawings in "+page.name+" "+page.postcode+" | WEDRAWPLANS";
-  const description = "Planning and architectural drawings in "+page.name+" "+page.postcode+". Explore "+name+" council decisions, local planning guidance and fixed-fee quotes.";
+  const title = "Planning Drawings "+page.name+" "+page.postcode+" | Extension & Loft Plans From £750 — WEDRAWPLANS";
+  const description = "House extension and loft conversion drawings in "+page.name+" "+page.postcode+". Explore "+name+" council decisions, local property guidance and fixed-fee quotes from £750 for suitable planning work.";
   const faq = [
     {q:"Does a previous approval in "+page.postcode+" guarantee my planning permission?",a:"No. "+page.guidance+" Each site must be assessed on its own circumstances."},
     {q:"How much do planning drawings cost in "+page.name+"?",a:"Straightforward single-storey extension or loft conversion planning or Lawful Development Certificate drawing packages start from £750. Exact scope and fixed fee are confirmed in writing before instruction. Measured surveys, structural calculations, Building Regulations work, council fees and third-party costs are separately scoped unless included in your quotation."},
-    {q:"Can WEDRAWPLANS prepare technical drawings after planning?",a:"Yes. Building Regulations drawings and structural engineer coordination can be separately agreed, with the scope confirmed before instruction."},
+    {q:"What should I check before commissioning drawings in "+page.name+" "+page.postcode+"?",a:page.guidance+" We review the existing house and agree any separate technical design scope in writing."},
   ];
   const graph=localSchema(borough,rows,pathname,page.name+" "+page.postcode);
   const faqSchema={"@context":"https://schema.org","@type":"FAQPage",mainEntity:faq.map(f=>({"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:f.a}}))};
@@ -39,7 +41,7 @@ export default function DistrictPostcodePage({borough,districtPostcode,indexable
         </nav>
         <div className="grid gap-8 lg:grid-cols-[1.4fr_.6fr]">
           <div><p className="text-xs font-bold uppercase tracking-wider text-teal-800">WEDRAWPLANS · {name}</p>
-            <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-5xl">Planning drawings in {page.name} {page.postcode}</h1>
+            <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-5xl">Planning &amp; Building Regulations Drawings in {page.name} ({page.postcode})</h1>
             <p className="mt-5 max-w-3xl text-base leading-7 text-slate-700">Architectural drawings for home extensions, loft conversions and Building Regulations, with property-specific planning advice for the {name} part of {page.postcode}. Postal districts can cross council boundaries.</p>
             <h2 className="mt-6 text-xl font-bold">Local property and planning considerations</h2><p className="mt-3 leading-7 text-slate-700">{page.guidance}</p>
           </div>
@@ -47,9 +49,13 @@ export default function DistrictPostcodePage({borough,districtPostcode,indexable
             <p className="font-semibold">Straightforward planning / LDC drawing packages</p>
             <p className="mt-2 text-3xl font-bold text-[#236f7b]">From £750</p>
             <p className="mt-3 text-sm leading-6 text-slate-700">{faq[1].a}</p>
-            <Link className="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-[#236f7b] px-6 py-3 font-semibold text-white" href={"/areas/"+borough+"#borough-quote"}>Request a fixed-fee quote →</Link>
+            <Link className="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-[#236f7b] px-6 py-3 font-semibold text-white" href="#borough-quote">Request a fixed-fee quote →</Link>
             <Link className="mt-4 block text-sm font-semibold text-teal-800 underline" href="/price-guide">See our price guide</Link>
           </aside>
+        </div>
+        <div className="mt-8"><FixedFeePackageStrip /></div>
+        <div className="mt-8 max-w-2xl rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+          <BoroughQuoteForm key={page.path} boroughName={name} formId={"district-"+page.path} outwardPostcode={page.postcode} />
         </div>
         <section id={"postcode-"+page.postcode} className="mt-12 scroll-mt-24">
           <h2 className="text-2xl font-bold">Council decisions in {name} · {page.postcode}</h2>
