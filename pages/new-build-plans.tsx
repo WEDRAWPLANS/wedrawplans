@@ -1,3 +1,5 @@
+import {CoreConversion,CoreProofBar,CoreServiceSchema,CoreFaq} from "../components/CoreConversion";
+import QuoteSteps from "../components/QuoteSteps";
 import HomeownerServiceJourney from "../components/HomeownerServiceJourney";
 import { businessReference } from "../data/businessSchema";
 import React, { useMemo } from "react";
@@ -37,9 +39,9 @@ export default function NewBuildPlansPage() {
   }
 
   const pageTitle =
-    "New Build House Plans London | Fixed-Fee Quotes | WEDRAWPLANS";
+    "New Build & Flat Conversion Drawings London | WEDRAWPLANS";
   const pageDescription =
-    "New-build house, infill and apartment planning drawings across London. Clear fixed-fee quotations for feasibility, design, planning submissions and structural coordination.";
+    "New dwelling, infill and flat conversion drawings across London and M25. Explore recorded council decisions and request a tailored fixed-fee quotation.";
   const canonical = "https://www.wedrawplans.co.uk/new-build-plans";
 
   const serviceJson = useMemo(
@@ -442,15 +444,10 @@ export default function NewBuildPlansPage() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
         <meta property="og:image" content="https://www.wedrawplans.co.uk/images/hyde-cgi-main.jpg" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJson) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJson) }}
-        />
+        
+        
       </Head>
+      <CoreServiceSchema kind="new-build"/>
 
       <div className="min-h-screen bg-[#f8f4f0] text-slate-900">
         <header className="sticky top-0 z-[60] border-b border-slate-200 bg-[#fdf8f3]/95 backdrop-blur">
@@ -512,6 +509,7 @@ export default function NewBuildPlansPage() {
         </header>
 
         <main>
+        <CoreProofBar kind="new-build" anchor="#new-build-quote"/>
           <section id="quote" className="border-b border-slate-200 bg-gradient-to-br from-[#eaf4f6] via-[#f7fafb] to-white">
             <div className="mx-auto max-w-6xl px-4 py-8 lg:px-6 lg:py-10">
               <div className="grid gap-8 lg:grid-cols-[1.08fr,0.92fr] lg:items-stretch">
@@ -521,9 +519,7 @@ export default function NewBuildPlansPage() {
                       New build planning drawings
                     </p>
 
-                    <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight text-[#173c4c] sm:text-[42px]">
-                      New Build House Plans in London — From Your Plot to a Planning Proposal
-                    </h1>
+                    <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight text-[#173c4c] sm:text-[42px]">New Build &amp; Flat Conversion Drawings in London &amp; M25</h1>
 
                     <p className="mt-3 text-[13px] font-semibold tracking-[0.08em] text-slate-800">
                       Fixed fees • Planning and Building Regulation drawings • London, Outer London and M25 coverage
@@ -614,38 +610,8 @@ export default function NewBuildPlansPage() {
                       </p>
 
                       <form onSubmit={handleSubmit} onFocusCapture={(e) => { if (e.currentTarget.dataset.wdpStarted) return; e.currentTarget.dataset.wdpStarted = "1"; if (typeof window.gtag === "function") window.gtag("event", "form_start", { form_name: "new_build_quote", page_path: "/new-build-plans" }); }} className="mt-4 space-y-3 text-sm">
-                        <div className="space-y-1">
-                          <label className="text-[11px] font-medium text-slate-700">Name</label>
-                          <input
-                            name="name"
-                            required
-                            className="w-full border-b border-slate-300 bg-transparent px-1 py-1.5 text-[13px] outline-none focus:border-[#64b7c4]"
-                          />
-                        </div>
-
-                        <div className="grid gap-3 sm:grid-cols-2">
-                          <div className="space-y-1">
-                            <label className="text-[11px] font-medium text-slate-700">Phone / WhatsApp (optional)</label>
-                            <input
-                              name="phone"
-                              type="tel"
-                              autoComplete="tel"
-                              className="w-full border-b border-slate-300 bg-transparent px-1 py-1.5 text-[13px] outline-none focus:border-[#64b7c4]"
-                            />
-                          </div>
-
-                          <div className="space-y-1">
-                            <label className="text-[11px] font-medium text-slate-700">Email</label>
-                            <input
-                              name="email"
-                              required
-                              type="email"
-                              className="w-full border-b border-slate-300 bg-transparent px-1 py-1.5 text-[13px] outline-none focus:border-[#64b7c4]"
-                            />
-                          </div>
-                        </div>
-
-                        <div className="space-y-1">
+<QuoteSteps first={<>
+<div className="space-y-1">
                           <label className="text-[11px] font-medium text-slate-700">Site postcode</label>
                           <input
                             name="postcode"
@@ -687,6 +653,39 @@ export default function NewBuildPlansPage() {
                           </select>
                         </div>
 
+                        
+</>} second={<>
+                        <div className="space-y-1">
+                          <label className="text-[11px] font-medium text-slate-700">Name</label>
+                          <input
+                            name="name"
+                            required
+                            className="w-full border-b border-slate-300 bg-transparent px-1 py-1.5 text-[13px] outline-none focus:border-[#64b7c4]"
+                          />
+                        </div>
+
+                        <div className="grid gap-3 sm:grid-cols-2">
+                          <div className="space-y-1">
+                            <label className="text-[11px] font-medium text-slate-700">Phone / WhatsApp (optional)</label>
+                            <input
+                              name="phone"
+                              type="tel"
+                              autoComplete="tel"
+                              className="w-full border-b border-slate-300 bg-transparent px-1 py-1.5 text-[13px] outline-none focus:border-[#64b7c4]"
+                            />
+                          </div>
+
+                          <div className="space-y-1">
+                            <label className="text-[11px] font-medium text-slate-700">Email</label>
+                            <input
+                              name="email"
+                              required
+                              type="email"
+                              className="w-full border-b border-slate-300 bg-transparent px-1 py-1.5 text-[13px] outline-none focus:border-[#64b7c4]"
+                            />
+                          </div>
+                        </div>
+
                         <div className="space-y-1">
                           <label className="text-[11px] font-medium text-slate-700">
                             Brief description of your project
@@ -715,7 +714,9 @@ export default function NewBuildPlansPage() {
                             We reply with a clear scope, fixed fee and recommended next steps for the site.
                           </div>
                         </div>
-                      </form>
+                      
+</>}/>
+</form>
                     </div>
                   </div>
 
@@ -752,6 +753,7 @@ export default function NewBuildPlansPage() {
               </div>
             </div>
           </section>
+        <CoreConversion kind="new-build" anchor="#new-build-quote"/>
         <HomeownerServiceJourney current="new-build" quoteAnchor="#new-build-quote" />
 
           <section className="bg-white">
@@ -1208,17 +1210,7 @@ export default function NewBuildPlansPage() {
             </div>
           </section>
 
-          <section id="faq" className="bg-white">
-            <div className="mx-auto max-w-6xl px-4 py-10">
-              <h2 className="text-2xl font-extrabold tracking-tight">New build plans FAQ</h2>
-
-              <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-                {faqs.map((item) => (
-                  <FaqCard key={item.q} question={item.q} answer={item.a} />
-                ))}
-              </div>
-            </div>
-          </section>
+          <CoreFaq kind="new-build"/>
                 <ApprovalEvidenceStrip
           slugs={["the-hyde-colindale-major-residential-development","700-woolwich-road-greenwich-two-new-flats"]}
           title="Approved residential development projects"
