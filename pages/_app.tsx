@@ -49,7 +49,7 @@ function getBreadcrumbSchema(pathname: string) {
 
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
-  const breadcrumbSchema = getBreadcrumbSchema(router.pathname);
+  const breadcrumbSchema = hasLondonBoroughQuote(router.pathname) ? null : getBreadcrumbSchema(router.pathname);
   const isBoroughPage = /^\/areas\/[^/]+\/?$/.test(router.pathname);
   const hasLocalQuote = hasLondonBoroughQuote(router.pathname);
 
