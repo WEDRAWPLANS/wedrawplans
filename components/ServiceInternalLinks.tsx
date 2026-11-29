@@ -249,12 +249,12 @@ export default function ServiceInternalLinks({
   const hasLocalQuote = hasLondonBoroughQuote(currentHref);
   const localCases = (BOROUGH_APPROVED_CASES[boroughName] || [])
     .map((slug) => caseStudies.find((item) => item.slug === slug))
-    .filter((item): item is (typeof caseStudies)[number] => Boolean(item));
+    .filter((item): item is (typeof caseStudies)[number] => Boolean(item && item.approved && item.relatedArea === currentHref));
 
   return (
     <section className="bg-white">
       <div className="mx-auto max-w-6xl px-4 py-10">
-        {localCases.length === 0 && boroughName !== "London" ? (
+        {localCases.length === 0 && boroughName !== "London" && !hasLocalQuote ? (
           <div className="mb-12 rounded-[22px] border border-[#dce8e4] bg-[#f4f9f7] p-5 sm:p-7">
             <p className="text-[11px] font-bold uppercase tracking-[.18em] text-[#9b665d]">An example of our completed work · Mill Hill, London</p>
             <h2 className="mt-2 text-2xl font-semibold text-[#254247]">From design to completion: a major home extension, basement & loft conversion</h2>
@@ -285,7 +285,7 @@ export default function ServiceInternalLinks({
 
         <p className="mt-3 max-w-3xl text-slate-700">
           We provide planning and technical drawing services for extensions, loft conversions,
-          garden rooms, outbuildings, solar panels and new build developments. Every drawing package includes a measured site survey, clear fixed-fee pricing, and full council planning or Building Control submission support.
+          garden rooms, outbuildings, solar panels and new build developments. We agree the measured site survey, fixed-fee scope and council planning or Building Control submission support in writing before instruction.
         </p>
 
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -378,7 +378,7 @@ export default function ServiceInternalLinks({
               ))}
             </div>
           </div>
-        ) : (
+        ) : !hasLocalQuote ? (
           <div className="mt-10 rounded-2xl border border-[#e1e7e3] bg-[#f8faf8] p-6">
             <h3 className="text-lg font-semibold text-[#253f42]">Planning approvals and drawings across London</h3>
             <p className="mt-2 text-sm leading-7 text-slate-700">
@@ -386,9 +386,9 @@ export default function ServiceInternalLinks({
             </p>
             <Link href="/case-studies" className="mt-3 inline-flex text-sm font-semibold text-[#287680] underline-offset-4 hover:underline">Explore approved project examples →</Link>
           </div>
-        )}
+        ) : null}
 
-        {["Barnet", "Brent", "Enfield", "Hillingdon", "Camden", "Ealing", "Haringey"].includes(boroughName) ? (
+        {!hasLocalQuote && ["Barnet", "Brent", "Enfield", "Hillingdon", "Camden", "Ealing", "Haringey"].includes(boroughName) ? (
           <aside className="mt-10 grid overflow-hidden rounded-[18px] border border-[#dbe7e2] bg-[#f4f9f6] sm:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)]" aria-label="Further original architectural design example">
             <Link href="/case-studies/allum-lane-elstree-major-house-extension" className="group block">
               <div className="flex h-full min-h-[190px] items-center justify-center bg-[#edf3ee] p-3">
