@@ -1,3 +1,5 @@
+import {CoreConversion,CoreProofBar,CoreServiceSchema,CoreFaq} from "../components/CoreConversion";
+import QuoteSteps from "../components/QuoteSteps";
 import Link from "next/link";
 import HomeownerServiceJourney from "../components/HomeownerServiceJourney";
 import { businessReference } from "../data/businessSchema";
@@ -24,9 +26,9 @@ export default function LoftConversionPlansPage() {
   }
 
   const pageTitle =
-    "Loft Conversion Drawings London | Fixed-Fee Quotes | WEDRAWPLANS";
+    "Loft Conversion Drawings London | From £750 | WEDRAWPLANS";
   const pageDescription =
-    "Dormer, mansard and hip-to-gable loft drawings across London. Clear fixed-fee quotes, planning and Building Regulations packs, fast surveys and structural coordination.";
+    "Hip-to-gable, dormer and mansard loft drawings across London and M25. Qualifying planning drawings from £750; explore recorded council decisions.";
 
   const serviceJson = {
     "@context": "https://schema.org",
@@ -110,15 +112,10 @@ export default function LoftConversionPlansPage() {
           rel="canonical"
           href="https://www.wedrawplans.co.uk/loft-conversion-plans"
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJson) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJson) }}
-        />
+        
+        
       </Head>
+      <CoreServiceSchema kind="loft"/>
 
 <header className="sticky top-0 z-[60] border-b border-slate-200 bg-[#fdf8f3]/95 backdrop-blur">
           <div className="mx-auto max-w-6xl px-4 pb-3 pt-4 lg:px-6 lg:pt-5">
@@ -178,6 +175,7 @@ export default function LoftConversionPlansPage() {
           </div>
         </header>
       <main className="min-h-screen bg-white text-slate-900">
+        <CoreProofBar kind="loft" anchor="#loft-quote"/>
         {/* HERO + FORM */}
         <section className="border-b border-slate-200 bg-gradient-to-br from-[#eaf4f6] via-[#f7fafb] to-white">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 lg:grid-cols-2 lg:py-14">
@@ -186,7 +184,7 @@ export default function LoftConversionPlansPage() {
                 LOFT CONVERSION PLANS AND STRUCTURAL DESIGN
               </div>
 
-              <h1 className="mt-3 max-w-xl text-3xl font-extrabold leading-tight tracking-tight text-[#173c4c] sm:text-[42px]">Loft Conversion Plans in London — Make the Most of Your Roof Space</h1>
+              <h1 className="mt-3 max-w-xl text-3xl font-extrabold leading-tight tracking-tight text-[#173c4c] sm:text-[42px]">Loft Conversion Drawings in London &amp; M25</h1>
 
               <p className="mt-4 max-w-xl text-[16px] leading-7 text-slate-700 sm:text-[17px]">Turn unused loft space into a new bedroom, bathroom or home office. We design usable layouts around headroom, stairs and the roof form, then prepare the drawings you need for planning or a lawful-development certificate and the next technical stage.</p>
 
@@ -268,6 +266,33 @@ export default function LoftConversionPlansPage() {
               </p>
 
               <form onSubmit={handleSubmit} onFocusCapture={(e) => { if (e.currentTarget.dataset.wdpStarted) return; e.currentTarget.dataset.wdpStarted = "1"; if (typeof window.gtag === "function") window.gtag("event", "form_start", { form_name: "loft_quote", page_path: "/loft-conversion-plans" }); }} className="mt-5 space-y-3">
+<QuoteSteps first={<>
+<input aria-label="Property postcode" name="postcode"
+                  placeholder="Postcode"
+                  required
+                  className="w-full rounded-xl border px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-sky-300"
+                />
+
+                <select aria-label="Project type"
+                  name="loftType"
+                  required
+                  className="w-full rounded-xl border px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-sky-300"
+                  defaultValue=""
+                >
+                  <option value="" disabled>
+                    Select loft conversion type
+                  </option>
+                  <option>Rooflight loft conversion (Velux)</option>
+                  <option>Rear dormer loft conversion</option>
+                  <option>Mansard loft conversion</option>
+                  <option>Hip to gable loft conversion</option>
+                  <option>Hip to gable + rear dormer</option>
+                  <option>L-shaped dormer</option>
+                  <option>Other / not sure</option>
+                </select>
+
+                
+</>} second={<>
                 <input
                   name="name"
                   placeholder="Name"
@@ -293,31 +318,6 @@ export default function LoftConversionPlansPage() {
                   />
                 </div>
 
-                <input
-                  name="postcode"
-                  placeholder="Postcode"
-                  required
-                  className="w-full rounded-xl border px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-sky-300"
-                />
-
-                <select
-                  name="loftType"
-                  required
-                  className="w-full rounded-xl border px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-sky-300"
-                  defaultValue=""
-                >
-                  <option value="" disabled>
-                    Select loft conversion type
-                  </option>
-                  <option>Rooflight loft conversion (Velux)</option>
-                  <option>Rear dormer loft conversion</option>
-                  <option>Mansard loft conversion</option>
-                  <option>Hip to gable loft conversion</option>
-                  <option>Hip to gable + rear dormer</option>
-                  <option>L-shaped dormer</option>
-                  <option>Other / not sure</option>
-                </select>
-
                 <textarea
                   name="message"
                   placeholder="Tell us briefly about your loft project. Example: rear dormer with ensuite, new stairs above existing, rooflight to front."
@@ -336,10 +336,13 @@ export default function LoftConversionPlansPage() {
                   Popular: rear dormers, hip to gable conversions, mansards and
                   rooflight lofts.
                 </div>
-              </form>
+              
+</>}/>
+</form>
             </div>
           </div>
         </section>
+        <CoreConversion kind="loft" anchor="#loft-quote"/>
         <HomeownerServiceJourney current="loft" quoteAnchor="#loft-quote" />
 
         {/* QUICK NAV */}
@@ -739,86 +742,7 @@ export default function LoftConversionPlansPage() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="bg-white">
-          <div className="mx-auto max-w-6xl px-4 py-10">
-            <h2 className="text-2xl font-extrabold tracking-tight">
-              Loft conversion plans FAQ
-            </h2>
-
-            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-              {[
-                {
-                  q: "Do you provide structural calculations",
-                  a:
-                    "Yes. We include structural engineer coordination so your loft design, beam layouts, bearings and structural calculations align with the drawing pack for Building Control."
-                },
-                {
-                  q: "Can you design a dormer loft conversion",
-                  a:
-                    "Yes. We design rear dormers, L-shaped dormers, and dormer variations with planning clarity and buildability in mind."
-                },
-                {
-                  q: "Can you handle mansard loft conversions",
-                  a:
-                    "Yes. Mansards are common in London terraces and often require planning. We design them to match roof rhythm and local character guidance."
-                },
-                {
-                  q: "Do you cover all London areas",
-                  a:
-                    "Yes. We cover all London boroughs and areas around the M25. We can survey where needed and deliver full drawing packs."
-                },
-                {
-                  q: "Can you provide Building Regulations drawings",
-                  a:
-                    "Yes. Building Regulations packs are recommended for loft conversions and include key compliance notes for fire, stairs, insulation, and coordination with structure."
-                },
-                {
-                  q: "How do I get a quote quickly",
-                  a:
-                    "Use the form, call, or WhatsApp. The fastest is WhatsApp with postcode and roof photos so we can advise the best loft type."
-                }
-              ].map((x) => (
-                <div key={x.q} className="rounded-2xl border p-6">
-                  <div className="text-sm font-extrabold">{x.q}</div>
-                  <div className="mt-2 text-sm leading-relaxed text-slate-700">
-                    {x.a}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-10 rounded-2xl border bg-slate-900 p-8 text-white">
-              <h3 className="text-xl font-extrabold">
-                Ready to plan your loft conversion
-              </h3>
-              <p className="mt-3 max-w-3xl text-slate-200">
-                Get a fixed quote for loft conversion drawings with structural
-                engineering coordination. We cover all London boroughs and the
-                M25.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <button
-                  onClick={scrollToForm}
-                  className="rounded-full bg-white px-6 py-3 text-sm font-extrabold text-slate-900 hover:bg-slate-100"
-                >
-                  Get my loft quote
-                </button>
-                <a
-                  href={PHONE_LINK}
-                  className="rounded-full border border-white px-6 py-3 text-sm font-extrabold text-white hover:bg-white hover:text-slate-900"
-                >
-                  Call {PHONE_DISPLAY}
-                </a>
-                <a
-                  href={WHATSAPP_LINK}
-                  className="rounded-full bg-emerald-500 px-6 py-3 text-sm font-extrabold text-white hover:bg-emerald-600"
-                >
-                  WhatsApp us
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+        <CoreFaq kind="loft"/>
               <ApprovalEvidenceStrip
           slugs={["sutton-loft-conversion-planning-permission-wallington","the-reddings-mill-hill-extension-basement-loft","warbeck-road-hammersmith-fulham-loft-certificate","deans-way-edgware-lawful-loft","alnwick-road-eltham-lawful-loft"]}
           title="Approved loft conversions, dormers and roof extensions"

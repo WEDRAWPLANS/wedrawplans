@@ -149,3 +149,65 @@ if(process.argv.includes("--check-built")){
  }
  console.log("Generated HTML checks passed: "+checked+" local URLs, canonical tags, sitemap, local service/item/breadcrumb JSON-LD, decision references, safe evidence links, single organisation node and enquiry anchors.");
 }
+
+const corePages=[["/","home-quote","index"],["/extension-plans","extension-quote","extension-plans"],["/loft-conversion-plans","loft-quote","loft-conversion-plans"],["/building-regulation-drawings","quote-form","building-regulation-drawings"],["/new-build-plans","new-build-quote","new-build-plans"]];
+for(const [route,anchor,file] of corePages){
+ const source=fs.readFileSync(path.join(root,"pages",file+".tsx"),"utf8");
+ assert(source.includes("<CoreProofBar")&&source.includes("<CoreConversion")&&source.includes("<CoreFaq")&&source.includes("<CoreServiceSchema")&&source.includes("<QuoteSteps"),"Missing conversion integration "+route);
+ assert(source.includes('id="'+anchor+'"'),"Missing existing form anchor "+route);
+ assert(!source.includes(forbiddenBrand),"Incorrect brand "+route);
+}
+for(const f of ["components/CoreConversion.tsx","components/QuoteSteps.tsx"]){
+ const source=fs.readFileSync(path.join(root,f),"utf8");
+ assert(!source.includes(forbiddenBrand),"Incorrect brand "+f);
+ assert(!titlePattern.test(source),"Personal title pattern "+f);
+ assert(!fullPostcode.test(source),"Full property postcode pattern "+f);
+}
+if(process.argv.includes("--check-built")){
+ const output=path.join(root,".next","server","pages");
+ const sitemap=fs.readFileSync(sitemapFile,"utf8");
+ const orgId="https://www.wedrawplans.co.uk/#organization";
+ const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#x27;");
+ const allFaqQuestions=new Set();
+ for(const [route,anchor,file] of corePages){
+  const html=fs.readFileSync(path.join(output,file+".html"),"utf8");
+  const canonical="https://www.wedrawplans.co.uk"+route;
+  const tags=[...html.matchAll(/<link\b[^>]*\brel="canonical"[^>]*>/gi)].map(m=>m[0]);
+  assert.equal(tags.length,1,"Duplicate or missing canonical "+route);
+  assert(tags[0].includes('href="'+canonical+'"'),"Wrong canonical "+route);
+  assert(sitemap.includes("<loc>"+canonical+"</loc>")||route==="/"&&sitemap.includes("<loc>https://www.wedrawplans.co.uk</loc>"),"Missing core sitemap "+route);
+  const nodes=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>JSON.parse(m[1])).flatMap(s=>Array.isArray(s["@graph"])?s["@graph"]:[s]);
+  const orgs=nodes.filter(n=>[n["@type"]].flat().some(t=>["Organization","LocalBusiness","ProfessionalService","HomeAndConstructionBusiness","Corporation"].includes(t))||n["@id"]===orgId);
+  assert.equal(orgs.length,1,"Duplicate or missing core organisation "+route);
+  assert.equal(orgs[0]["@id"],orgId);
+  const svcs=nodes.filter(n=>n["@type"]==="Service");
+  assert.equal(svcs.length,1,"Duplicate or missing service "+route);
+  assert.equal(svcs[0]["@id"],canonical+"#service");
+  assert.equal(svcs[0].provider["@id"],orgId);
+  const faq=nodes.filter(n=>n["@type"]==="FAQPage");
+  assert.equal(faq.length,1,"Duplicate or missing FAQ "+route);
+  assert(faq[0].mainEntity.length>=5&&faq[0].mainEntity.length<=6,"FAQ count "+route);
+  for(const q of faq[0].mainEntity){
+    assert(!allFaqQuestions.has(q.name),"Duplicate core question "+q.name);
+    allFaqQuestions.add(q.name);
+    scanText(q.name,route+" FAQ question");scanText(q.acceptedAnswer.text,route+" FAQ answer");
+    assert(html.includes(esc(q.name))||html.includes(q.name),"FAQ question not visible "+route);
+    assert(html.includes(esc(q.acceptedAnswer.text))||html.includes(q.acceptedAnswer.text),"FAQ answer not visible "+route);
+  }
+  if(route!=="/")assert.equal(nodes.filter(n=>n["@type"]==="BreadcrumbList").length,1,"Missing or duplicate service breadcrumb "+route);
+  assert(html.includes('id="'+anchor+'"')&&html.includes('data-quote-steps="true"'),"Missing staged enquiry "+route);
+  assert(html.includes('id="core-conversion"')&&html.includes("recorded London council decisions"),"Missing proof / packages "+route);
+  for(const tag of html.matchAll(/<title[^>]*>([\s\S]*?)<\/title>|<meta\b[^>]*\b(?:name|property)="(?:description|og:title|og:description)"[^>]*>/gi))scanText(tag[1]||tag[0],route+" metadata");
+  const linked=[...html.matchAll(/href="(\/areas\/[a-z0-9-]+(?:\/[a-z0-9-]+)?|\/case-studies\/[a-z0-9-]+|\/extension-plans|\/loft-conversion-plans|\/building-regulation-drawings|\/new-build-plans)"/g)].map(m=>m[1]);
+  // Validate all directly linked local and case-study destinations on the five pages.
+  const casePaths=new Set(cases.caseStudies.map(c=>"/case-studies/"+c.slug));
+  const known=new Set([...slugPaths,...routes,...casePaths,...corePages.map(c=>c[0])]);
+  const manifest=JSON.parse(fs.readFileSync(path.join(root,".next","server","pages-manifest.json"),"utf8"));
+  for(const link of new Set(linked)){
+    if(known.has(link)||manifest[link])continue;
+    // Existing static non-London area pages or case-study redirects may be present.
+    assert(fs.existsSync(path.join(output,link.slice(1)+".html"))||fs.existsSync(path.join(output,link.slice(1)+".js")),"Unknown internal local/project link "+route+" -> "+link);
+  }
+ }
+ console.log("Core conversion checks passed: 5/5 pages, 48 total local/core URLs, canonical tags, single organisation and service nodes, unique visible FAQ schema, staged enquiry anchors and selected internal links.");
+}

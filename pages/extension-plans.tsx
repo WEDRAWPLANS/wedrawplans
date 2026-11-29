@@ -1,3 +1,5 @@
+import {CoreConversion,CoreProofBar,CoreServiceSchema,CoreFaq} from "../components/CoreConversion";
+import QuoteSteps from "../components/QuoteSteps";
 import Link from "next/link";
 import HomeownerServiceJourney from "../components/HomeownerServiceJourney";
 import { businessReference } from "../data/businessSchema";
@@ -118,9 +120,9 @@ export default function ExtensionPlansPage() {
   };
 
   const pageTitle =
-    "House Extension Plans London | Fixed-Fee Drawings | WEDRAWPLANS";
+    "House Extension Drawings London | From £750 | WEDRAWPLANS";
   const pageDescription =
-    "Rear, side-return and wraparound extension plans for London homes. Fixed-fee planning drawing quotes, fast survey booking and council application support.";
+    "Rear, side-return and wraparound extension planning drawings across London and M25. Qualifying plans from £750, recorded council decisions and clear written scope.";
 
   return (
     <>
@@ -131,15 +133,10 @@ export default function ExtensionPlansPage() {
           rel="canonical"
           href="https://www.wedrawplans.co.uk/extension-plans"
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJson) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJson) }}
-        />
+        
+        
       </Head>
+      <CoreServiceSchema kind="extension"/>
 
       <header className="sticky top-0 z-[60] border-b border-slate-200 bg-[#fdf8f3]/95 backdrop-blur">
           <div className="mx-auto max-w-6xl px-4 pb-3 pt-4 lg:px-6 lg:pt-5">
@@ -199,6 +196,7 @@ export default function ExtensionPlansPage() {
           </div>
         </header>
       <main className="min-h-screen bg-white text-slate-900">
+        <CoreProofBar kind="extension" anchor="#extension-quote"/>
         {/* HERO + FORM */}
         <section className="border-b border-slate-200 bg-gradient-to-br from-[#eaf4f6] via-[#f7fafb] to-white">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 lg:grid-cols-2 lg:py-14">
@@ -207,7 +205,7 @@ export default function ExtensionPlansPage() {
                 HOUSE EXTENSION PLANNING DRAWINGS
               </div>
 
-              <h1 className="mt-3 max-w-xl text-3xl font-extrabold leading-tight tracking-tight text-[#173c4c] sm:text-[42px]">House Extension Plans in London — Make More Room for Life</h1>
+              <h1 className="mt-3 max-w-xl text-3xl font-extrabold leading-tight tracking-tight text-[#173c4c] sm:text-[42px]">House Extension Drawings in London &amp; M25</h1>
 
               <p className="mt-4 max-w-xl text-[16px] leading-7 text-slate-700 sm:text-[17px]">Thinking of a bigger kitchen, brighter living space or a practical family extension? We prepare the planning drawings, check the permission route and offer technical packages for the next stage. Start with your postcode and a clear fixed-fee quote.</p>
 
@@ -286,6 +284,32 @@ export default function ExtensionPlansPage() {
               </p>
 
               <form onSubmit={handleSubmit} onFocusCapture={(e) => { if (e.currentTarget.dataset.wdpStarted) return; e.currentTarget.dataset.wdpStarted = "1"; if (typeof window.gtag === "function") window.gtag("event", "form_start", { form_name: "extension_quote", page_path: "/extension-plans" }); }} className="mt-5 space-y-3">
+<QuoteSteps first={<>
+<input aria-label="Property postcode" name="postcode"
+                  placeholder="Postcode"
+                  required
+                  className="w-full rounded-xl border px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-sky-300"
+                />
+
+                <select aria-label="Project type"
+                  name="extensionType"
+                  required
+                  className="w-full rounded-xl border px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-sky-300"
+                  defaultValue=""
+                >
+                  <option value="" disabled>
+                    Select extension type
+                  </option>
+                  <option>Rear extension</option>
+                  <option>Side return extension</option>
+                  <option>Wrap around extension</option>
+                  <option>Double storey extension</option>
+                  <option>Single storey extension</option>
+                  <option>Other house extension</option>
+                </select>
+
+                
+</>} second={<>
                 <input
                   name="name"
                   placeholder="Name"
@@ -311,30 +335,6 @@ export default function ExtensionPlansPage() {
                   />
                 </div>
 
-                <input
-                  name="postcode"
-                  placeholder="Postcode"
-                  required
-                  className="w-full rounded-xl border px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-sky-300"
-                />
-
-                <select
-                  name="extensionType"
-                  required
-                  className="w-full rounded-xl border px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-sky-300"
-                  defaultValue=""
-                >
-                  <option value="" disabled>
-                    Select extension type
-                  </option>
-                  <option>Rear extension</option>
-                  <option>Side return extension</option>
-                  <option>Wrap around extension</option>
-                  <option>Double storey extension</option>
-                  <option>Single storey extension</option>
-                  <option>Other house extension</option>
-                </select>
-
                 <textarea
                   name="message"
                   placeholder="Tell us briefly about your project"
@@ -353,10 +353,13 @@ export default function ExtensionPlansPage() {
                   Popular: rear kitchen extensions, side returns, wrap around and
                   double storey extensions.
                 </div>
-              </form>
+              
+</>}/>
+</form>
             </div>
           </div>
         </section>
+        <CoreConversion kind="extension" anchor="#extension-quote"/>
         <HomeownerServiceJourney current="extension" quoteAnchor="#extension-quote" />
 
         <AllumLaneSiteFeature placement="service" title="Real approved extension drawings — Allum Lane, Elstree" intro="See how front, side and rear additions, integrated glazing, a new roof design and a 45-degree right-of-light study were presented in a coordinated Hertsmere householder planning package." />
@@ -720,55 +723,7 @@ export default function ExtensionPlansPage() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="bg-slate-50">
-          <div className="mx-auto max-w-6xl px-4 py-10">
-            <h2 className="text-2xl font-extrabold tracking-tight">
-              House extension plans FAQ
-            </h2>
-
-            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-              {[
-                {
-                  q: "Do I need planning permission",
-                  a:
-                    "It depends on size and restrictions. Some projects are permitted development, others need full planning. We check the correct route before drawings are finalised."
-                },
-                {
-                  q: "What is included in planning drawings",
-                  a:
-                    "Typically existing and proposed plans and elevations plus location and block plans. Sections and roof plans can be included when required."
-                },
-                {
-                  q: "Do you handle conservation areas",
-                  a:
-                    "Yes. We design and present drawings with character and policy in mind so officers can assess quickly and confidently."
-                },
-                {
-                  q: "Do you offer Building Regulations packs",
-                  a:
-                    "Yes. We can provide Building Regulations drawings after planning or alongside, depending on programme and needs."
-                },
-                {
-                  q: "How do you improve approval chances",
-                  a:
-                    "Clear drawings, sensible massing, neighbour impact awareness, and planning logic presented cleanly. Our packs are built for planning officer review."
-                },
-                {
-                  q: "How do I start",
-                  a:
-                    "Use the quote form, call, or WhatsApp. Send your postcode and extension type and we will advise the best pack and fixed fee."
-                }
-              ].map((x) => (
-                <div key={x.q} className="rounded-2xl border bg-white p-6">
-                  <div className="text-sm font-extrabold">{x.q}</div>
-                  <div className="mt-2 text-sm leading-relaxed text-slate-700">
-                    {x.a}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <CoreFaq kind="extension"/>
 
         {/* FINAL CTA */}
         <section className="bg-slate-900">
