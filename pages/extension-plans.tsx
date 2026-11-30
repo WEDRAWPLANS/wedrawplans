@@ -1,4 +1,4 @@
-import {CoreConversion,CoreProofBar,CoreServiceSchema,CoreFaq} from "../components/CoreConversion";
+import {CoreConversion,CoreServiceSchema,CoreFaq} from "../components/CoreConversion";
 import QuoteSteps from "../components/QuoteSteps";
 import Link from "next/link";
 import HomeownerServiceJourney from "../components/HomeownerServiceJourney";
@@ -196,7 +196,6 @@ export default function ExtensionPlansPage() {
           </div>
         </header>
       <main className="min-h-screen bg-white text-slate-900">
-        <CoreProofBar kind="extension" anchor="#extension-quote"/>
         {/* HERO + FORM */}
         <section className="border-b border-slate-200 bg-gradient-to-br from-[#eaf4f6] via-[#f7fafb] to-white">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 lg:grid-cols-2 lg:py-14">
@@ -359,7 +358,6 @@ export default function ExtensionPlansPage() {
             </div>
           </div>
         </section>
-        <CoreConversion kind="extension" anchor="#extension-quote"/>
         <HomeownerServiceJourney current="extension" quoteAnchor="#extension-quote" />
 
         <AllumLaneSiteFeature placement="service" title="Real approved extension drawings — Allum Lane, Elstree" intro="See how front, side and rear additions, integrated glazing, a new roof design and a 45-degree right-of-light study were presented in a coordinated Hertsmere householder planning package." />
@@ -723,6 +721,7 @@ export default function ExtensionPlansPage() {
         </section>
 
         {/* FAQ */}
+        <CoreConversion kind="extension" anchor="#extension-quote"/>
         <CoreFaq kind="extension"/>
 
         {/* FINAL CTA */}
