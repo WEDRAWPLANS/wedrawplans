@@ -17,7 +17,7 @@ export default function DistrictPostcodePage({borough,districtPostcode,indexable
   const pathname = "/areas/"+borough+"/"+page.path;
   const canonical = "https://www.wedrawplans.co.uk"+pathname;
   const title = "Planning Drawings "+page.name+" "+page.postcode+" | Extension & Loft Plans From £750 — WEDRAWPLANS";
-  const description = "House extension and loft conversion drawings in "+page.name+" "+page.postcode+". Explore "+name+" council decisions, local property guidance and fixed-fee quotes from £750 for suitable planning work.";
+  const description = "House extension and loft conversion drawings in "+page.name+" "+page.postcode+". Explore selected local projects, local property guidance and fixed-fee quotes from £750 for suitable planning work.";
   const faq = [
     {q:"Does a previous approval in "+page.postcode+" guarantee my planning permission?",a:"No. "+page.guidance+" Each site must be assessed on its own circumstances."},
     {q:"How much do planning drawings cost in "+page.name+"?",a:"Straightforward single-storey extension or loft conversion planning or Lawful Development Certificate drawing packages start from £750. Exact scope and fixed fee are confirmed in writing before instruction. Measured surveys, structural calculations, Building Regulations work, council fees and third-party costs are separately scoped unless included in your quotation."},
@@ -59,7 +59,7 @@ export default function DistrictPostcodePage({borough,districtPostcode,indexable
           <BoroughQuoteForm key={page.path} boroughName={name} formId={"district-"+page.path} outwardPostcode={page.postcode} />
         </div>
         <section id={"postcode-"+page.postcode} className="mt-12 scroll-mt-24">
-          <h2 className="text-2xl font-bold">Council decisions in {name} · {page.postcode}</h2>
+          <h2 className="text-2xl font-bold">Selected examples of our projects in {page.postcode}</h2>
           <p className="my-3 text-sm leading-6 text-slate-700">These are recorded WEDRAWPLANS project outcomes for the same council and outward postcode, not a guarantee of permission elsewhere.</p>
           <ApprovalCards rows={rows}/>
         </section>
