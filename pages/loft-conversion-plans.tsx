@@ -1,4 +1,4 @@
-import {CoreConversion,CoreProofBar,CoreServiceSchema,CoreFaq} from "../components/CoreConversion";
+import {CoreConversion,CoreServiceSchema,CoreFaq} from "../components/CoreConversion";
 import QuoteSteps from "../components/QuoteSteps";
 import Link from "next/link";
 import HomeownerServiceJourney from "../components/HomeownerServiceJourney";
@@ -175,7 +175,6 @@ export default function LoftConversionPlansPage() {
           </div>
         </header>
       <main className="min-h-screen bg-white text-slate-900">
-        <CoreProofBar kind="loft" anchor="#loft-quote"/>
         {/* HERO + FORM */}
         <section className="border-b border-slate-200 bg-gradient-to-br from-[#eaf4f6] via-[#f7fafb] to-white">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 lg:grid-cols-2 lg:py-14">
@@ -342,7 +341,6 @@ export default function LoftConversionPlansPage() {
             </div>
           </div>
         </section>
-        <CoreConversion kind="loft" anchor="#loft-quote"/>
         <HomeownerServiceJourney current="loft" quoteAnchor="#loft-quote" />
 
         {/* QUICK NAV */}
@@ -742,6 +740,7 @@ export default function LoftConversionPlansPage() {
         </section>
 
         {/* FAQ */}
+        <CoreConversion kind="loft" anchor="#loft-quote"/>
         <CoreFaq kind="loft"/>
               <ApprovalEvidenceStrip
           slugs={["sutton-loft-conversion-planning-permission-wallington","the-reddings-mill-hill-extension-basement-loft","warbeck-road-hammersmith-fulham-loft-certificate","deans-way-edgware-lawful-loft","alnwick-road-eltham-lawful-loft"]}
