@@ -136,7 +136,7 @@ if(process.argv.includes("--check-built")){
   assert.equal(list.numberOfItems,expected.length,"Wrong decision count "+route);
   for(const a of expected){
     assert(list.itemListElement.some(e=>e.item.identifier===a.applicationRef),"Missing schema approval "+route);
-    assert(html.includes(a.applicationRef),"Missing visible decision reference "+route);
+    assert(html.includes(publicLocation(a).replace(/&/g,"&amp;").replace(/\x27/g,"&#x27;"))||html.includes(publicLocation(a)),"Missing selected local project "+route);
     const entry=list.itemListElement.find(e=>e.item.identifier===a.applicationRef);
     assert(!entry.item.url || entry.item.url.startsWith("https://www.wedrawplans.co.uk/case-studies/"),"Unsafe outbound council item URL "+route);
   }
@@ -154,7 +154,7 @@ const corePages=[["/","home-quote","index"],["/extension-plans","extension-quote
 for(const [route,anchor,file] of corePages){
  const source=fs.readFileSync(path.join(root,"pages",file+".tsx"),"utf8");
  if(route==="/"){assert(!source.includes("<CoreProofBar")&&!source.includes("<QuoteSteps")&&source.includes("onSubmit={handleHeroSubmit}"),"Original homepage not restored");}
- else assert(source.includes("<CoreProofBar")&&source.includes("<CoreConversion")&&source.includes("<CoreFaq")&&source.includes("<CoreServiceSchema")&&source.includes("<QuoteSteps"),"Missing conversion integration "+route);
+ else assert(!source.includes("<CoreProofBar")&&source.includes("<CoreConversion")&&source.includes("<CoreFaq")&&source.includes("<CoreServiceSchema")&&source.includes("<QuoteSteps"),"Missing conversion integration "+route);
  assert(source.includes('id="'+anchor+'"'),"Missing existing form anchor "+route);
  assert(!source.includes(forbiddenBrand),"Incorrect brand "+route);
 }
@@ -202,7 +202,9 @@ if(process.argv.includes("--check-built")){
   }
   if(route!=="/")assert.equal(nodes.filter(n=>n["@type"]==="BreadcrumbList").length,1,"Missing or duplicate service breadcrumb "+route);
   assert(html.includes('id="'+anchor+'"')&&html.includes('data-quote-steps="true"'),"Missing staged enquiry "+route);
-  assert(html.includes('id="core-conversion"')&&html.includes("recorded London council decisions"),"Missing proof / packages "+route);
+  assert(html.includes('id="core-conversion"')&&html.includes("Explore selected examples of our projects"),"Missing packages / project link "+route);
+  assert(html.indexOf('id="'+anchor+'"')<html.indexOf('id="core-conversion"'),"Service quote must precede project links "+route);
+  assert(!html.includes('aria-label="Planning evidence and homeowner journey"'),"Unwanted planning register strip "+route);
   }
   for(const tag of html.matchAll(/<title[^>]*>([\s\S]*?)<\/title>|<meta\b[^>]*\b(?:name|property)="(?:description|og:title|og:description)"[^>]*>/gi))scanText(tag[1]||tag[0],route+" metadata");
   const linked=[...html.matchAll(/href="(\/areas\/[a-z0-9-]+(?:\/[a-z0-9-]+)?|\/case-studies\/[a-z0-9-]+|\/extension-plans|\/loft-conversion-plans|\/building-regulation-drawings|\/new-build-plans)"/g)].map(m=>m[1]);
@@ -217,4 +219,24 @@ if(process.argv.includes("--check-built")){
   }
  }
  console.log("Core conversion checks passed: 5/5 pages, 48 total local/core URLs; restored homepage checks and four service-page conversion/schema checks, canonical tags and selected internal links.");
+}
+
+if(process.argv.includes("--check-built")){
+ const output=path.join(root,".next","server","pages");
+ let scanned=0;
+ function walk(folder){
+  for(const ent of fs.readdirSync(folder,{withFileTypes:true})){
+   const p=path.join(folder,ent.name);
+   if(ent.isDirectory())walk(p);
+   else if(ent.name.endsWith(".html")){
+    const html=fs.readFileSync(p,"utf8");
+    const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/\s+/g," ");
+    assert(!/\d+\s+recorded\s+(?:London\s+)?(?:council\s+)?(?:planning\s+)?decisions?\b/i.test(visible),"Public approval register count: "+p);
+    assert(!html.includes('aria-label="Planning evidence and homeowner journey"'),"Public register strip: "+p);
+    scanned++;
+   }
+  }
+ }
+ walk(output);
+ console.log("Customer-facing approval count and register strip checks passed: "+scanned+" generated HTML pages.");
 }
