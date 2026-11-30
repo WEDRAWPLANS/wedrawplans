@@ -13,13 +13,13 @@ export default function BoroughPostcodeMatrix({slug}:{slug:string}) {
    const count=approvalsFor(slug,p.postcode).length;
    return <div key={p.postcode} className="rounded-lg border border-slate-200 bg-white p-3">
     <p className="font-semibold">{p.postcode} · {p.district}</p>
-    <p className="mt-1 text-xs text-slate-600">Coverage available · {count} recorded {count===1?"decision":"decisions"}</p>
+    <p className="mt-1 text-xs text-slate-600">Local architectural drawing services</p>
     {page && <Link className="mt-2 inline-block text-sm font-semibold text-teal-800 underline" href={"/areas/"+slug+"/"+page.path}>Local extension and loft drawings →</Link>}
-    {count>0 && <a className="mt-2 block text-xs font-semibold text-teal-800 underline" href={"#postcode-"+p.postcode}>View local decisions</a>}
+    {count>0 && <a className="mt-2 block text-xs font-semibold text-teal-800 underline" href={"#postcode-"+p.postcode}>View selected local projects</a>}
    </div>;
   })}</div>
   <h4 className="mt-5 font-semibold">Nearby bordering postcodes</h4>
-  <p className="mt-2 text-sm leading-6 text-slate-700">{area.borderingPostcodes.map(p=>p.postcode+" · "+p.district).join("; ")}. These are nearby service locations, not claims of local council approvals.</p>
+  <p className="mt-2 text-sm leading-6 text-slate-700">{area.borderingPostcodes.map(p=>p.postcode+" · "+p.district).join("; ")}. We confirm the planning authority for your property.</p>
   <h4 className="mt-5 font-semibold">Local planning considerations</h4>
   <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-slate-700">{area.localPlanningNotes.map(n=><li key={n}>{n}</li>)}</ul>
  </section>;
