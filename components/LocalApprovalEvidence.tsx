@@ -3,12 +3,12 @@ import Link from "next/link";
 import type { CaseStudy } from "../data/caseStudies";
 import { LONDON_AREAS } from "../data/londonAreas";
 import { londonBoroughPostcodes } from "../data/londonBoroughPostcodes";
-import { approvalsFor, publicLocation, formatDecisionDate, boroughDisplayName, activePostcodePages, type Approval } from "../data/localPlanningApprovals";
+import { approvalsFor, publicLocation, boroughDisplayName, activePostcodePages, type Approval } from "../data/localPlanningApprovals";
 
 const site = "https://www.wedrawplans.co.uk";
 const isBorough = (slug: string) => LONDON_AREAS.some(([,path]) => path === "/areas/" + slug);
 // Public evidence cards never expose legacy council portal session/query URLs.
-// The authority and application reference remain visible for manual lookup.
+// Detailed decision records are retained in the underlying project evidence.
 const href = (a: Approval) => a.existingCaseStudySlug ? "/case-studies/" + a.existingCaseStudySlug : "";
 export function ApprovalCards({ rows }: { rows: Approval[] }) {
   return <div className="grid gap-3 md:grid-cols-2">
@@ -16,16 +16,7 @@ export function ApprovalCards({ rows }: { rows: Approval[] }) {
       <p className="text-xs font-semibold text-teal-800">{a.outcome}</p>
       <h4 className="mt-2 text-base font-bold text-[#193f48]">{publicLocation(a)}</h4>
       <p className="mt-2 text-sm leading-6 text-slate-700">{a.summary}</p>
-      <dl className="mt-3 grid gap-1 text-xs leading-5 text-slate-700">
-        <div><dt className="inline font-semibold">Authority: </dt><dd className="inline">{a.boroughName}</dd></div>
-        <div><dt className="inline font-semibold">Reference: </dt><dd className="inline">{a.applicationRef}</dd></div>
-        <div><dt className="inline font-semibold">Decision: </dt><dd className="inline">{formatDecisionDate(a.decisionDate)}</dd></div>
-        <div><dt className="inline font-semibold">Planning route: </dt><dd className="inline">{a.applicationType}</dd></div>
-        {a.conservationArea && <div><dt className="inline font-semibold">Conservation area: </dt><dd className="inline">{a.conservationArea}</dd></div>}
-      </dl>
-      {!a.hasFullDrawingsGallery && <p className="mt-3 text-xs text-slate-600">Council decision record · {a.evidenceSource === "owner-supplied historic record" ? "historic archive" : "project archive"}</p>}
-      {href(a) && <Link href={href(a)} className="mt-3 inline-block text-sm font-semibold text-teal-800 underline underline-offset-4">{a.hasFullDrawingsGallery ? "View project drawings" : "View project record"} →</Link>}
-      <p className="mt-2 text-xs text-slate-600">To check the official decision, search {a.boroughName}’s planning register using reference {a.applicationRef}.</p>
+      {href(a) && <Link href={href(a)} className="mt-3 inline-block text-sm font-semibold text-teal-800 underline underline-offset-4">View project details →</Link>}
     </article>)}
   </div>;
 }
@@ -48,20 +39,19 @@ export default function LocalApprovalEvidence({ slug }: {slug:string}) {
   const nearbyCodes = Array.from(new Set(nearby.map(a=>a.boroughName+" · "+a.outwardPostcode)));
   return <section aria-labelledby={"local-approvals-"+slug} className="mt-8 border-t border-slate-200 pt-8">
     <Head><script key={"local-evidence-"+slug} type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(localSchema(slug,rows,"/areas/"+slug)).replace(/</g,"\\u003c")}}/></Head>
-    <h3 id={"local-approvals-"+slug} className="text-xl font-bold text-[#193f48]">Approved planning &amp; permitted development projects in {name}</h3>
-    <p className="mt-2 text-sm leading-6 text-slate-700">Council decisions are matched by planning authority, not postcode alone. A previous permission or certificate is not a guarantee for another property.</p>
+    <h3 id={"local-approvals-"+slug} className="text-xl font-bold text-[#193f48]">Selected examples of our projects in {name}</h3>
+    <p className="mt-2 text-sm leading-6 text-slate-700">Explore examples of our architectural work. Each property is assessed on its own merits.</p>
     {groups.length ? <>
-      <h4 className="mt-6 font-semibold">Browse local council decisions by postcode</h4>
-      <p className="mt-1 text-xs text-slate-600">Select a postcode to jump to its council decision records.</p>
+      <h4 className="mt-6 font-semibold">Explore local project examples</h4>
+      <p className="mt-1 text-xs text-slate-600">Select your area to explore examples.</p>
       <div className="mt-3 flex flex-wrap gap-2">{groups.map(p=>{
-        const matches=rows.filter(a=>a.outwardPostcode===p);
-        return <a key={p} className="rounded-full border border-teal-300 bg-white px-3 py-2 text-sm font-semibold text-teal-800" href={"#postcode-"+p}>{p} · {matches.length}</a>;
+        return <a key={p} className="rounded-full border border-teal-300 bg-white px-3 py-2 text-sm font-semibold text-teal-800" href={"#postcode-"+p}>{p}</a>;
       })}</div>
-      {groups.map(p=><div className="mt-6 scroll-mt-24" id={"postcode-"+p} key={p}><h4 className="mb-3 text-lg font-semibold">{p} approvals in {name}</h4><ApprovalCards rows={rows.filter(a=>a.outwardPostcode===p)}/></div>)}
-    </> : <p className="mt-4 text-sm text-slate-700">No dated local decision records are currently listed in this register. We assess each property independently.</p>}
+      {groups.map(p=><div className="mt-6 scroll-mt-24" id={"postcode-"+p} key={p}><h4 className="mb-3 text-lg font-semibold">Selected projects in {p}</h4><ApprovalCards rows={rows.filter(a=>a.outwardPostcode===p)}/></div>)}
+    </> : <p className="mt-4 text-sm text-slate-700">Explore our wider project portfolio for examples of our work.</p>}
     {nearby.length>0 && <div className="mt-8 border-t border-slate-200 pt-6">
-      <h4 className="text-lg font-bold text-[#193f48]">WEDRAWPLANS approvals in neighbouring boroughs</h4>
-      <p className="mt-2 text-sm text-slate-700">These examples are outside {name}, not local council approvals. Nearby evidence locations: {nearbyCodes.join("; ")}.</p>
+      <h4 className="text-lg font-bold text-[#193f48]">Selected examples from nearby areas</h4>
+      <p className="mt-2 text-sm text-slate-700">These examples are from neighbouring areas: {nearbyCodes.join("; ")}.</p>
       <div className="mt-4"><ApprovalCards rows={nearby}/></div>
     </div>}
   </section>;
