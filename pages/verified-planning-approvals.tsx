@@ -34,7 +34,6 @@ const verifiedBarnet = caseStudies
 const homeownerProjects = verifiedBarnet.filter((project) => HOMEOWNER_PRIORITY.includes(project.slug));
 const otherProjects = verifiedBarnet.filter((project) => !HOMEOWNER_PRIORITY.includes(project.slug));
 const wandsworthProject = caseStudies.find((project) => project.slug === "sistova-road-wandsworth-extension-basement");
-const verifiedReferences = Object.keys(BARNET_COUNCIL_DOCUMENTS);
 
 function projectReferences(project: CaseStudy) {
   const primary = project.reference.match(/\b\d{2}\/\d{3,5}\/[A-Z0-9]+\b/g) || [];
@@ -134,20 +133,7 @@ export default function VerifiedPlanningApprovals({ indexable }: PageProps) {
               <Link href="#verified-projects" className="rounded-full bg-[#287780] px-6 py-3 text-sm font-semibold text-white hover:bg-[#175a63]">Explore verified projects</Link>
               <Link href="/get-drawings-quote?source=verified-approvals" className="rounded-full border border-[#9dbec0] px-6 py-3 text-sm font-semibold text-[#246c75] hover:bg-[#eff8f6]">Get your fixed-fee quote</Link>
             </div>
-            <div className="mt-9 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-xl border border-[#dce9e4] bg-[#f6faf8] p-4">
-                <p className="text-2xl font-semibold tabular-nums text-[#234c50]">{verifiedBarnet.length}</p>
-                <p className="mt-1 text-[12px] leading-5 text-[#547073]">Sample Barnet case-study presentations with official planning evidence</p>
-              </div>
-              <div className="rounded-xl border border-[#dce9e4] bg-[#f6faf8] p-4">
-                <p className="text-2xl font-semibold tabular-nums text-[#234c50]">{verifiedReferences.length}</p>
-                <p className="mt-1 text-[12px] leading-5 text-[#547073]">Distinct council records supporting these examples, including historic outcomes</p>
-              </div>
-              <div className="rounded-xl border border-[#dce9e4] bg-[#f6faf8] p-4">
-                <p className="text-2xl font-semibold tabular-nums text-[#234c50]">1</p>
-                <p className="mt-1 text-[12px] leading-5 text-[#547073]">Wandsworth example with an official council application link</p>
-              </div>
-            </div>
+
           </div>
         </section>
         <section className="border-b border-[#e3e9e5] bg-[#f4f8f6]">
