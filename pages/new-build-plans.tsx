@@ -1,4 +1,4 @@
-import {CoreConversion,CoreProofBar,CoreServiceSchema,CoreFaq} from "../components/CoreConversion";
+import {CoreConversion,CoreServiceSchema,CoreFaq} from "../components/CoreConversion";
 import QuoteSteps from "../components/QuoteSteps";
 import HomeownerServiceJourney from "../components/HomeownerServiceJourney";
 import { businessReference } from "../data/businessSchema";
@@ -509,7 +509,6 @@ export default function NewBuildPlansPage() {
         </header>
 
         <main>
-        <CoreProofBar kind="new-build" anchor="#new-build-quote"/>
           <section id="quote" className="border-b border-slate-200 bg-gradient-to-br from-[#eaf4f6] via-[#f7fafb] to-white">
             <div className="mx-auto max-w-6xl px-4 py-8 lg:px-6 lg:py-10">
               <div className="grid gap-8 lg:grid-cols-[1.08fr,0.92fr] lg:items-stretch">
@@ -753,7 +752,6 @@ export default function NewBuildPlansPage() {
               </div>
             </div>
           </section>
-        <CoreConversion kind="new-build" anchor="#new-build-quote"/>
         <HomeownerServiceJourney current="new-build" quoteAnchor="#new-build-quote" />
 
           <section className="bg-white">
@@ -1210,6 +1208,7 @@ export default function NewBuildPlansPage() {
             </div>
           </section>
 
+        <CoreConversion kind="new-build" anchor="#new-build-quote"/>
           <CoreFaq kind="new-build"/>
                 <ApprovalEvidenceStrip
           slugs={["the-hyde-colindale-major-residential-development","700-woolwich-road-greenwich-two-new-flats"]}
