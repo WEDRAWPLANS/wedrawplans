@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Head from "next/head";
 import {useState} from "react";
-import {approvals,activePostcodePages,publicLocation,formatDecisionDate,boroughDisplayName} from "../data/localPlanningApprovals";
+import {approvals,activePostcodePages,boroughDisplayName} from "../data/localPlanningApprovals";
 import {londonBoroughPostcodes} from "../data/londonBoroughPostcodes";
 import FixedFeePackageStrip from "./FixedFeePackageStrip";
 
@@ -13,7 +13,6 @@ const services=[
  {kind:"building",path:"/building-regulation-drawings",name:"Building Regulations drawings"},
  {kind:"new-build",path:"/new-build-plans",name:"New build and flat conversion drawings"}
 ] as const;
-const flags=["barnet","wandsworth","lambeth","greenwich","camden","hammersmith-and-fulham"];
 const evidenceRefs:Record<CoreKind,string[]>={
  home:["barnet:16/3273/PNH","wandsworth:PA2026/0478/CLP","lambeth:17/04958/SPF","greenwich:20/0899/F"],
  extension:["barnet:16/3273/PNH","barnet:17/2373/HSE","barnet:16/6446/PNH","barnet:17/0872/HSE","barnet:17/4639/HSE","wandsworth:2026/1748","hounslow:P/2026/2306"],
@@ -78,17 +77,6 @@ export function CoreFaq({kind}:{kind:CoreKind}){
 export function CoreServiceLinks(){
  return <nav aria-label="Core architectural services" className="mt-6 flex flex-wrap gap-3 text-sm font-semibold text-teal-800">{services.map(s=><Link key={s.path} href={s.path} className="underline underline-offset-4">{s.name}</Link>)}</nav>;
 }
-export function CoreProofBar({kind,anchor}:{kind:CoreKind;anchor:string}){
- const rows=evidenceRefs[kind].map(id=>approvals.find(a=>a.id===id)).filter(Boolean);
- return <section aria-label="Planning evidence and homeowner journey" className="border-b border-slate-200 bg-[#f3f8f5] px-4 py-4">
- <div className="mx-auto max-w-6xl">
- <p className="font-bold text-[#193f48]">{approvals.length} recorded London council decisions in our planning register</p>
- <p className="mt-1 text-xs text-slate-700">Including permissions, lawful development certificates and prior-approval outcomes; each applies to its own property.</p>
- <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold text-teal-800">{(kind==="home"?flags:Array.from(new Set(rows.map(a=>a.boroughSlug)))).map(b=><Link key={b} className="underline" href={"/areas/"+b}>{boroughDisplayName(b)}</Link>)}</div>
- <div className="mt-3 grid gap-2 sm:grid-cols-3 text-sm"><p><strong>1. Free initial enquiry &amp; fixed quote</strong></p><p><strong>2. Agreed survey &amp; CAD drawings</strong></p><p><strong>3. Council submission support, as agreed</strong></p></div>
- <a href={anchor} className="mt-3 inline-block font-semibold text-teal-800 underline">Request your fixed-fee quote →</a>
- </div></section>;
-}
 function Finder(){
  const [borough,setBorough]=useState("");
  const area=londonBoroughPostcodes[borough];
@@ -110,7 +98,14 @@ export function CoreConversion({kind,anchor}:{kind:CoreKind;anchor:string}){
  return <section id="core-conversion" className="border-b border-slate-200 bg-[#f8faf9] px-4 py-8"><div className="mx-auto max-w-6xl">
  <h2 className="text-2xl font-bold text-[#193f48]">Clear drawing scope and fixed fees</h2><p className="mt-2 text-sm">{focus[kind]}</p><FixedFeePackageStrip kind={kind}/>
  {kind==="home"?<Finder/>:<section className="mt-8"><h3 className="text-xl font-bold">What's included in your architectural drawing pack?</h3><p className="mt-2 text-sm text-slate-700">Typical scope, confirmed in your written quotation. Exact drawings and specialist requirements depend on the site.</p><div className="mt-3 overflow-x-auto"><table className="w-full table-fixed text-left text-xs sm:text-sm"><thead><tr className="bg-[#e6f1ee]"><th className="p-2 w-2/5">Deliverable</th><th className="p-2">Planning / LDC</th><th className="p-2">Building Regulations</th></tr></thead><tbody>{deliverables.map(d=><tr key={d[0]} className="border-b border-slate-200">{d.map((v,i)=><td key={i} className="break-words p-2 align-top">{v}</td>)}</tr>)}</tbody></table></div></section>}
- <section className="mt-8"><h3 className="text-xl font-bold">{kind==="building"?"Projects with technical drawing work":"Selected council decision evidence"}</h3><p className="mt-2 text-sm text-slate-700">{kind==="building"?"These projects include technical design examples. The council planning references below do not establish Building Control approval.":kind==="new-build"?"The examples include flat creation and related commercial or mixed-use changes; not every scheme is a new dwelling.":"Recorded decisions for specific sites; not a guarantee of permission for another property."}</p><div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{rows.map(a=><article key={a.id} className="rounded-xl border border-slate-200 bg-white p-4"><h4 className="font-semibold">{publicLocation(a)}</h4><p className="mt-2 text-sm">{a.summary}</p><p className="mt-2 text-xs">{a.boroughName} · {a.applicationRef} · {formatDecisionDate(a.decisionDate)} · {a.outcome}</p><div className="mt-2 flex flex-wrap gap-2 text-xs font-semibold text-teal-800">{a.existingCaseStudySlug&&<Link className="underline" href={"/case-studies/"+a.existingCaseStudySlug}>Project record</Link>}<Link className="underline" href={"/areas/"+a.boroughSlug}>Borough guide</Link>{activePostcodePages.filter(p=>p.borough===a.boroughSlug&&p.postcode===a.outwardPostcode).map(p=><Link key={p.path} className="underline" href={"/areas/"+p.borough+"/"+p.path}>{p.postcode} local guide</Link>)}</div></article>)}</div></section>
+ <section className="mt-8 border-t border-slate-200 pt-6">
+ <h3 className="text-xl font-bold">Explore selected examples of our projects</h3>
+ <p className="mt-2 text-sm leading-6 text-slate-700">View architectural drawings and project details in our case studies.</p>
+ <Link href="/case-studies" className="mt-3 inline-block font-semibold text-teal-800 underline underline-offset-4">View our projects →</Link>
+ <nav aria-label="Local drawing services" className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-teal-800">
+ {Array.from(new Set(rows.map(a=>a.boroughSlug))).map(b=><Link key={b} href={"/areas/"+b} className="underline">{boroughDisplayName(b)}</Link>)}
+ {activePostcodePages.filter(p=>rows.some(a=>p.borough===a.boroughSlug&&p.postcode===a.outwardPostcode)).map(p=><Link key={p.borough+"/"+p.path} href={"/areas/"+p.borough+"/"+p.path} className="underline">{p.name} {p.postcode}</Link>)}
+ </nav></section>
  <a href={anchor} className="mt-5 inline-flex min-h-12 items-center rounded-full bg-[#236f7b] px-6 py-3 font-bold text-white">Get a fixed-fee quote</a><CoreServiceLinks/>
  </div></section>;
 }
