@@ -1,4 +1,4 @@
-import {CoreConversion,CoreProofBar,CoreServiceSchema,CoreFaq} from "../components/CoreConversion";
+import {CoreConversion,CoreServiceSchema,CoreFaq} from "../components/CoreConversion";
 import QuoteSteps from "../components/QuoteSteps";
 import HomeownerServiceJourney from "../components/HomeownerServiceJourney";
 import { businessReference } from "../data/businessSchema";
@@ -474,7 +474,6 @@ export default function BuildingRegulationDrawingsPage() {
         </header>
 
         <main>
-        <CoreProofBar kind="building" anchor="#quote-form"/>
           <section className="border-b border-slate-200 bg-gradient-to-br from-[#eaf4f6] via-[#f7fafb] to-white">
             <div className="mx-auto max-w-6xl px-4 py-8 lg:px-6 lg:py-10">
               <div className="grid gap-8 lg:grid-cols-[1.04fr,0.96fr] lg:items-start">
@@ -817,7 +816,6 @@ export default function BuildingRegulationDrawingsPage() {
               </div>
             </div>
           </section>
-        <CoreConversion kind="building" anchor="#quote-form"/>
         <HomeownerServiceJourney current="building" quoteAnchor="#quote-form" />
 
           <BuildingRegProofShowcase />
@@ -1147,6 +1145,7 @@ export default function BuildingRegulationDrawingsPage() {
             </div>
           </section>
 
+        <CoreConversion kind="building" anchor="#quote-form"/>
           <CoreFaq kind="building"/>
 
           <section className="border-b border-slate-200 bg-[#f8f4f0] py-12">
