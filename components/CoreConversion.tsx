@@ -66,7 +66,7 @@ const pathFor=(kind:CoreKind)=>services.find(s=>s.kind===kind)?.path||"/";
 export function CoreServiceSchema({kind}:{kind:CoreKind}){
  const url=site+pathFor(kind);
  const data={"@context":"https://schema.org","@graph":[
- {"@type":"Service","@id":url+"#service",name:label(kind)+" in London and M25",url,provider:{"@id":site+"/#organization"},areaServed:{"@type":"AdministrativeArea",name:"Greater London and surrounding M25 areas"},...(["home","extension","loft"].includes(kind)?{offers:{"@type":"Offer",name:"Qualifying straightforward extension or loft planning/LDC drawings",priceSpecification:{"@type":"PriceSpecification",minPrice:750,priceCurrency:"GBP"},url:site+"/price-guide"}}:{})},
+ {"@type":"Service","@id":url+"#service",name:label(kind)+" in London and M25",url,provider:{"@id":site+"/#organization"},areaServed:{"@type":"AdministrativeArea",name:"Greater London and surrounding M25 areas"},...(["home","extension","loft"].includes(kind)?{offers:{"@type":"Offer",name:"Qualifying straightforward extension or loft planning/LDC drawings",priceSpecification:{"@type":"PriceSpecification",minPrice:750,priceCurrency:"GBP"},url:site+"/#price-guide"}}:{})},
  {"@type":"FAQPage","@id":url+"#faq",mainEntity:faqs[kind].map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))}
  ]};
  return <Head><script key="core-service-graph" type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(data).replace(/</g,"\\u003c")}}/></Head>;
