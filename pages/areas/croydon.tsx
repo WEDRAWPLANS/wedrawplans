@@ -69,21 +69,33 @@ export default function CroydonAreaPage() {
   const visibleFaq = useMemo(
     () => [
       {
-        question: "Do I need planning permission for a rear extension in Croydon?",
-        answer: "Not always. Many rear extensions can be permitted development, but it depends on your house type, site constraints, and whether any restrictions apply. We confirm the best route after a quick review of your address and goals.",
+        "question": "Do I need planning permission to convert my garage in Croydon?",
+        "answer": "An internal conversion that stays part of the main home and does not enlarge it may not need a planning application. We check the property’s planning history, any garage or parking conditions, local restrictions, and changes to the exterior. A separate dwelling is a different proposal and may need planning permission."
       },
       {
-        question: "How long does Croydon Council take to decide?",
-        answer: "Timescales vary, but householder applications are often decided about 6 to 8 weeks after validation. If you need certainty for a permitted development style scheme, a Lawful Development Certificate can be a safer option.",
+        "question": "What does a Lawful Development Certificate cover?",
+        "answer": "It confirms that the specific proposal is lawful for planning purposes. For our South Croydon example it covered an integral garage becoming a home office and shower room within the same home. It is not Building Regulations approval and does not mean the same route applies to another address."
       },
       {
-        question: "Do you manage the full application to Croydon Council?",
-        answer: "Yes. We prepare drawings, complete forms, upload documents, submit to the council portal, and respond to planning officer queries through to decision.",
+        "question": "Do I need Building Regulations drawings for a garage conversion?",
+        "answer": "A garage converted to habitable space normally needs Building Regulations approval. A separate technical pack can set out insulation, damp protection, ventilation, fire safety, and floor or wall details. Drainage and structural design may also be needed where a shower room or new openings are proposed."
       },
       {
-        question: "What drawings do I get for building regulations?",
-        answer: "A coordinated package typically includes plans, elevations, sections, key construction details, notes for compliance, and coordination points for structure, ventilation, insulation, and drainage so builders can price and build correctly.",
+        "question": "Do I need planning permission for a rear extension in Croydon?",
+        "answer": "Not always. The route depends on the property type, the proposed size, past extensions, and site restrictions. We check whether the scheme may fall under permitted development, require prior approval, or need a householder planning application before agreeing the drawings."
       },
+      {
+        "question": "What does the fixed fee include?",
+        "answer": "Your written quote lists the drawings, design work and any application support included. We confirm separately if a measured survey, council fees, Building Regulations drawings or structural calculations are needed. The advertised starting price is for qualifying straightforward extension or loft planning drawings, not a blanket price for garage conversions."
+      },
+      {
+        "question": "Can WEDRAWPLANS submit the application to Croydon Council?",
+        "answer": "Yes, when submission support is included in the agreed scope. We can prepare the drawings and forms and liaise with the planning officer. The council makes the decision and its timing depends on the application and when it is validated."
+      },
+      {
+        "question": "What do I need to send for a quote?",
+        "answer": "Start with your property postcode and a short description of the space you want to create. Tell us if it will be a home office, bedroom or shower room, and whether the exterior changes. Photos or existing plans are helpful if you already have them, but you do not need drawings to enquire."
+      }
     ],
     []
   );
@@ -219,13 +231,15 @@ export default function CroydonAreaPage() {
                 </div>
 
                 <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-md">
-                  <Image
-                    src="/images/drawings.jpg"
-                    alt="House extension planning drawing sheet with proposed floor plans, elevations and 3D views"
-                    width={800}
-                    height={500}
-                    className="h-48 w-full object-cover md:h-56"
-                  />
+                  <a href="/croydon-garage-conversion.html" aria-label="View the South Croydon showcase and technical drawing" className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#236f7b]">
+                    <Image
+                      src="/images/case-studies/south-croydon-garage-conversion/proposed-technical-plan.webp"
+                      alt="Original WEDRAWPLANS proposed Building Regulations ground-floor plan for the South Croydon garage conversion"
+                      width={1286}
+                      height={738}
+                      className="block h-auto w-full"
+                    />
+                  </a>
                   <div className="space-y-2 p-5">
                     <h3 className="text-[14px] font-semibold uppercase tracking-[0.14em] text-slate-900">
                       Technical drawings builders can price from
@@ -251,13 +265,6 @@ export default function CroydonAreaPage() {
                   <h3 className="text-[14px] font-semibold uppercase tracking-[0.14em] text-slate-900">
                     Croydon areas we cover
                   </h3>
-                  <Image
-                    src="/images/croydon-area.jpg"
-                    alt="Croydon residential street with two-storey houses and bay windows"
-                    width={800}
-                    height={500}
-                    className="mb-3 rounded-xl object-cover"
-                  />
                   <p className="text-[13px] text-slate-700">Drawings for the whole borough of Croydon, including:</p>
                   <div className="grid grid-cols-2 gap-2 text-[13px] text-slate-700">
                     <ul className="list-disc space-y-1 pl-4">
@@ -384,6 +391,12 @@ export default function CroydonAreaPage() {
                     </div>
                   ))}
                 </div>
+                <p className="mt-5 text-sm text-slate-600">
+                  See the Planning Portal guidance on{" "}
+                  <a href="https://www.planningportal.co.uk/permission/common-projects/garage-conversion/planning-permission/" className="font-semibold text-teal-800 underline">garage conversion planning permission</a>{" "}
+                  and{" "}
+                  <a href="https://www.planningportal.co.uk/permission/common-projects/garage-conversion/building-regulations/" className="font-semibold text-teal-800 underline">Building Regulations</a>.
+                </p>
               </section>
 
               <div className="space-y-3 rounded-2xl border border-emerald-100 bg-emerald-50 p-6">
