@@ -43,8 +43,8 @@ export default function ShopfrontsAndSignagePage() {
         <section className="px-4 pt-10 pb-8 md:pt-14 md:pb-10">
           <div className="mx-auto w-full max-w-6xl">
             <div className="flex items-center justify-between gap-4">
-              <Link href="/commercial" className="text-sm font-semibold text-emerald-700 hover:text-emerald-800">
-                Back to commercial services
+              <Link href="/commercial/restaurant-and-cafe-layouts" className="text-sm font-semibold text-emerald-700 hover:text-emerald-800">
+                Restaurant and café layout drawings
               </Link>
               <div className="hidden sm:flex gap-3">
                 <a href={PHONE_LINK} className="text-sm font-semibold text-gray-900 hover:text-black">

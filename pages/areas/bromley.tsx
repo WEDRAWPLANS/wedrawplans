@@ -610,13 +610,13 @@ export default function BromleyAreaPage() {
                       Residential links
                     </h3>
                     <div className="mt-3 flex flex-wrap gap-2 text-[13px]">
-                      <Link href="/extensions" className="rounded-full border border-slate-300 px-3 py-2 hover:bg-slate-900 hover:text-white">
+                      <Link href="/extension-plans" className="rounded-full border border-slate-300 px-3 py-2 hover:bg-slate-900 hover:text-white">
                         Extension Drawings
                       </Link>
-                      <Link href="/loft-conversion" className="rounded-full border border-slate-300 px-3 py-2 hover:bg-slate-900 hover:text-white">
+                      <Link href="/loft-conversion-plans" className="rounded-full border border-slate-300 px-3 py-2 hover:bg-slate-900 hover:text-white">
                         Loft Drawings
                       </Link>
-                      <Link href="/new-build" className="rounded-full border border-slate-300 px-3 py-2 hover:bg-slate-900 hover:text-white">
+                      <Link href="/new-build-plans" className="rounded-full border border-slate-300 px-3 py-2 hover:bg-slate-900 hover:text-white">
                         New Build Drawings
                       </Link>
                       <Link href="/building-regulation-drawings" className="rounded-full border border-slate-300 px-3 py-2 hover:bg-slate-900 hover:text-white">
@@ -672,15 +672,15 @@ export default function BromleyAreaPage() {
 
               <div className="pt-2 text-[12px] text-slate-600">
                 See also{" "}
-                <Link href="/extensions" className="underline">
+                <Link href="/extension-plans" className="underline">
                   extension drawings
                 </Link>
                 ,{" "}
-                <Link href="/loft-conversion" className="underline">
+                <Link href="/loft-conversion-plans" className="underline">
                   loft drawings
                 </Link>
                 ,{" "}
-                <Link href="/new-build" className="underline">
+                <Link href="/new-build-plans" className="underline">
                   new build drawings
                 </Link>
                 ,{" "}
@@ -846,13 +846,13 @@ export default function BromleyAreaPage() {
                 <Link href="/areas" className="hover:text-white">
                   Areas We Cover
                 </Link>
-                <Link href="/extensions" className="hover:text-white">
+                <Link href="/extension-plans" className="hover:text-white">
                   Extension Drawings
                 </Link>
-                <Link href="/loft-conversion" className="hover:text-white">
+                <Link href="/loft-conversion-plans" className="hover:text-white">
                   Loft Drawings
                 </Link>
-                <Link href="/new-build" className="hover:text-white">
+                <Link href="/new-build-plans" className="hover:text-white">
                   New Build
                 </Link>
                 <Link href="/building-regulation-drawings" className="hover:text-white">

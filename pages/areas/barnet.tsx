@@ -624,7 +624,7 @@ export default function BarnetAreaPage() {
                   </p>
                   <div className="mt-4">
                     <Link
-                      href="/new-build"
+                      href="/new-build-plans"
                       className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-[13px] font-semibold text-slate-800 shadow-sm hover:bg-slate-900 hover:text-white"
                     >
                       View larger residential development work
@@ -864,15 +864,15 @@ export default function BarnetAreaPage() {
 
               <div className="pt-2 text-[12px] text-slate-600">
                 See also{" "}
-                <Link href="/extensions" className="underline">
+                <Link href="/extension-plans" className="underline">
                   extension drawings
                 </Link>
                 ,{" "}
-                <Link href="/loft-conversion" className="underline">
+                <Link href="/loft-conversion-plans" className="underline">
                   loft drawings
                 </Link>
                 ,{" "}
-                <Link href="/new-build" className="underline">
+                <Link href="/new-build-plans" className="underline">
                   new build drawings
                 </Link>
                 ,{" "}
@@ -1029,13 +1029,13 @@ export default function BarnetAreaPage() {
                 <Link href="/areas" className="hover:text-white">
                   Areas We Cover
                 </Link>
-                <Link href="/extensions" className="hover:text-white">
+                <Link href="/extension-plans" className="hover:text-white">
                   Extension Drawings
                 </Link>
-                <Link href="/loft-conversion" className="hover:text-white">
+                <Link href="/loft-conversion-plans" className="hover:text-white">
                   Loft Drawings
                 </Link>
-                <Link href="/new-build" className="hover:text-white">
+                <Link href="/new-build-plans" className="hover:text-white">
                   New Build
                 </Link>
                 <Link href="/building-regulation-drawings" className="hover:text-white">
