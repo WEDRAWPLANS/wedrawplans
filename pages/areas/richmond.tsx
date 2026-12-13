@@ -623,15 +623,15 @@ export default function RichmondAreaPage() {
 
               <div className="pt-2 text-[12px] text-slate-600">
                 See also{" "}
-                <Link href="/extensions" className="underline">
+                <Link href="/extension-plans" className="underline">
                   extension drawings
                 </Link>
                 ,{" "}
-                <Link href="/loft-conversion" className="underline">
+                <Link href="/loft-conversion-plans" className="underline">
                   loft drawings
                 </Link>
                 ,{" "}
-                <Link href="/new-build" className="underline">
+                <Link href="/new-build-plans" className="underline">
                   new build drawings
                 </Link>
                 ,{" "}
@@ -785,13 +785,13 @@ export default function RichmondAreaPage() {
                 <Link href="/areas" className="hover:text-white">
                   Areas We Cover
                 </Link>
-                <Link href="/extensions" className="hover:text-white">
+                <Link href="/extension-plans" className="hover:text-white">
                   Extension Drawings
                 </Link>
-                <Link href="/loft-conversion" className="hover:text-white">
+                <Link href="/loft-conversion-plans" className="hover:text-white">
                   Loft Drawings
                 </Link>
-                <Link href="/new-build" className="hover:text-white">
+                <Link href="/new-build-plans" className="hover:text-white">
                   New Build
                 </Link>
                 <Link href="/building-regulation-drawings" className="hover:text-white">

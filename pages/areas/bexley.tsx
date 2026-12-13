@@ -420,13 +420,13 @@ export default function BexleyAreaPage() {
                 <Link href="/areas" className="hover:text-white">
                   Areas We Cover
                 </Link>
-                <Link href="/extensions" className="hover:text-white">
+                <Link href="/extension-plans" className="hover:text-white">
                   Extension Drawings
                 </Link>
-                <Link href="/loft-conversion" className="hover:text-white">
+                <Link href="/loft-conversion-plans" className="hover:text-white">
                   Loft Drawings
                 </Link>
-                <Link href="/new-build" className="hover:text-white">
+                <Link href="/new-build-plans" className="hover:text-white">
                   New Build
                 </Link>
                 <Link href="/building-regulation-drawings" className="hover:text-white">

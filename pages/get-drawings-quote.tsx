@@ -1022,7 +1022,7 @@ export default function GetDrawingsQuotePage() {
                     extension plans
                   </a>
                   ,{" "}
-                  <a href="/loft-plans" style={{ textDecoration: "underline" }}>
+                  <a href="/loft-conversion-plans" style={{ textDecoration: "underline" }}>
                     loft plans
                   </a>{" "}
                   and{" "}

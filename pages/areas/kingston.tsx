@@ -370,7 +370,7 @@ export default function KingstonAreaPage() {
                   extension plans
                 </a>
                 ,{" "}
-                <a href="/loft-plans" className="underline">
+                <a href="/loft-conversion-plans" className="underline">
                   loft plans
                 </a>{" "}
                 and{" "}
