@@ -143,10 +143,10 @@ export default function CroydonAreaPage() {
             formId="croydon-quote"
             headline="Plans for extensions, lofts and building regs in Croydon"
             featuredDrawing={{
-              src: "/images/case-studies/south-croydon-garage-conversion/proposed-drawing.webp",
-              alt: "Original WEDRAWPLANS drawing: proposed 3D views and front and rear elevations for a South Croydon garage conversion",
+              src: "/images/case-studies/south-croydon-garage-conversion/existing-and-proposed-front-views.webp",
+              alt: "Original WEDRAWPLANS 3D drawings showing the South Croydon garage door on the left and proposed window on the right",
               href: "/croydon-garage-conversion.html",
-              title: "Garage conversion: proposed 3D views and elevations",
+              title: "Garage conversion: before and proposed after",
             }}
           />
 
