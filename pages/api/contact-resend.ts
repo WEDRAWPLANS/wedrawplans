@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import crypto from "crypto";
+import { getOutwardCode } from "../../lib/ukOutwardCode";
 
 type Data = { success: true } | { success: false; error: string };
 
@@ -168,12 +169,6 @@ function toText(value: unknown) {
 
 function normalisePostcode(value: string) {
   return value.trim().toUpperCase().replace(/\s+/g, " ");
-}
-
-function getOutwardCode(postcode: string) {
-  const cleaned = postcode.toUpperCase().replace(/\s+/g, "");
-  const match = cleaned.match(/^([A-Z]{1,2}\d[A-Z\d]?)/);
-  return match ? match[1] : "";
 }
 
 function detectPostcodeIntel(postcode: string): PostcodeIntel {

@@ -267,13 +267,8 @@ export default function CommercialShopfrontDrawingsPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center rounded-xl border border-slate-300 px-6 py-4 text-base font-semibold text-slate-900 transition hover:border-slate-400 hover:bg-white"
-                    onClick={() =>
-                      trackEvent("whatsapp_click", {
-                        event_category: "commercial_cta",
-                        event_label: "hero_whatsapp_click",
-                        page_path: "/commercial/shopfronts",
-                      })
-                    }
+                    data-wdp-whatsapp-category="commercial_cta"
+                    data-wdp-whatsapp-label="hero_whatsapp_click"
                   >
                     WhatsApp us
                   </a>
@@ -797,13 +792,8 @@ export default function CommercialShopfrontDrawingsPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center rounded-xl border border-slate-300 px-4 py-3 font-semibold text-slate-900 transition hover:border-slate-400 hover:bg-slate-50"
-                      onClick={() =>
-                        trackEvent("whatsapp_click", {
-                          event_category: "commercial_cta",
-                          event_label: "sidebar_whatsapp_click",
-                          page_path: "/commercial/shopfronts",
-                        })
-                      }
+                      data-wdp-whatsapp-category="commercial_cta"
+                      data-wdp-whatsapp-label="sidebar_whatsapp_click"
                     >
                       WhatsApp us
                     </a>

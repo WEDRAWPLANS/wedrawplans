@@ -532,7 +532,7 @@ export default function GetDrawingsQuotePage() {
                           htmlFor="phone"
                           style={{ display: "block", marginBottom: 6, fontWeight: 700 }}
                         >
-                          Phone number (optional)
+                          Phone / WhatsApp (optional)
                         </label>
                         <input
                           id="phone"

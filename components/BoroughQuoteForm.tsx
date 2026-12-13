@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FocusEvent, type FormEvent } from "react";
 import Link from "next/link";
 import { BOROUGH_QUOTE_ID } from "../data/londonAreas";
 import { submitBoroughLead } from "../lib/submitBoroughLead";
@@ -11,8 +11,28 @@ type Props = {
 
 export default function BoroughQuoteForm({ boroughName, formId, outwardPostcode }: Props) {
   const submittingRef = useRef(false);
+  const startedRef = useRef(false);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const submitting = status === "sending";
+
+  function trackFormStart(event: FocusEvent<HTMLFormElement>) {
+    const field = event.target;
+    if (startedRef.current || !(field instanceof HTMLElement)) return;
+    const name = field.getAttribute("name");
+    if (!name || !["postcode", "projectDetails", "name", "email", "phone"].includes(name)) return;
+    if (typeof window.gtag !== "function") return;
+    startedRef.current = true;
+    try {
+      // Track field names only, never customer-entered content.
+      window.gtag("event", "form_start", {
+        form_name: "borough_quote",
+        first_field_name: name,
+        page_path: window.location.pathname,
+      });
+    } catch {
+      // Analytics must not interfere with the enquiry.
+    }
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -51,7 +71,7 @@ export default function BoroughQuoteForm({ boroughName, formId, outwardPostcode 
       <p className="mt-2 text-sm leading-5 text-[#52686e]">
         A short description is enough. No drawings needed.
       </p>
-      <form onSubmit={handleSubmit} onChange={() => { if (status === "sent") setStatus("idle"); }} aria-labelledby={titleId} className="mt-4 space-y-3 text-[13px]">
+      <form onSubmit={handleSubmit} onFocusCapture={trackFormStart} onChange={() => { if (status === "sent") setStatus("idle"); }} aria-labelledby={titleId} className="mt-4 space-y-3 text-[13px]">
         <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
         <input type="hidden" name="service" value="Homeowner project enquiry" readOnly />
         <div>
