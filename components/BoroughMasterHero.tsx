@@ -11,6 +11,8 @@ type BoroughHeroProps = {
   boroughName: string;
   formId: string;
   headline: string;
+  /** Opt out of the decorative mobile and desktop drawing previews. */
+  hideDrawingPreview?: boolean;
   /** Optional borough-specific illustration. Other boroughs keep their existing drawing preview. */
   showcaseImage?: { src: string; alt: string; fit?: "cover" | "contain"; watermarkEmbedded?: boolean; caption?: string };
 };
@@ -84,7 +86,7 @@ export function BoroughMasterHeader({ boroughName }: BoroughHeaderProps) {
  * composition. £750 applies ONLY to qualifying planning drawings,
  * never to an inclusive Building Regulations package.
  */
-export default function BoroughMasterHero({ boroughName, formId, headline, showcaseImage }: BoroughHeroProps) {
+export default function BoroughMasterHero({ boroughName, formId, headline, showcaseImage, hideDrawingPreview = false }: BoroughHeroProps) {
   return (
     <section className="w-full min-w-0 border-b border-slate-200 bg-[#fdf8f3]">
       <div className="mx-auto flex max-w-5xl min-w-0 flex-col gap-5 px-4 py-6 lg:flex-row lg:gap-8 lg:px-6 lg:py-10">
@@ -134,32 +136,9 @@ export default function BoroughMasterHero({ boroughName, formId, headline, showc
             <li>Planning applications and Building Regulations drawing packs</li>
             <li>Fixed fees agreed in writing before instruction</li>
           </ul>
-          <div className="mt-6 hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:block">
-            <div className="relative h-[190px] w-full bg-[#f4f8f7]">
-              <Image
-                src={showcaseImage?.src || "/images/drawings.jpg"}
-                alt={showcaseImage?.alt || "House extension planning drawing sheet with proposed floor plans, elevations and 3D views"}
-                fill
-                sizes="(max-width: 1024px) 100vw, 520px"
-                loading="lazy"
-                className={showcaseImage?.fit === "contain" ? "object-contain" : showcaseImage ? "object-cover" : "object-contain"}
-              />
-              {showcaseImage && !showcaseImage.watermarkEmbedded ? <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"><span className="-rotate-[24deg] whitespace-nowrap text-[clamp(22px,4vw,44px)] font-extrabold tracking-[.10em] text-slate-500/5">WEDRAWPLANS</span></span> : null}
-            </div>
-            <div className="p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-900">Our drawing packages</p>
-              <p className="mt-2 text-[13px] text-slate-700">
-                Existing and proposed plans, elevations and supporting information tailored to your project and the relevant local authority.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div id={formId} className="min-w-0 scroll-mt-5 lg:w-1/2">
-          <div className="rounded-2xl border border-[#e0e7e3] bg-white p-5 shadow-md sm:p-6">
-            <BoroughQuoteForm boroughName={boroughName} formId={formId} />
-            <div className="mt-5 overflow-hidden rounded-xl border border-[#e0e8e4] bg-[#f7faf9] lg:hidden">
-              <div className={showcaseImage ? (showcaseImage.fit === "contain" ? "relative aspect-[1.414/1] max-h-[285px] w-full bg-[#f1f5f2]" : "relative aspect-[16/10] max-h-[285px] w-full bg-[#f1f5f2]") : "relative h-[140px] w-full bg-[#f7faf9]"}>
+          {!hideDrawingPreview && (
+            <div className="mt-6 hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:block">
+              <div className="relative h-[190px] w-full bg-[#f4f8f7]">
                 <Image
                   src={showcaseImage?.src || "/images/drawings.jpg"}
                   alt={showcaseImage?.alt || "House extension planning drawing sheet with proposed floor plans, elevations and 3D views"}
@@ -168,12 +147,39 @@ export default function BoroughMasterHero({ boroughName, formId, headline, showc
                   loading="lazy"
                   className={showcaseImage?.fit === "contain" ? "object-contain" : showcaseImage ? "object-cover" : "object-contain"}
                 />
-                {showcaseImage && !showcaseImage.watermarkEmbedded ? <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"><span className="-rotate-[24deg] whitespace-nowrap text-[clamp(25px,5vw,50px)] font-extrabold tracking-[.10em] text-slate-500/5">WEDRAWPLANS</span></span> : null}
+                {showcaseImage && !showcaseImage.watermarkEmbedded ? <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"><span className="-rotate-[24deg] whitespace-nowrap text-[clamp(22px,4vw,44px)] font-extrabold tracking-[.10em] text-slate-500/5">WEDRAWPLANS</span></span> : null}
               </div>
-              <p className="p-3 text-[12px] leading-5 text-slate-600">
-                {showcaseImage?.caption || `Planning, extension and Building Control drawing advice for ${boroughName} and surrounding areas.`}
-              </p>
+              <div className="p-4">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-900">Our drawing packages</p>
+                <p className="mt-2 text-[13px] text-slate-700">
+                  Existing and proposed plans, elevations and supporting information tailored to your project and the relevant local authority.
+                </p>
+              </div>
             </div>
+          )}
+        </div>
+
+        <div id={formId} className="min-w-0 scroll-mt-5 lg:w-1/2">
+          <div className="rounded-2xl border border-[#e0e7e3] bg-white p-5 shadow-md sm:p-6">
+            <BoroughQuoteForm boroughName={boroughName} formId={formId} />
+            {!hideDrawingPreview && (
+              <div className="mt-5 overflow-hidden rounded-xl border border-[#e0e8e4] bg-[#f7faf9] lg:hidden">
+                <div className={showcaseImage ? (showcaseImage.fit === "contain" ? "relative aspect-[1.414/1] max-h-[285px] w-full bg-[#f1f5f2]" : "relative aspect-[16/10] max-h-[285px] w-full bg-[#f1f5f2]") : "relative h-[140px] w-full bg-[#f7faf9]"}>
+                  <Image
+                    src={showcaseImage?.src || "/images/drawings.jpg"}
+                    alt={showcaseImage?.alt || "House extension planning drawing sheet with proposed floor plans, elevations and 3D views"}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 520px"
+                    loading="lazy"
+                    className={showcaseImage?.fit === "contain" ? "object-contain" : showcaseImage ? "object-cover" : "object-contain"}
+                  />
+                  {showcaseImage && !showcaseImage.watermarkEmbedded ? <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"><span className="-rotate-[24deg] whitespace-nowrap text-[clamp(25px,5vw,50px)] font-extrabold tracking-[.10em] text-slate-500/5">WEDRAWPLANS</span></span> : null}
+                </div>
+                <p className="p-3 text-[12px] leading-5 text-slate-600">
+                  {showcaseImage?.caption || `Planning, extension and Building Control drawing advice for ${boroughName} and surrounding areas.`}
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </div>
