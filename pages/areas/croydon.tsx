@@ -128,8 +128,6 @@ export default function CroydonAreaPage() {
         <main>
           <BoroughMasterHero boroughName={"Croydon"} formId={"croydon-quote"} headline={"Plans for extensions, lofts and building regs in Croydon"} />
 
-          <ServiceInternalLinks boroughName="Croydon" />
-
           <section aria-labelledby="croydon-garage-case-heading" className="border-b border-slate-200 bg-white py-8">
             <div className="mx-auto max-w-5xl px-4 lg:px-6">
               <article className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
@@ -146,6 +144,8 @@ export default function CroydonAreaPage() {
               </article>
             </div>
           </section>
+
+          <ServiceInternalLinks boroughName="Croydon" />
 
           <section className="border-b border-slate-200 bg-white py-10">
             <div className="mx-auto max-w-5xl space-y-10 px-4 lg:px-6">
