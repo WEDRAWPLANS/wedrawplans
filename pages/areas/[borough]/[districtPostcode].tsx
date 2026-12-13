@@ -51,7 +51,7 @@ export default function DistrictPostcodePage({borough,districtPostcode,indexable
             <p className="mt-2 text-3xl font-bold text-[#236f7b]">From £750</p>
             <p className="mt-3 text-sm leading-6 text-slate-700">{faq[1].a}</p>
             <Link className="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-[#236f7b] px-6 py-3 font-semibold text-white" href="#borough-quote">Request a fixed-fee quote →</Link>
-            <Link className="mt-4 block text-sm font-semibold text-teal-800 underline" href="/price-guide">See our price guide</Link>
+            <Link className="mt-4 block text-sm font-semibold text-teal-800 underline" href="/#price-guide">See our price guide</Link>
           </aside>
         </div>
         <div className="mt-8"><FixedFeePackageStrip /></div>
