@@ -25,7 +25,6 @@ const BARNET_DESCRIPTION = "Fixed-fee planning drawings for house extensions and
 
 const BARNET_EXTENSION_ELEVATIONS = "/images/case-studies/leicester-road-barnet-combined-extension/01-planning-existing-proposed-side-elevations.webp";
 const BARNET_TECHNICAL_DRAWING = "/images/case-studies/leicester-road-barnet-combined-extension/06-building-regulations-plan-services-u-values.webp";
-const BARNET_MAP_IMAGE = "/images/barnet-area-map.jpg";
 
 const BARNET_HOMEOWNER_EXAMPLES = [
   {
@@ -632,13 +631,6 @@ export default function BarnetAreaPage() {
                   <h3 className="text-[14px] font-semibold uppercase tracking-[0.14em] text-slate-900">
                     Barnet areas we cover
                   </h3>
-                  <Image
-                    src={BARNET_MAP_IMAGE}
-                    alt="Barnet area map covering Finchley Hendon Mill Hill Whetstone High Barnet and surrounding areas"
-                    width={1600}
-                    height={1000}
-                    className="mb-3 rounded-xl object-cover"
-                  />
                   <p className="text-[13px] text-slate-700">Drawings for the whole borough of Barnet, including:</p>
                   <div className="grid grid-cols-2 gap-2 text-[13px] text-slate-700">
                     <ul className="list-disc space-y-1 pl-4">
@@ -680,7 +672,6 @@ export default function BarnetAreaPage() {
                       <li>Refurbishment and insulation upgrades</li>
                     </ul>
                   </div>
-
                 </div>
               </div>
 
