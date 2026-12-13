@@ -7,10 +7,13 @@ type BoroughHeaderProps = {
   boroughName: string;
 };
 
+type FeaturedDrawing = { src: string; alt: string; href: string; title: string };
+
 type BoroughHeroProps = {
   boroughName: string;
   formId: string;
   headline: string;
+  featuredDrawing?: FeaturedDrawing;
   /** Optional borough-specific illustration. Other boroughs keep their existing drawing preview. */
   showcaseImage?: { src: string; alt: string; fit?: "cover" | "contain"; watermarkEmbedded?: boolean; caption?: string };
 };
@@ -84,7 +87,20 @@ export function BoroughMasterHeader({ boroughName }: BoroughHeaderProps) {
  * composition. £750 applies ONLY to qualifying planning drawings,
  * never to an inclusive Building Regulations package.
  */
-export default function BoroughMasterHero({ boroughName, formId, headline, showcaseImage }: BoroughHeroProps) {
+function FeaturedDrawingCard({ drawing, className }: { drawing: FeaturedDrawing; className: string }) {
+  return (
+    <a href={drawing.href} className={`group overflow-hidden rounded-2xl border border-[#cbded9] bg-white shadow-sm transition hover:border-[#236f7b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#236f7b] ${className}`}>
+      <Image src={drawing.src} alt={drawing.alt} width={1100} height={661} sizes="(min-width: 1024px) 480px, 100vw" loading="lazy" className="block h-auto w-full" />
+      <div className="p-4">
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#236f7b]">South Croydon project</p>
+        <p className="mt-1 text-[15px] font-semibold text-slate-900">{drawing.title}</p>
+        <p className="mt-2 text-[13px] font-semibold text-[#236f7b] underline underline-offset-4">View the full project and drawings <span aria-hidden="true">→</span></p>
+      </div>
+    </a>
+  );
+}
+
+export default function BoroughMasterHero({ boroughName, formId, headline, showcaseImage, featuredDrawing }: BoroughHeroProps) {
   return (
     <section className="w-full min-w-0 border-b border-slate-200 bg-[#fdf8f3]">
       <div className="mx-auto flex max-w-5xl min-w-0 flex-col gap-5 px-4 py-6 lg:flex-row lg:gap-8 lg:px-6 lg:py-10">
@@ -134,6 +150,7 @@ export default function BoroughMasterHero({ boroughName, formId, headline, showc
             <li>Planning applications and Building Regulations drawing packs</li>
             <li>Fixed fees agreed in writing before instruction</li>
           </ul>
+          {featuredDrawing ? <FeaturedDrawingCard drawing={featuredDrawing} className="mt-6 hidden lg:block" /> : (
           <div className="mt-6 hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:block">
             <div className="relative h-[190px] w-full bg-[#f4f8f7]">
               <Image
@@ -153,11 +170,13 @@ export default function BoroughMasterHero({ boroughName, formId, headline, showc
               </p>
             </div>
           </div>
+          )}
         </div>
 
         <div id={formId} className="min-w-0 scroll-mt-5 lg:w-1/2">
           <div className="rounded-2xl border border-[#e0e7e3] bg-white p-5 shadow-md sm:p-6">
             <BoroughQuoteForm boroughName={boroughName} formId={formId} />
+            {featuredDrawing ? <FeaturedDrawingCard drawing={featuredDrawing} className="mt-5 block lg:hidden" /> : (
             <div className="mt-5 overflow-hidden rounded-xl border border-[#e0e8e4] bg-[#f7faf9] lg:hidden">
               <div className={showcaseImage ? (showcaseImage.fit === "contain" ? "relative aspect-[1.414/1] max-h-[285px] w-full bg-[#f1f5f2]" : "relative aspect-[16/10] max-h-[285px] w-full bg-[#f1f5f2]") : "relative h-[140px] w-full bg-[#f7faf9]"}>
                 <Image
@@ -174,6 +193,7 @@ export default function BoroughMasterHero({ boroughName, formId, headline, showc
                 {showcaseImage?.caption || `Planning, extension and Building Control drawing advice for ${boroughName} and surrounding areas.`}
               </p>
             </div>
+            )}
           </div>
         </div>
       </div>

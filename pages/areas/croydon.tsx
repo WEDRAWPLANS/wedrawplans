@@ -126,7 +126,17 @@ export default function CroydonAreaPage() {
       <div className="min-h-screen w-full min-w-0 overflow-x-clip bg-[#f8f4f0] text-slate-900">
         <BoroughMasterHeader boroughName={"Croydon"} />
         <main>
-          <BoroughMasterHero boroughName={"Croydon"} formId={"croydon-quote"} headline={"Plans for extensions, lofts and building regs in Croydon"} />
+          <BoroughMasterHero
+            boroughName="Croydon"
+            formId="croydon-quote"
+            headline="Plans for extensions, lofts and building regs in Croydon"
+            featuredDrawing={{
+              src: "/images/case-studies/south-croydon-garage-conversion/proposed-drawing.webp",
+              alt: "Original WEDRAWPLANS drawing: proposed 3D views and front and rear elevations for a South Croydon garage conversion",
+              href: "/croydon-garage-conversion.html",
+              title: "Garage conversion: proposed 3D views and elevations",
+            }}
+          />
 
           <section aria-labelledby="croydon-garage-case-heading" className="border-b border-slate-200 bg-white py-8">
             <div className="mx-auto max-w-5xl px-4 lg:px-6">
