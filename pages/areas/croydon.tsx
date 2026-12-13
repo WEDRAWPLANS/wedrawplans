@@ -130,6 +130,23 @@ export default function CroydonAreaPage() {
 
           <ServiceInternalLinks boroughName="Croydon" />
 
+          <section aria-labelledby="croydon-garage-case-heading" className="border-b border-slate-200 bg-white py-8">
+            <div className="mx-auto max-w-5xl px-4 lg:px-6">
+              <article className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
+                <p className="text-xs font-semibold uppercase tracking-wider text-teal-800">South Croydon project</p>
+                <h2 id="croydon-garage-case-heading" className="mt-2 text-xl font-semibold">
+                  Garage conversion for a home office and shower room
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-700">
+                  WEDRAWPLANS prepared drawings to convert an existing integral garage. Croydon Council granted a Lawful Development Certificate for the proposed works.
+                </p>
+                <a href="/croydon-garage-conversion.html" className="mt-3 inline-flex min-h-[44px] items-center font-semibold text-teal-800 underline underline-offset-4">
+                  View the South Croydon garage conversion case study
+                </a>
+              </article>
+            </div>
+          </section>
+
           <section className="border-b border-slate-200 bg-white py-10">
             <div className="mx-auto max-w-5xl space-y-10 px-4 lg:px-6">
               <div className="grid items-start gap-10 md:grid-cols-[1.7fr,1.3fr]">
