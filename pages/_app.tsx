@@ -59,7 +59,12 @@ export default function App({ Component, pageProps }: AppProps) {
       const link = event.target.closest("a[href]");
       if (!link) return;
 
-      const destination = new URL(link.getAttribute("href") || "", window.location.href);
+      let destination: URL;
+      try {
+        destination = new URL(link.getAttribute("href") || "", window.location.href);
+      } catch {
+        return;
+      }
       if (destination.hostname !== "wa.me" || destination.pathname !== "/442036548508") return;
 
       const analyticsWindow = window as typeof window & {
@@ -67,9 +72,12 @@ export default function App({ Component, pageProps }: AppProps) {
       };
       // Leave consent handling to the existing Google tag; never pass prefilled
       // WhatsApp message content (which might contain personal information).
+      const label = link.getAttribute("data-wdp-whatsapp-label");
+      const category = link.getAttribute("data-wdp-whatsapp-category");
       analyticsWindow.gtag?.("event", "whatsapp_click", {
-        event_category: "lead",
-        event_label: "whatsapp_click",
+        event_category: category || "lead",
+        event_label: label || "whatsapp_click",
+        ...(label ? { page_path: window.location.pathname } : {}),
       });
     }
 

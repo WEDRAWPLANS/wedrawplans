@@ -14,6 +14,7 @@ import HomeGoogleReviews from "../components/HomeGoogleReviews";
 import WhatsAppIcon from "../components/WhatsAppIcon";
 import WarbeckWatermark from "../components/WarbeckWatermark";
 import { isValidLeadEmail } from "../lib/submitBoroughLead";
+import { getOutwardCode } from "../lib/ukOutwardCode";
 
 const PHONE_DISPLAY = "020 3654 8508";
 const PHONE_LINK = "tel:+442036548508";
@@ -385,12 +386,6 @@ const POSTCODE_RULES: Array<{
 
 function normalisePostcode(value: string) {
   return value.trim().toUpperCase().replace(/\s+/g, " ");
-}
-
-function getOutwardCode(postcode: string) {
-  const cleaned = postcode.toUpperCase().replace(/\s+/g, "");
-  const match = cleaned.match(/^([A-Z]{1,2}\d[A-Z\d]?)/);
-  return match ? match[1] : "";
 }
 
 function detectPostcodeIntel(postcode: string): PostcodeIntel {
