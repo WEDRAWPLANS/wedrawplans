@@ -8,7 +8,7 @@ import FixedFeePackageStrip from "./FixedFeePackageStrip";
 import {CoreServiceLinks} from "./CoreConversion";
 import { caseStudyBySlug } from "../data/caseStudies";
 
-type Props = { slug: string };
+type Props = { slug: string; includesMeasuredSurvey?: boolean };
 
 const SERVICE_LINKS = [
   { href: "/extension-plans", label: "Extension plans", detail: "Existing and proposed plans, elevations and supporting planning information." },
@@ -16,7 +16,7 @@ const SERVICE_LINKS = [
   { href: "/building-regulation-drawings", label: "Building Regulation drawings", detail: "Construction details and Building Control information, with structural engineer coordination as required." },
 ];
 
-export default function BoroughIntentCapture({ slug }: Props) {
+export default function BoroughIntentCapture({ slug, includesMeasuredSurvey = false }: Props) {
   const info = boroughIntent[slug];
   if (!info) return null;
   const hasLocalQuote = hasLondonBoroughQuote(`/areas/${slug}`);
@@ -88,7 +88,7 @@ export default function BoroughIntentCapture({ slug }: Props) {
             </p>
           </div>
         </div>
-        {hasLocalQuote && <><FixedFeePackageStrip /><CoreServiceLinks /></>}
+        {hasLocalQuote && <><FixedFeePackageStrip includesMeasuredSurvey={includesMeasuredSurvey} /><CoreServiceLinks /></>}
         <div className="mt-8 flex flex-wrap items-center gap-3 rounded-xl bg-[#173e46] p-5 text-white">
           <div className="min-w-0 flex-1">
             <h3 className="text-lg font-semibold">Get a fixed-fee drawing quote in {info.name}</h3>

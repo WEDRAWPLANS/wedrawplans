@@ -7,13 +7,14 @@ type BoroughHeaderProps = {
   boroughName: string;
 };
 
-type FeaturedDrawing = { src: string; alt: string; href: string; title: string };
+type FeaturedDrawing = { src: string; alt: string; href: string; title: string; label?: string; width?: number; height?: number };
 
 type BoroughHeroProps = {
   boroughName: string;
   formId: string;
   headline: string;
   featuredDrawing?: FeaturedDrawing;
+  includesMeasuredSurvey?: boolean;
   /** Optional borough-specific illustration. Other boroughs keep their existing drawing preview. */
   showcaseImage?: { src: string; alt: string; fit?: "cover" | "contain"; watermarkEmbedded?: boolean; caption?: string };
 };
@@ -90,9 +91,9 @@ export function BoroughMasterHeader({ boroughName }: BoroughHeaderProps) {
 function FeaturedDrawingCard({ drawing, className }: { drawing: FeaturedDrawing; className: string }) {
   return (
     <a href={drawing.href} className={`group overflow-hidden rounded-2xl border border-[#cbded9] bg-white shadow-sm transition hover:border-[#236f7b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#236f7b] ${className}`}>
-      <Image src={drawing.src} alt={drawing.alt} width={1194} height={410} sizes="(min-width: 1024px) 480px, 100vw" loading="lazy" className="block h-auto w-full" />
+      <Image src={drawing.src} alt={drawing.alt} width={drawing.width ?? 1194} height={drawing.height ?? 410} sizes="(min-width: 1024px) 480px, 100vw" loading="lazy" className="block h-auto w-full" />
       <div className="p-4">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#236f7b]">Sample of approved work · South Croydon</p>
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#236f7b]">{drawing.label ?? "Sample of approved work · South Croydon"}</p>
         <p className="mt-1 text-[15px] font-semibold text-slate-900">{drawing.title}</p>
         <p className="mt-2 text-[13px] font-semibold text-[#236f7b] underline underline-offset-4">View the full project and drawings <span aria-hidden="true">→</span></p>
       </div>
@@ -100,7 +101,7 @@ function FeaturedDrawingCard({ drawing, className }: { drawing: FeaturedDrawing;
   );
 }
 
-export default function BoroughMasterHero({ boroughName, formId, headline, showcaseImage, featuredDrawing }: BoroughHeroProps) {
+export default function BoroughMasterHero({ boroughName, formId, headline, showcaseImage, featuredDrawing, includesMeasuredSurvey = false }: BoroughHeroProps) {
   return (
     <section className="w-full min-w-0 border-b border-slate-200 bg-[#fdf8f3]">
       <div className="mx-auto flex max-w-5xl min-w-0 flex-col gap-5 px-4 py-6 lg:flex-row lg:gap-8 lg:px-6 lg:py-10">
@@ -118,11 +119,10 @@ export default function BoroughMasterHero({ boroughName, formId, headline, showc
                 Planning &amp; Building Regulations Drawing Packages
               </p>
               <p className="mt-2 text-[14px] font-normal leading-6 text-[#53666d]">
-                Planning drawings from <span className="font-medium text-[#274047]">£750</span> for suitable projects
+                {includesMeasuredSurvey ? <>Measured site survey + planning drawings from <span className="font-medium text-[#274047]">£750</span></> : <>Planning drawings from <span className="font-medium text-[#274047]">£750</span> for suitable projects</>}
               </p>
               <p className="mt-3 text-[13px] leading-6 text-[#53666d]">
-                For suitable straightforward house extension and loft conversion planning drawings.
-                Your written fixed-fee quote sets out the included work.
+                {includesMeasuredSurvey ? "For qualifying straightforward single-storey extensions and loft conversions in Barnet. Your written fixed-fee quote sets out the drawings and any submission support." : "For suitable straightforward house extension and loft conversion planning drawings. Your written fixed-fee quote sets out the included work."}
               </p>
               <a
                 href={BOROUGH_QUOTE_ANCHOR}
@@ -131,7 +131,7 @@ export default function BoroughMasterHero({ boroughName, formId, headline, showc
                 Get your fixed-fee quote
               </a>
               <p className="mt-3 text-[11px] leading-[1.65] text-[#667b80]">
-                Council application fees, measured surveys, structural calculations and technical Building Regulations drawings are separate where required.
+                {includesMeasuredSurvey ? "Council application fees, structural calculations and technical Building Regulations drawings are separate where required." : "Council application fees, measured surveys, structural calculations and technical Building Regulations drawings are separate where required."}
               </p>
             </div>
           </div>
