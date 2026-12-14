@@ -1,3 +1,4 @@
+import MillHillPortfolio from "../../components/MillHillPortfolio";
 import { BarnetProjectConnections } from "../../components/BarnetProjectConnections";
 import { createFaqPageSchema } from "../../lib/faqSchema";
 import { businessReference } from "../../data/businessSchema";
@@ -188,12 +189,12 @@ export default function BarnetAreaPage() {
 
           <nav aria-label="Barnet project showcase" className="border-b border-[#dbe8e1] bg-white">
             <div className="mx-auto flex max-w-5xl flex-wrap gap-x-5 gap-y-2 px-4 py-3 text-[13px] font-semibold text-[#236b74] lg:px-6">
-              <a href="#barnet-reddings-feature" className="underline underline-offset-4">See the featured home transformation</a>
+              <a href="#barnet-mill-hill-portfolio" className="underline underline-offset-4">See the two featured Mill Hill projects</a>
               <a href="#barnet-approved-schemes" className="underline underline-offset-4">See approved schemes and council evidence</a>
             </div>
           </nav>
 
-          <BarnetProjectConnections boroughPage />
+          <MillHillPortfolio />
 
           <section id="barnet-reddings-feature" aria-labelledby="barnet-reddings-heading" className="scroll-mt-24 border-y border-[#d8e5df] bg-[#f3f8f5] py-10 sm:py-14">
             <div className="mx-auto max-w-6xl px-4 lg:px-6">
@@ -211,64 +212,8 @@ export default function BarnetAreaPage() {
               <p className="mt-3 max-w-4xl text-[14px] leading-7 text-[#506a6f] sm:text-[15px]">
                 A major Barnet home-improvement project combining front, side and rear extensions with basement accommodation,
                 alongside a separately certified hip-to-gable roof enlargement and rear dormer.
-                Explore the original WEDRAWPLANS animation, before-and-after photography and architectural drawing examples.
+                Compare the original house with the completed work, then explore the drawings and planning decisions in the full case study.
               </p>
-
-              <div className="mt-7 grid items-stretch gap-4 lg:grid-cols-[minmax(0,1.13fr)_minmax(0,.87fr)] lg:gap-6">
-                <div className="overflow-hidden rounded-[18px] border border-[#d9e4df] bg-white shadow-[0_12px_30px_rgba(31,68,71,.06)]">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e8eeea] px-4 py-3">
-                    <h3 className="text-[13px] font-semibold text-[#2b5359]">Original architectural design animation</h3>
-                    <span className="text-[10px] font-semibold uppercase tracking-[.12em] text-[#718386]">The Reddings · NW7</span>
-                  </div>
-                  <video
-                    controls
-                    playsInline
-                    preload="metadata"
-                    controlsList="nodownload noremoteplayback"
-                    disablePictureInPicture
-                    poster="/images/case-studies/the-reddings/3d-aerial.jpg"
-                    onContextMenu={(event) => event.preventDefault()}
-                    className="aspect-video w-full bg-[#13282c] object-contain"
-                    aria-label="Original WEDRAWPLANS design animation for The Reddings, Mill Hill"
-                  >
-                    <source src="/videos/barnet-planning-project.mp4" type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
-                  <p className="px-4 py-3 text-[12px] leading-6 text-[#60777b]">
-                    A visual introduction to this Barnet project, followed by the real completed photographs and architectural drawings below.
-                  </p>
-                </div>
-
-                <div className="flex flex-col justify-between rounded-[18px] border border-[#d9e4df] bg-white p-5 shadow-[0_12px_30px_rgba(31,68,71,.06)] sm:p-6">
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[.15em] text-[#a36e61]">Approved project · 2019</p>
-                    <h3 className="mt-2 text-[22px] font-semibold leading-snug text-[#25464a]">
-                      From an existing home to a multi-level extension scheme
-                    </h3>
-                    <p className="mt-3 text-[13px] leading-7 text-[#536d72]">
-                      Barnet granted permission for part single- and part two-storey front, side and rear extensions,
-                      replacement of the existing garage and creation of a basement level. The separate lawful-development
-                      certificate covers the loft and roof alterations, including a rear dormer and Juliette balcony.
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-semibold text-[#345f64]">
-                      {["House extensions", "Basement", "Loft enlargement", "Real drawing examples"].map((label) => (
-                        <span key={label} className="rounded-full border border-[#dceae2] bg-[#f3f8f5] px-3 py-1.5">{label}</span>
-                      ))}
-                    </div>
-                    <p className="mt-4 text-[11px] leading-5 text-[#6b7c80]">
-                      London Borough of Barnet · 18/7533/HSE · 18/4693/192
-                    </p>
-                  </div>
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    <Link href="/case-studies/the-reddings-mill-hill-extension-basement-loft" className="rounded-full bg-[#246b76] px-5 py-3 text-center text-[13px] font-bold text-white transition hover:bg-[#18515a]">
-                      Explore the complete project →
-                    </Link>
-                    <button type="button" onClick={scrollToForm} className="rounded-full border border-[#a9cbc8] bg-white px-5 py-3 text-center text-[13px] font-bold text-[#286c74] hover:bg-[#f0f7f4]">
-                      Get your fixed-fee quote
-                    </button>
-                  </div>
-                </div>
-              </div>
 
               <div className="mt-8">
                 <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
@@ -297,49 +242,12 @@ export default function BarnetAreaPage() {
                 </div>
               </div>
 
-              <div className="mt-8 overflow-hidden rounded-[19px] border border-[#d9e5df] bg-white px-4 py-5 shadow-[0_10px_28px_rgba(25,64,67,.045)] sm:px-6">
-                <div className="flex flex-wrap items-end justify-between gap-3">
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[.16em] text-[#a16d62]">WEDRAWPLANS planning and technical drawing examples</p>
-                    <h3 className="mt-1 text-[22px] font-semibold text-[#274b4f] sm:text-[27px]">Original plans &amp; elevations</h3>
-                    <p className="mt-2 max-w-2xl text-[13px] leading-6 text-[#657a7e]">
-                      Explore how WEDRAWPLANS coordinated floor plans, roof design, elevations and Building Regulations details for this substantial Mill Hill home improvement project. Review the full case study to see the architectural drawings and associated planning outcomes.
-                    </p>
-                  </div>
-                  <Link href="/case-studies/the-reddings-mill-hill-extension-basement-loft#project-drawings" className="rounded-full border border-[#a8cdc9] px-4 py-2.5 text-[12px] font-bold text-[#2b7079] hover:bg-[#edf7f2]">
-                    View all 12 drawings →
-                  </Link>
-                </div>
-                <div className="mt-5 grid grid-cols-3 gap-2.5 sm:gap-4">
-                  {[
-                    { src: "/images/case-studies/the-reddings/public-sheets/full-sheet-02.webp", title: "Drawing 1", desc: "Proposed ground floor" },
-                    { src: "/images/case-studies/the-reddings/public-sheets/full-sheet-07.webp", title: "Drawing 2", desc: "Proposed elevations" },
-                    { src: "/images/case-studies/the-reddings/public-sheets/full-sheet-06.webp", title: "Drawing 3", desc: "Roof plan & section" },
-                  ].map((drawing) => (
-                    <Link href="/case-studies/the-reddings-mill-hill-extension-basement-loft#project-drawings" key={drawing.src} className="group overflow-hidden rounded-[12px] border border-[#dfe9e5] bg-[#f8faf8] transition hover:border-[#91bbb5]">
-                      <div className="relative aspect-[4/3] bg-white p-2">
-                        <Image src={drawing.src} alt={"Complete original WEDRAWPLANS drawing: " + drawing.desc} fill sizes="(max-width: 768px) 32vw, 22vw" className="pointer-events-none object-contain p-2 sm:p-3" draggable={false} />
-                      </div>
-                      <div className="border-t border-[#e4ece8] px-2 py-2 sm:px-4 sm:py-3">
-                        <p className="text-[11px] font-bold text-[#2a5e63] sm:text-[13px]">{drawing.title}</p>
-                        <p className="mt-1 hidden text-[11px] text-[#6b8084] sm:block">{drawing.desc}</p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#edf6f0] px-4 py-3">
-                  <p className="text-[12px] font-semibold leading-5 text-[#376958]">
-                    Planning approval and lawful-development certificate secured in Barnet.
-                  </p>
-                  <Link href="/case-studies/the-reddings-mill-hill-extension-basement-loft" className="text-[12px] font-bold text-[#1e7178] underline underline-offset-4">
-                    Explore the Mill Hill project and drawings →
-                  </Link>
-                </div>
-              </div>
             </div>
           </section>
 
           <BarnetApprovalSamples />
+
+          <BarnetProjectConnections boroughPage />
 
           <section className="border-b border-slate-200 bg-white py-10">
             <div className="mx-auto max-w-5xl px-4 lg:px-6">
