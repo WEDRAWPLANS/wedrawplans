@@ -23,6 +23,8 @@ const PRIORITY_PROJECT_SLUGS = [
   "warbeck-road-hammersmith-fulham-loft-certificate",
   "sevington-road-hendon-seven-bedroom-hmo-planning-approval",
   "the-reddings-mill-hill-extension-basement-loft",
+  "13-reddings-close-mill-hill-first-floor-extension",
+  "reddings-close-mill-hill-lawful-loft",
   "chestnut-rise-plumstead-greenwich-ten-flats-lawfulness",
   "leicester-road-barnet-rear-extension-planning-building-regulations-structural",
   "grange-road-edgware-side-extension-lawful-development-building-regulations",
@@ -87,7 +89,7 @@ function ProjectCard({ item }: { item: CaseStudy }) {
     .map((word) => word === "and" ? "&" : word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[18px] border border-[#e2e7e4] bg-white transition hover:border-[#a9c7c7] hover:shadow-[0_12px_35px_rgba(20,55,61,0.07)]">
+    <article id={"project-" + item.slug} className="group flex h-full flex-col overflow-hidden rounded-[18px] border border-[#e2e7e4] bg-white transition hover:border-[#a9c7c7] hover:shadow-[0_12px_35px_rgba(20,55,61,0.07)]">
       <Link href={PROJECT_BASE + item.slug} aria-label={"View " + item.shortTitle + " case study"}>
         <ProjectVisual item={item} />
       </Link>

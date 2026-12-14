@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Head from "next/head";
 import { LocalCaseStudyLinks } from "../../components/LocalApprovalEvidence";
 import Link from "next/link";
@@ -44,7 +45,12 @@ export default function CaseStudyPage({ item, indexable }: PageProps) {
   const isWoolwich = item.slug === "700-woolwich-road-greenwich-two-new-flats";
   const isWarbeck = item.slug === "warbeck-road-hammersmith-fulham-loft-certificate";
   const isSunburyExtension = item.slug === sunburyExtension;
-  const isFeaturedLayout = isSunburyExtension || isReddings || isAllum || isSistova || isBernhart || isHornby || isPendle || isCromwell || isBrockley || isHarrowStudios || isCannon || isSunburyCare || isGreenwichTen || isHendonHMO || isCranbourneCombined || isSuttonLoft || isLeicesterCombined || isGrangeCombined || isHyde || isWoolwich || isWarbeck;
+  const reddingsCloseExtension = "13-reddings-close-mill-hill-first-floor-extension";
+  const reddingsCloseLoft = "reddings-close-mill-hill-lawful-loft";
+  const isReddingsClose = item.slug === reddingsCloseExtension || item.slug === reddingsCloseLoft;
+  const otherReddingsClose = isReddingsClose ? caseStudies.find((project) =>
+    project.slug === (item.slug === reddingsCloseExtension ? reddingsCloseLoft : reddingsCloseExtension)) : undefined;
+  const isFeaturedLayout = isReddingsClose || isSunburyExtension || isReddings || isAllum || isSistova || isBernhart || isHornby || isPendle || isCromwell || isBrockley || isHarrowStudios || isCannon || isSunburyCare || isGreenwichTen || isHendonHMO || isCranbourneCombined || isSuttonLoft || isLeicesterCombined || isGrangeCombined || isHyde || isWoolwich || isWarbeck;
   const canonical = "https://www.wedrawplans.co.uk/case-studies/" + item.slug;
   const quoteHref = "#case-study-quote";
   const casePathForSunburyOutbuilding = "/case-studies/sunbury-avenue-mill-hill-accessible-garden-care-outbuilding";
@@ -172,7 +178,7 @@ export default function CaseStudyPage({ item, indexable }: PageProps) {
                 <Detail label="Planning outcome" value={item.outcome} />
               </dl>
               {primaryCouncilDocumentUrl || relatedCouncilRecords.length ? (
-                <div className="mt-5 rounded-[16px] border border-[#bddbd4] bg-white p-4 shadow-[0_5px_18px_rgba(20,81,76,0.04)] sm:p-5">
+                <div id={isSunburyExtension ? "planning-evidence" : undefined} className="mt-5 rounded-[16px] border border-[#bddbd4] bg-white p-4 shadow-[0_5px_18px_rgba(20,81,76,0.04)] sm:p-5">
                   <div className="flex items-start gap-3">
                     <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e6f4ef] text-[18px] text-[#247267]">✓</span>
                     <div className="min-w-0">
@@ -180,10 +186,10 @@ export default function CaseStudyPage({ item, indexable }: PageProps) {
                         Independent planning evidence
                       </p>
                       <h3 className="mt-1 text-[15px] font-semibold leading-6 text-[#24464a]">
-                        Official council application record
+                        {isSunburyExtension ? "Official Barnet Council planning records" : "Official council application record"}
                       </h3>
                       <p className="mt-1 text-[12px] leading-5 text-[#667c7e]">
-                        {item.authority} · Reference {item.reference}
+                        {isSunburyExtension ? "Main permission · 22/3075/HSE · Granted 3 August 2022" : item.authority + " · Reference " + item.reference}
                       </p>
                     </div>
                   </div>
@@ -195,14 +201,14 @@ export default function CaseStudyPage({ item, indexable }: PageProps) {
                       className="mt-4 flex min-h-11 w-full items-center justify-between gap-3 rounded-xl bg-[#266f78] px-4 py-3 text-left text-[13px] font-bold text-white no-underline transition-colors hover:bg-[#19545c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#266f78]"
                       aria-label={`Open official council planning application ${primaryReference || item.reference} (new tab)`}
                     >
-                      <span>{isPendle ? "Search Wandsworth planning record" : "View council planning documents"}</span>
+                      <span>{isPendle ? "Search Wandsworth planning record" : isSunburyExtension ? "View main side and rear extension documents" : "View council planning documents"}</span>
                       <span aria-hidden="true">↗</span>
                     </a>
                   ) : null}
                   {relatedCouncilRecords.length > 0 ? (
                     <div className="mt-4 border-t border-[#dce8e4] pt-3">
                       <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#557574]">
-                        Additional planning records at this property
+                        {isSunburyExtension ? "Four earlier extension permissions at the same house" : "Additional planning records at this property"}
                       </p>
                       <div className="mt-2 flex flex-col gap-2">
                         {relatedCouncilRecords.map((record) => (
@@ -213,13 +219,20 @@ export default function CaseStudyPage({ item, indexable }: PageProps) {
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#226f78] underline underline-offset-4 hover:text-[#164d55] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#226f78]"
                           >
-                            {record.reference} — view council documents <span aria-hidden="true">↗</span>
+                            {isSunburyExtension
+                              ? record.reference + " · " + item.decisions?.find((decision) => decision.reference === record.reference)?.description
+                              : record.reference + " — view council documents"} <span aria-hidden="true">↗</span>
                           </a>
                         ))}
                       </div>
                     </div>
                   ) : null}
-                  <p className="mt-3 text-[11px] leading-5 text-[#6a7c7e]">
+                  {isSunburyExtension ? (
+                    <p className="mt-3 text-[12px] leading-5 text-[#6a7c7e]">
+                      Each link opens the Documents tab for that decision. If it does not load, <a href="https://www.barnet.gov.uk/planning-and-building-control/planning-applications-and-permissions/view-search-and-comment" className="font-semibold text-[#226f78] underline underline-offset-4">search Barnet’s planning register</a> using the reference shown.
+                    </p>
+                  ) : null}
+                  <p className="mt-3 text-[11px] leading-5 text-[#6a7c7e]" hidden={isSunburyExtension}>
                     {isPendle ? "Opens Wandsworth Council’s official planning search page in a new tab. Select Search applications and enter PA2026/0478/CLP to find the council record and its documents." : "Opens the council-held application record in a new tab. Check its documents section for the submitted drawings, supporting reports and decision notice."}
                   </p>
                 </div>
@@ -229,6 +242,25 @@ export default function CaseStudyPage({ item, indexable }: PageProps) {
         </section>
 
         <CaseStudyGalleryQuote projects={[item]} context="project" councilDocumentsHref={primaryCouncilDocumentUrl} />
+
+        {otherReddingsClose ? (
+          <section className="border-b border-[#dce8e1] bg-[#f1f7f3]" aria-labelledby="reddings-other-project">
+            <div className="mx-auto grid max-w-7xl items-center gap-4 px-5 py-8 sm:px-8 md:grid-cols-[190px_1fr]">
+              <Link href={"/case-studies/" + otherReddingsClose.slug} aria-label={"See " + otherReddingsClose.shortTitle} className="relative block aspect-[4/3] overflow-hidden rounded-lg border border-[#dce8e1] bg-white">
+                <Image src={otherReddingsClose.heroImage} alt={otherReddingsClose.galleryImages?.[0]?.alt || otherReddingsClose.shortTitle} fill className="object-contain" sizes="(max-width:768px) 90vw, 190px" />
+              </Link>
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-[#26747a]">A different home on Reddings Close</p>
+                <h2 id="reddings-other-project" className="mt-1 text-xl font-semibold text-[#24464a]">{otherReddingsClose.shortTitle}</h2>
+                <p className="mt-2 text-sm leading-6 text-[#52666b]">{otherReddingsClose.outcome} · {otherReddingsClose.reference}</p>
+                <div className="mt-2 flex flex-wrap gap-x-5">
+                  <Link href={"/case-studies/" + otherReddingsClose.slug} className="inline-flex min-h-11 items-center text-sm font-semibold text-[#246d77] underline">Explore that design and council decision</Link>
+                  <Link href="/areas/barnet" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#246d77] underline">Back to Barnet drawing services</Link>
+                </div>
+              </div>
+            </div>
+          </section>
+        ) : null}
         {isPendle ? <PendleLoftStory /> : null}
         {item.slug === "bernhart-close-barnet-garage-conversion-rear-extension" ? <BernhartConservationStory /> : null}
         {item.slug === "hornby-close-camden-garage-conversion" ? <HornbyGarageConversionStory /> : null}

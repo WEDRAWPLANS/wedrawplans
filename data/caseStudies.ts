@@ -533,7 +533,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "sunbury-avenue-mill-hill-side-rear-extension",
-    seoDescription: "A Mill Hill family home with a substantial planning history, including approvals for rear and two-storey side extensions. Explore original floor plans and the ground-floor, first-floor and loft design walkthroughs.",
+    seoDescription: "Sunbury Avenue, Mill Hill: two-storey side and rear extension designs and a substantial loft and roof redesign. See original drawings and Barnet decisions.",
     wdpService: "WEDRAWPLANS developed successive architectural drawing packages for this Mill Hill property, preparing plans and elevations for the different side and rear extension proposals. The practice supported the associated Barnet applications and case-officer correspondence as the design and approvals evolved.",
     homeownerGuidance: "Planning a side or rear extension in Mill Hill? WEDRAWPLANS can review the planning history, develop coordinated existing and proposed drawings, and support an appropriate householder application or revision with a clearly agreed fixed fee.",
     highlights: ["Single-storey rear addition and later two-storey options","Combined side and rear design granted permission in August 2022","Original internal 3D design studies for ground floor, first floor and loft","Existing and proposed council-listed plans and elevations"],
@@ -546,7 +546,7 @@ export const caseStudies: CaseStudy[] = [
       { reference: "20/3400/HSE", description: "Single-storey rear extension replacing the earlier kitchen", outcome: "Granted 12 October 2020 — historic permission" }
     ],
     mediaNote: "The sheets are from the council record for 22/3075/HSE, with identifying title-block details removed. Check the decision for what was granted; the separate internal walkthroughs illustrate the design, not the extent of permission.",
-    title: "Side and Rear Extension Drawings in Mill Hill, Barnet (NW7)",
+    title: "Sunbury Avenue, Mill Hill: Two-Storey Side and Rear Extensions and Loft Redesign",
     shortTitle: "Sunbury Avenue, Mill Hill",
     location: "Sunbury Avenue, Mill Hill, London NW7",
     authority: "London Borough of Barnet",
@@ -556,9 +556,9 @@ export const caseStudies: CaseStudy[] = [
     service: "House extension planning drawings and multiple Barnet applications",
     outcome: "Planning permission granted",
     approved: true,
-    summary: "From an original Mill Hill home to a combined side and rear extension. Explore the original rear elevation, a real site photo during construction, WEDRAWPLANS drawings and the Barnet Council decision.",
+    summary: "See how a small detached house in Mill Hill was redesigned as a much larger family home, with two-storey side and rear additions and a substantial loft and roof redesign. Compare the original house, the 3D design and a real construction photo. The Barnet decisions show what was granted at each stage.",
     proof: "Barnet granted planning permission for the combined part single-storey, part two-storey side and rear extension on 3 August 2022. Four earlier decisions cover different side or rear proposals at the same house. The ground, first-floor and loft animations show the design study, not three separate approvals or proof of construction. Check each council decision for its scope and conditions; a historic grant does not establish whether it was implemented or remains extant.",
-    leadAngle: "Planning a side, rear or two-storey extension in Mill Hill?",
+    leadAngle: "Planning a two-storey extension or a loft conversion in Mill Hill?",
     relatedService: "/extension-plans",
     relatedArea: "/areas/barnet",
     heroImage: "/images/case-studies/sunbury-avenue-extension/ground-floor.webp",
@@ -1071,7 +1071,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "reddings-close-mill-hill-lawful-loft",
     wdpService: "WEDRAWPLANS prepared the roof-extension drawings showing the hip-to-gable alteration, rear dormer and front rooflights. The practice submitted the lawful-development documentation, corresponded with Barnet's case officer and followed the application through to the council's certificate decision.",
-    homeownerGuidance: "The permitted-development route can be appropriate for certain loft conversions, but the proposal must meet the relevant roof-volume, positioning and other criteria for the individual property.",
+    homeownerGuidance: "Put the existing and proposed drawings side by side: the hip becomes a gable, the rear dormer creates usable roof space and the front rooflights are shown separately. We can review your roof and draw up the right route for your own home; a certificate for another property does not transfer.",
     highlights: ["Hip-to-gable roof extension","Rear dormer","Three front rooflights","Lawful-development certificate"],
     title: "Lawful Hip-to-Gable, Dormer & Rooflight Loft in Mill Hill",
     shortTitle: "Reddings Close — Loft, Mill Hill",
@@ -1083,18 +1083,31 @@ export const caseStudies: CaseStudy[] = [
     service: "Loft conversion and permitted development",
     outcome: "Certificate of lawful development granted",
     approved: true,
-    summary: "A hip-to-gable roof extension, rear dormer and three front rooflights to create additional roof-space accommodation.",
-    proof: "The formal lawful-development decision confirms the permitted-development route for the submitted WEDRAWPLANS scheme.",
+    summary: "At one Reddings Close home, the hip-to-gable design made use of the existing roof space. A rear dormer and three front rooflights formed part of the scheme. Compare the existing and proposed sheets to see what changed.",
+    proof: "Barnet issued a Lawful Development Certificate for the proposal shown on the submitted drawings. It is evidence that this particular hip-to-gable, rear dormer and front rooflight design was lawful, not a grant of full planning permission or evidence that the work was built.",
     leadAngle: "Want a clear lawful-development route for your Mill Hill loft?",
     relatedService: "/lawful-development-certificate-drawings",
+    mediaNote: "These are extracts from the existing and proposed drawing sheets on the Barnet record for 16/6409/192. Barnet granted a Lawful Development Certificate for this proposal, not full planning permission.",
     relatedArea: "/areas/barnet",
-    heroImage: "/images/barnet-project-loft.jpg",
-    secondaryImage: "/images/drawings.jpg"
+    heroImage: "/images/case-studies/reddings-close-loft/proposed-loft.webp",
+    secondaryImage: "",
+    galleryImages: [
+      {
+        "src": "/images/case-studies/reddings-close-loft/proposed-loft.webp",
+        "caption": "Proposed loft, roof and elevations",
+        "alt": "Original proposed loft plan and house elevations from the Barnet lawful-development record"
+      },
+      {
+        "src": "/images/case-studies/reddings-close-loft/existing-loft.webp",
+        "caption": "Existing roof and elevations",
+        "alt": "Original existing roof and elevations from the Barnet lawful-development record"
+      }
+    ],
   },
   {
     slug: "13-reddings-close-mill-hill-first-floor-extension",
     wdpService: "WEDRAWPLANS produced the site plan, proposed floor plan, roof plan and elevation series for the first-floor side extension. The application material was submitted and progressed with the Barnet case officer, resulting in an approval identifying the P01–P06 drawings.",
-    homeownerGuidance: "First-floor side extensions can provide additional accommodation without enlarging the full ground-floor footprint. The roof junction and side elevation should be especially clear in the planning drawings.",
+    homeownerGuidance: "If you want more room upstairs without extending further into the garden, compare P02 and P04 to see what changes at first-floor level. Then look at P05 and P06 to see how the new walls and roof join the existing house. Our fixed-fee quote explains the survey and drawings for your project.",
     highlights: ["First-floor side extension","Plans, elevations and roof drawings","Approved drawing series P01–P06"],
     title: "Approved First-Floor Side Extension in Mill Hill",
     shortTitle: "Reddings Close — Extension, Mill Hill",
@@ -1102,16 +1115,45 @@ export const caseStudies: CaseStudy[] = [
     authority: "London Borough of Barnet",
     reference: "21/0983/HSE",
     year: "2021",
+    decisionDate: "25 October 2021",
     service: "First-floor side extension",
     outcome: "Planning permission granted",
     approved: true,
-    summary: "A first-floor side extension with an approved drawing set covering site plan, floor plans, elevations and roof plan.",
-    proof: "The Barnet decision names We Draw Plans and confirms drawings P01-P06 as the approved package.",
+    summary: "At a different Reddings Close home, the brief was to add first-floor space to the side of the house. The plans and elevations show the first-floor layout and how the addition meets the existing roof.",
+    proof: "Barnet granted householder planning permission on 25 October 2021, subject to conditions. The decision identifies drawings P01–P06, requires matching external materials and restricts additional openings in the relevant side elevations to protect neighbour privacy. The grant does not establish whether the extension was built.",
     leadAngle: "Need to add a first-floor extension while protecting privacy and neighbour amenity?",
     relatedService: "/extension-plans",
+    mediaNote: "These extracts come from the six-sheet set identified in Barnet\u2019s decision. The permission is for the first-floor side extension; the loft and roof plans show its relationship to the existing home, not a separate loft approval.",
     relatedArea: "/areas/barnet",
-    heroImage: "/images/barnet-11-premium-side-extension.jpg",
-    secondaryImage: "/images/barnet-project-drawings-board.jpg"
+    heroImage: "/images/case-studies/reddings-close-extension/proposed-floor-plans.webp",
+    secondaryImage: "",
+    galleryImages: [
+      {
+        "src": "/images/case-studies/reddings-close-extension/proposed-floor-plans.webp",
+        "caption": "P04 Rev E · Proposed first floor, loft and roof",
+        "alt": "Council-listed proposed first-floor layout and roof drawings for the first-floor side extension"
+      },
+      {
+        "src": "/images/case-studies/reddings-close-extension/proposed-elevations.webp",
+        "caption": "P05 Rev E · Proposed elevations",
+        "alt": "Council-listed elevations showing the first-floor addition in relation to the existing house"
+      },
+      {
+        "src": "/images/case-studies/reddings-close-extension/existing-plans.webp",
+        "caption": "P02 Rev B · Existing floors and roof",
+        "alt": "Existing floors and roof on the Barnet planning record for Reddings Close"
+      },
+      {
+        "src": "/images/case-studies/reddings-close-extension/existing-elevations.webp",
+        "caption": "P03 Rev A · Existing elevations",
+        "alt": "Existing external elevations for the Reddings Close first-floor side extension case"
+      },
+      {
+        "src": "/images/case-studies/reddings-close-extension/proposed-roof.webp",
+        "caption": "P06 Rev C · Proposed roof",
+        "alt": "Council-listed proposed roof drawing for the Reddings Close extension"
+      }
+    ],
   },
   {
     slug: "alnwick-road-eltham-lawful-loft",
