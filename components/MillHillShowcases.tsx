@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { MillHillVideo } from "./MillHillPortfolio";
 import Link from "next/link";
 import { useRef, useState, type MouseEvent } from "react";
 
@@ -9,7 +10,7 @@ const DESIGN_FLOORS = [
   { slug:"ground-floor", name:"Ground floor", description:"See the kitchen, dining and living spaces." },
   { slug:"first-floor", name:"First floor", description:"Explore the bedrooms and landing." },
   { slug:"loft", name:"Loft", description:"Explore the roof-space design study." },
-];
+] as const;
 
 const SUNBURY_FULL_SHEETS = [
   {heading: "Planning drawing sheets", note: "Original WEDRAWPLANS planning drawings. See the Barnet decision records for the scope of permission.", sheets: [
@@ -120,22 +121,9 @@ export function MillHillOriginalMedia() {
           <SunburyComparisonPhoto file="proposed-front" label="Proposed · 3D visualisation" description="Front view from the WEDRAWPLANS animation" />
         </div>
       </details>
-      <div className="mx-auto mt-4 grid max-w-[39rem] grid-cols-2 gap-3" aria-label="Sunbury Avenue design animation gallery">
-        <figure className="overflow-hidden rounded-xl border border-[#dce7e4] bg-[#f6faf8]">
-          <video controls playsInline preload="none" width={640} height={360} className="block aspect-video h-auto w-full bg-[#142d2e] object-contain" poster="/assets/sunbury-combined/combined-proposed-poster.webp" aria-label="Sunbury Avenue combined proposed design animation">
-            <source src="/assets/sunbury-combined/combined-proposed.mp4" type="video/mp4" />
-          </video>
-          <figcaption className="p-2 sm:p-3"><h4 className="text-[13px] font-bold leading-tight text-[#24464a] sm:text-base">Combined proposed scheme</h4><p className="mt-1 text-[12px] leading-snug text-[#486268] sm:text-[13px]">See the overall design from the street and garden.</p></figcaption>
-        </figure>
-        {DESIGN_FLOORS.map(f => <figure key={f.slug} className="overflow-hidden rounded-xl border border-[#dce7e4] bg-[#f6faf8]">
-          <video controls playsInline preload="none" width={640} height={360} className="block aspect-video h-auto w-full bg-[#142d2e] object-contain" poster={`/images/case-studies/sunbury-avenue-extension/${f.slug}.webp`} aria-label={`Sunbury Avenue ${f.name.toLowerCase()} original 3D animation`}>
-            <source src={`/videos/sunbury-avenue/${f.slug}.mp4`} type="video/mp4" />
-          </video>
-          <figcaption className="p-2 sm:p-3">
-            <h4 className="text-[13px] font-bold leading-tight text-[#24464a] sm:text-base">{f.name}</h4>
-            <p className="mt-1 text-[12px] leading-snug text-[#486268] sm:text-[13px]">{f.description}</p>
-          </figcaption>
-        </figure>)}
+      <div className="mx-auto mt-4 grid max-w-[33rem] grid-cols-2 gap-2.5 sm:gap-3" aria-label="Sunbury Avenue design animation gallery">
+        <MillHillVideo clip="combined" title="Combined proposed design" note="See the side, rear and roof changes together." />
+        {DESIGN_FLOORS.map(f => <MillHillVideo key={f.slug} clip={f.slug} title={f.name} note={f.description} />)}
       </div>
       <p className="mt-4 text-[13px] leading-6 text-[#486268]">Completion photos will be added once the work is finished.</p>
     </section>
