@@ -533,35 +533,63 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "sunbury-avenue-mill-hill-side-rear-extension",
-    seoDescription: "A Mill Hill family home with a substantial planning history, including approvals for rear and two-storey side extensions. Newer designs address further side and rear additions, while building work is now under way. See the project details and request a fixed-fee drawing quote from WEDRAWPLANS.",
+    seoDescription: "A Mill Hill family home with a substantial planning history, including approvals for rear and two-storey side extensions. Explore original floor plans and the ground-floor, first-floor and loft design walkthroughs.",
     wdpService: "WEDRAWPLANS developed successive architectural drawing packages for this Mill Hill property, preparing plans and elevations for the different side and rear extension proposals. The practice supported the associated Barnet applications and case-officer correspondence as the design and approvals evolved.",
     homeownerGuidance: "Planning a side or rear extension in Mill Hill? WEDRAWPLANS can review the planning history, develop coordinated existing and proposed drawings, and support an appropriate householder application or revision with a clearly agreed fixed fee.",
-    highlights: ["Single-storey rear extension planning application","Two-storey side and rear extension proposals","Five recorded Barnet planning decisions spanning 2020–2022","Architectural drawing revisions and application coordination"],
+    highlights: ["Single-storey rear addition and later two-storey options","Combined side and rear design granted permission in August 2022","Original internal 3D design studies for ground floor, first floor and loft","Existing and proposed council-listed plans and elevations"],
     constructionSlot: false,
     decisions: [
-      { reference: "20/3400/HSE", description: "Single-storey rear extension replacing the earlier kitchen", outcome: "Granted 12 October 2020 — historic permission" },
-      { reference: "20/5459/HSE", description: "Two-storey rear extension", outcome: "Granted 28 January 2021 — historic permission" },
-      { reference: "20/5460/HSE", description: "Two-storey side extension", outcome: "Granted 8 March 2021 — historic permission" },
+      { reference: "22/3075/HSE", description: "Part single/part two-storey side and rear extension", outcome: "Planning permission granted 3 August 2022" },
       { reference: "21/2335/HSE", description: "Two-storey side extension following demolition of the garage", outcome: "Granted 17 August 2021 — historic permission" },
-      { reference: "22/3075/HSE", description: "Part single/part two-storey side and rear extension", outcome: "Approved — project record" }
+      { reference: "20/5460/HSE", description: "Two-storey side extension", outcome: "Granted 8 March 2021 — historic permission" },
+      { reference: "20/5459/HSE", description: "Two-storey rear extension", outcome: "Granted 28 January 2021 — historic permission" },
+      { reference: "20/3400/HSE", description: "Single-storey rear extension replacing the earlier kitchen", outcome: "Granted 12 October 2020 — historic permission" }
     ],
-    mediaNote: "The property's planning record includes historical permissions, some now expired. Project drawings and construction progress should be attributed only to their relevant approved scheme.",
-    title: "Approved Part Single / Part Two-Storey Extension in Mill Hill",
+    mediaNote: "The sheets are from the council record for 22/3075/HSE, with identifying title-block details removed. Check the decision for what was granted; the separate internal walkthroughs illustrate the design, not the extent of permission.",
+    title: "Side and Rear Extension Drawings in Mill Hill, Barnet (NW7)",
     shortTitle: "Sunbury Avenue, Mill Hill",
     location: "Sunbury Avenue, Mill Hill, London NW7",
     authority: "London Borough of Barnet",
     reference: "22/3075/HSE and earlier approved applications",
     year: "2022",
+    decisionDate: "3 August 2022",
     service: "House extension planning drawings and multiple Barnet applications",
     outcome: "Planning permission granted",
     approved: true,
-    summary: "At Sunbury Avenue in Mill Hill, WEDRAWPLANS supported successive Barnet planning applications for single-storey rear, two-storey side and combined side/rear extensions. The project demonstrates our experience preparing coordinated architectural plans and elevations, developing proposals through revisions, and supporting householder planning submissions.",
-    proof: "The Barnet planning record covers five applications between 2020 and 2022, including rear extensions, two-storey side alterations and combined side/rear proposals. WEDRAWPLANS prepared architectural plans and elevations and supported successive submissions as the proposals evolved. Each decision is listed below with a link to the corresponding council record. Some historical permissions may have expired and should not be assumed to authorise current works.",
+    summary: "From an original Mill Hill home to a combined side and rear extension. Explore the original rear elevation, a real site photo during construction, WEDRAWPLANS drawings and the Barnet Council decision.",
+    proof: "Barnet granted planning permission for the combined part single-storey, part two-storey side and rear extension on 3 August 2022. Four earlier decisions cover different side or rear proposals at the same house. The ground, first-floor and loft animations show the design study, not three separate approvals or proof of construction. Check each council decision for its scope and conditions; a historic grant does not establish whether it was implemented or remains extant.",
     leadAngle: "Planning a side, rear or two-storey extension in Mill Hill?",
     relatedService: "/extension-plans",
     relatedArea: "/areas/barnet",
-    heroImage: "",
-    secondaryImage: ""
+    heroImage: "/images/case-studies/sunbury-avenue-extension/ground-floor.webp",
+    secondaryImage: "",
+    galleryImages: [
+      {
+        "src": "/images/case-studies/sunbury-avenue-extension/proposed-floor-plans.webp",
+        "caption": "Proposed ground and first-floor layout",
+        "alt": "Sunbury Avenue council-listed ground and first-floor plans from the combined side and rear extension record"
+      },
+      {
+        "src": "/images/case-studies/sunbury-avenue-extension/proposed-elevations.webp",
+        "caption": "Proposed elevations",
+        "alt": "Sunbury Avenue planning elevations showing the design across the building faces"
+      },
+      {
+        "src": "/images/case-studies/sunbury-avenue-extension/existing-plans.webp",
+        "caption": "Existing plans",
+        "alt": "Existing ground, first and roof plans for the Sunbury Avenue extension project"
+      },
+      {
+        "src": "/images/case-studies/sunbury-avenue-extension/existing-elevations.webp",
+        "caption": "Existing elevations",
+        "alt": "Existing exterior elevations of the Sunbury Avenue home"
+      },
+      {
+        "src": "/images/case-studies/sunbury-avenue-extension/design-loft-roof.webp",
+        "caption": "Loft and roof design sheet",
+        "alt": "Sunbury Avenue loft and roof design shown in the planning drawing pack"
+      }
+    ],
   },
   {
     slug: "sevington-road-hendon-seven-bedroom-hmo-planning-approval",

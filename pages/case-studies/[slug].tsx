@@ -9,6 +9,7 @@ import PendleLoftStory from "../../components/PendleLoftStory";
 import { BernhartConservationStory, HornbyGarageConversionStory } from "../../components/ConservationAndConversionStories";
 import { BARNET_COUNCIL_DOCUMENTS } from "../../data/councilPlanningEvidence";
 import WarbeckFlagshipPage from "../../components/WarbeckFlagshipPage";
+import { sunburyExtension } from "../../components/MillHillShowcases";
 
 function Detail({ label, value }: { label: string; value: string }) {
   return (
@@ -42,9 +43,11 @@ export default function CaseStudyPage({ item, indexable }: PageProps) {
   const isGrangeCombined = item.slug === "grange-road-edgware-side-extension-lawful-development-building-regulations";
   const isWoolwich = item.slug === "700-woolwich-road-greenwich-two-new-flats";
   const isWarbeck = item.slug === "warbeck-road-hammersmith-fulham-loft-certificate";
-  const isFeaturedLayout = isReddings || isAllum || isSistova || isBernhart || isHornby || isPendle || isCromwell || isBrockley || isHarrowStudios || isCannon || isSunburyCare || isGreenwichTen || isHendonHMO || isCranbourneCombined || isSuttonLoft || isLeicesterCombined || isGrangeCombined || isHyde || isWoolwich || isWarbeck;
+  const isSunburyExtension = item.slug === sunburyExtension;
+  const isFeaturedLayout = isSunburyExtension || isReddings || isAllum || isSistova || isBernhart || isHornby || isPendle || isCromwell || isBrockley || isHarrowStudios || isCannon || isSunburyCare || isGreenwichTen || isHendonHMO || isCranbourneCombined || isSuttonLoft || isLeicesterCombined || isGrangeCombined || isHyde || isWoolwich || isWarbeck;
   const canonical = "https://www.wedrawplans.co.uk/case-studies/" + item.slug;
   const quoteHref = "#case-study-quote";
+  const casePathForSunburyOutbuilding = "/case-studies/sunbury-avenue-mill-hill-accessible-garden-care-outbuilding";
   const category = categoryForCaseStudy(item);
   // Only link to individually verified council records, never a guessed keyVal.
   // Some WEDRAWPLANS projects have multiple planning decisions: keep each
@@ -235,14 +238,16 @@ export default function CaseStudyPage({ item, indexable }: PageProps) {
             <div className="mx-auto grid max-w-7xl gap-5 px-5 py-8 sm:px-8 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#367969]">Selected planning experience · Mill Hill</p>
-                <h2 id="sunbury-planning-experience" className="mt-2 text-[22px] font-semibold leading-tight text-[#24464a] sm:text-[27px]">Five Barnet planning decisions. Coordinated architectural drawings.</h2>
+                <h2 id="sunbury-planning-experience" className="mt-2 text-[22px] font-semibold leading-tight text-[#24464a] sm:text-[27px]">How the Sunbury Avenue extension design developed</h2>
                 <p className="mt-3 text-[13px] leading-7 text-[#58716e]">
-                  This project demonstrates WEDRAWPLANS' experience with successive house-extension proposals, from single-storey rear additions to two-storey side and rear alterations. The council references and individual decisions are documented below.
+                  The first decision covered a single-storey rear extension. Later applications explored a two-storey rear addition, two-storey side options and a combined side-and-rear design. Compare the decisions below; they cover different schemes, not one blanket permission.
                 </p>
               </div>
               <div className="rounded-[15px] border border-[#cdded4] bg-white p-5">
                 <p className="text-[13px] font-semibold text-[#285951]">Planning a similar extension?</p>
                 <p className="mt-2 text-[12px] leading-6 text-[#607672]">We can review the existing property, assess relevant permissions and prepare a fixed-fee architectural drawing package suited to the proposed work.</p>
+                <Link href={casePathForSunburyOutbuilding} className="mt-3 inline-block text-[13px] font-semibold text-[#246d77] underline underline-offset-4">See the separate garden outbuilding case study →</Link>
+                <br />
                 <Link href={quoteHref} className="mt-4 inline-flex rounded-full bg-[#27767a] px-5 py-3 text-[12px] font-bold text-white hover:bg-[#1c5d63]">Get your fixed-fee drawing quote</Link>
               </div>
             </div>
