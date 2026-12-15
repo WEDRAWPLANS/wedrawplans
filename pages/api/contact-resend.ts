@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import crypto from "crypto";
 import { getOutwardCode } from "../../lib/ukOutwardCode";
+import { getSupplierOutreach } from "../../lib/supplierOutreachReview";
 
 type Data = { success: true } | { success: false; error: string };
 
@@ -720,6 +721,11 @@ export default async function handler(
     deliveryWarnings.push("Possible duplicate enquiry; delivered for review");
   }
 
+  const supplierOutreach = getSupplierOutreach(message, email);
+  if (supplierOutreach) {
+    deliveryWarnings.push("Possible supplier outreach: review before treating as a homeowner lead");
+  }
+
   const needsReview =
     deliveryWarnings.length > 0 ||
     softFlags.length >= 2 ||
@@ -763,6 +769,7 @@ export default async function handler(
       `Lead score: ${leadScore}/100`,
       `Lead quality: ${leadBand}`,
       `Needs review: ${needsReview ? "Yes" : "No"}`,
+      ...(supplierOutreach ? [`Supplier outreach review: ${supplierOutreach.reasons.join(" | ")}`] : []),
       `Screening icon: ${leadIcon}`,
       `Detected borough: ${borough || "Not detected"}`,
       `Detected outward code: ${outwardCode || "Not detected"}`,
