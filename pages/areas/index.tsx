@@ -975,7 +975,7 @@ export default function AreasIndexPage() {
                       className="h-full w-full object-cover"
                     >
                       <source src="/videos/barnet-planning-project.mp4" type="video/mp4" />
-                      Your browser does not support the video tag.
+                      <img src="/images/video-main-poster.jpg" alt="WEDRAWPLANS Barnet planning project" className="h-full w-full object-cover" loading="lazy" />
                     </video>
                   </div>
 
