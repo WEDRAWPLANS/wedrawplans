@@ -1,7 +1,7 @@
 import { useRef, useState, type FocusEvent, type FormEvent } from "react";
 import Link from "next/link";
 import { BOROUGH_QUOTE_ID } from "../data/londonAreas";
-import { submitBoroughLead } from "../lib/submitBoroughLead";
+import { markLeadFormStarted, submitBoroughLead } from "../lib/submitBoroughLead";
 
 type Props = {
   boroughName: string;
@@ -71,7 +71,7 @@ export default function BoroughQuoteForm({ boroughName, formId, outwardPostcode 
       <p className="mt-2 text-sm leading-5 text-[#52686e]">
         A short description is enough. No drawings needed.
       </p>
-      <form onSubmit={handleSubmit} onFocusCapture={trackFormStart} onChange={() => { if (status === "sent") setStatus("idle"); }} aria-labelledby={titleId} className="mt-4 space-y-3 text-[13px]">
+      <form ref={markLeadFormStarted} onSubmit={handleSubmit} onFocusCapture={trackFormStart} onChange={() => { if (status === "sent") setStatus("idle"); }} aria-labelledby={titleId} className="mt-4 space-y-3 text-[13px]">
         <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
         <input type="hidden" name="service" value="Homeowner project enquiry" readOnly />
         <div>
