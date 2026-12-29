@@ -71,6 +71,23 @@ async function main() {
       assert.match(sent.at(-1).subject, /^🟠/, label);
     }
   }
+  const scoreCases = [
+    ["missing postcode pitch", { postcode: "", phone: "07700900123", message: "We offer website design. Reply unsubscribe if not interested.", email: "sales@example.com" }],
+    ["nonsense postcode", { postcode: "not a postcode", message: "Please send information." }],
+    ["genuine incomplete postcode enquiry", { postcode: "", message: "We need a quote for a rear extension." }],
+    ["supplier with valid postcode", { postcode: "N1 1AA", message: "We offer website design. Reply unsubscribe if not interested.", email: "sales@example.com" }],
+  ];
+  for (const [label, body] of scoreCases) {
+    const before = sent.length;
+    const res = await submit(body);
+    assert.equal(res.code, 200, label);
+    assert.equal(sent.length, before + 1, label);
+    assert.match(sent.at(-1).text, /Lead score: (?:[0-9]|1[0-9]|2[0-9])\/100/, label);
+    assert.match(sent.at(-1).text, /Needs review: Yes/, label);
+  }
+  const genuine = await submit({ message: "We need planning drawings for our rear extension.", postcode: "N1 1AA" });
+  assert.equal(genuine.code, 200);
+  assert.match(sent.at(-1).text, /Lead score: (?:[6-9][0-9]|100)\/100/);
   const repeat = await submit({ message: "Rear extension. Can you give me a quote?" });
   assert.equal(repeat.code, 200);
   assert.match(sent.at(-1).text, /Possible duplicate enquiry; delivered for review/);
