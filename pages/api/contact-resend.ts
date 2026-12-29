@@ -689,7 +689,8 @@ export default async function handler(
   }
   // Tighten only corroborated automated bursts; never reject a submission solely
   // because a shared IP is busy or an autofill field is populated.
-  if (sameIpCountBeforeThisRequest >= 5 && hp && obviousMachineRubbish) {
+  if (ip !== "unknown" && sameIpCountBeforeThisRequest >= 5 && hp &&
+      gibberishName && randomMessage && (nonsensePostcode || botEmail) && obviousMachineRubbish) {
     return res.status(429).json({ success: false, error: "Too many requests. Please try again shortly or call us." });
   }
   if (obviousMachineRubbish || intenseRepeatedAttack) {
