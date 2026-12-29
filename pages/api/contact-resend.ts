@@ -147,6 +147,7 @@ const POSTCODE_RULES: Array<{
   { test: (o) => /^SM1$/.test(o), borough: "Sutton" },
   { test: (o) => /^SM2$/.test(o), borough: "Sutton" },
   { test: (o) => /^SM3$/.test(o), borough: "Sutton" },
+  { test: (o) => /^SM6$/.test(o), borough: "Sutton" },
   { test: (o) => /^BR1$/.test(o), borough: "Bromley" },
   { test: (o) => /^BR2$/.test(o), borough: "Bromley" },
   { test: (o) => /^BR3$/.test(o), borough: "Bromley" },
@@ -546,7 +547,8 @@ export default async function handler(
   const rawEmail = toText(body.email);
   const rawPhone = toText(body.phone);
   const rawMessage = toText(body.message);
-  const rawService = toText(body.service);
+  const rawFields = body.raw && typeof body.raw === "object" ? body.raw as Record<string, unknown> : {};
+  const rawService = toText(body.service) || toText(rawFields.extensionType);
   const rawPostcode = toText(body.postcode);
   const rawPagePath = toText(body.pagePath);
   const rawUserAgent = toText(body.userAgent) || toText(req.headers["user-agent"]);
@@ -578,7 +580,9 @@ export default async function handler(
         coverageLabel: null,
       };
 
-  const borough = toText(body.borough) || postcodeIntel.borough || null;
+  const submittedBorough = toText(body.borough);
+  const genericBorough = ["London", "London and surrounding M25 areas", "Extension Plans", "Planning Drawings London"].includes(submittedBorough);
+  const borough = (genericBorough ? postcodeIntel.borough : submittedBorough) || postcodeIntel.borough || null;
   const coverageLabel = toText(body.coverageLabel) || postcodeIntel.coverageLabel || null;
   const outwardCode = toText(body.outwardCode) || postcodeIntel.outward || null;
   const pagePath = rawPagePath || "/";
@@ -682,6 +686,11 @@ export default async function handler(
 
   if (!rawName && !rawEmail && !rawPhone && !rawMessage && !rawPostcode && !rawService) {
     return res.status(400).json({ success: false, error: "Please enter some enquiry details." });
+  }
+  // Tighten only corroborated automated bursts; never reject a submission solely
+  // because a shared IP is busy or an autofill field is populated.
+  if (sameIpCountBeforeThisRequest >= 5 && hp && obviousMachineRubbish) {
+    return res.status(429).json({ success: false, error: "Too many requests. Please try again shortly or call us." });
   }
   if (obviousMachineRubbish || intenseRepeatedAttack) {
     deliveryWarnings.push("Possible automated enquiry: please review");
