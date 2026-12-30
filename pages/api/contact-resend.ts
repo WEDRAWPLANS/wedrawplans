@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import crypto from "crypto";
 import { getOutwardCode } from "../../lib/ukOutwardCode";
+import { getSupplierOutreach } from "../../lib/supplierOutreachReview";
 
 type Data = { success: true } | { success: false; error: string };
 
@@ -687,7 +688,7 @@ export default async function handler(
     deliveryWarnings.push("Possible automated enquiry: please review");
   }
 
-  const leadScore = scoreLead({
+  const baseLeadScore = scoreLead({
     name: safeName,
     email,
     phone,
@@ -698,8 +699,6 @@ export default async function handler(
     message,
     pagePath,
   });
-
-  const leadBand = getLeadBand(leadScore);
 
   const fingerprint = makeFingerprint({
     name: safeName,
@@ -719,6 +718,26 @@ export default async function handler(
   if (isDuplicate) {
     deliveryWarnings.push("Possible duplicate enquiry; delivered for review");
   }
+
+  const supplierOutreach = getSupplierOutreach(message, email);
+  if (supplierOutreach) {
+    deliveryWarnings.push("Possible supplier outreach: review before treating as a homeowner lead");
+  }
+
+  // Review-only quality adjustment. Missing postcode and corroborated spam signals
+  // lower priority, but never control whether the enquiry is delivered.
+  const missingOrInvalidOutward = !postcodeIntel.outward || nonsensePostcode;
+  if (missingOrInvalidOutward) {
+    deliveryWarnings.push("Missing or invalid outward postcode; delivered for review");
+  }
+  const suspiciousMessage = Boolean(message && isObviousSpamMessage(message));
+  const repeatedSpam = (isDuplicate || sameIpCountBeforeThisRequest >= 6) &&
+    (suspiciousMessage || Boolean(supplierOutreach) || obviousMachineRubbish ||
+      intenseRepeatedAttack || (missingOrInvalidOutward && botSignals.length >= 2));
+  const lowPriority = missingOrInvalidOutward || Boolean(supplierOutreach) ||
+    suspiciousMessage || obviousMachineRubbish || intenseRepeatedAttack || repeatedSpam;
+  const leadScore = lowPriority ? Math.min(baseLeadScore, 29) : baseLeadScore;
+  const leadBand = getLeadBand(leadScore);
 
   const needsReview =
     deliveryWarnings.length > 0 ||
@@ -763,6 +782,7 @@ export default async function handler(
       `Lead score: ${leadScore}/100`,
       `Lead quality: ${leadBand}`,
       `Needs review: ${needsReview ? "Yes" : "No"}`,
+      ...(supplierOutreach ? [`Supplier outreach review: ${supplierOutreach.reasons.join(" | ")}`] : []),
       `Screening icon: ${leadIcon}`,
       `Detected borough: ${borough || "Not detected"}`,
       `Detected outward code: ${outwardCode || "Not detected"}`,
