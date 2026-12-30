@@ -1,6 +1,7 @@
 import { createFaqPageSchema } from "../../lib/faqSchema";
 import { getLondonAreaMetadata } from "../../data/londonAreas";
 import { businessReference } from "../../data/businessSchema";
+import AlersRoadShowcase, { alersRoadNearbyFeaturedDrawing } from "../../components/AlersRoadShowcase";
 import BoroughIntentCapture from "../../components/BoroughIntentCapture";
 import BoroughMasterHero, { BoroughMasterHeader } from "../../components/BoroughMasterHero";
 import React from "react";
@@ -98,7 +99,9 @@ export default function GreenwichAreaPage() {
       <div className="min-h-screen w-full min-w-0 overflow-x-clip bg-[#f8f4f0] text-slate-900">
         <BoroughMasterHeader boroughName={"Greenwich"} />
         <main>
-          <BoroughMasterHero boroughName={"Greenwich"} formId={"greenwich-quote"} headline={"Plans for extensions, lofts and refurbishments in Greenwich"} />
+          <BoroughMasterHero boroughName={"Greenwich"} formId={"greenwich-quote"} headline={"Plans for extensions, lofts and refurbishments in Greenwich"} featuredDrawing={alersRoadNearbyFeaturedDrawing} />
+
+          <AlersRoadShowcase borough="Greenwich" />
 
           <ServiceInternalLinks boroughName="Greenwich" />
 
@@ -351,3 +354,4 @@ export default function GreenwichAreaPage() {
     </>
   );
 }
+
