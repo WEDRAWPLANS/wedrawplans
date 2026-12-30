@@ -152,7 +152,7 @@ export default function WandsworthAreaPage() {
         <BoroughMasterHeader boroughName={"Wandsworth"} />
 
         <main>
-          <BoroughMasterHero boroughName={"Wandsworth"} formId={"wandsworth-quote"} headline={"Architectural Drawings in Wandsworth for Extensions, Lofts and Building Regs"} featuredDrawing={{ src: SISTOVA_HERO, alt: "Original WEDRAWPLANS existing and proposed 3D side and rear extension design at Sistova Road, Balham SW12", href: SISTOVA_URL, title: "Sistova Road, Balham — side and rear extension with basement lightwell", label: "Wandsworth Council · Planning permission granted", width: 1400, height: 990, compact: true }} />
+          <BoroughMasterHero boroughName={"Wandsworth"} formId={"wandsworth-quote"} headline={"Architectural Drawings in Wandsworth for Extensions, Lofts and Building Regs"} featuredDrawing={{ src: SISTOVA_HERO, alt: "Original WEDRAWPLANS proposed rear extension design at Sistova Road, Balham SW12 — enlarged drawing extract", href: SISTOVA_URL, title: "Sistova Road, Balham — side and rear extension with basement lightwell", label: "Wandsworth Council · Planning permission granted", width: 2480, height: 1752, crop: { x: 1858, y: 1152, width: 527, height: 347 } }} />
 
           <section id="wandsworth-project-showcase" aria-labelledby="wandsworth-showcase-heading" className="border-b border-slate-200 bg-white py-10 sm:py-14">
             <div className="mx-auto max-w-5xl px-4 lg:px-6">
@@ -312,13 +312,7 @@ export default function WandsworthAreaPage() {
                   <h3 className="text-[14px] font-semibold uppercase tracking-[0.14em] text-slate-900">
                     Wandsworth areas we cover
                   </h3>
-                  <Image
-                    src={LOCAL_IMAGE}
-                    alt="Wandsworth streets and local housing across Battersea Balham Earlsfield Tooting and surrounding areas"
-                    width={800}
-                    height={500}
-                    className="mb-3 rounded-xl object-cover"
-                  />
+
                   <p className="text-[13px] text-slate-700">
                     Drawings for the whole borough of Wandsworth, including:
                   </p>
@@ -765,8 +759,30 @@ function WandsworthProjectShowcase({ project, id, heading, status, detail, servi
         <p className="text-xs font-bold text-emerald-800">{status} · {project.decisionDate}</p>
         <h3 id={`${id}-heading`} className="mt-2 text-xl font-bold text-[#172b39] sm:text-2xl">{heading}</h3>
         <p className="mt-2 text-sm leading-6 text-slate-700">{detail}</p>
-        <p className="mt-3 text-xs font-semibold text-slate-600">{project.authority} · {project.reference}</p>
+        <div className="mt-4 rounded-xl border border-[#cbded9] bg-white p-4">
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#236f7b]">Independent planning evidence</p>
+          <p className="mt-1 text-sm font-semibold text-[#172b39]">{project.authority} · {project.reference}</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {project.councilApplicationUrl && <a href={project.councilApplicationUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-lg bg-[#236f7b] px-4 py-3 text-sm font-bold text-white hover:bg-[#194e5b]">View council planning documents ↗</a>}
+            <Link href={href} className="inline-flex items-center rounded-lg border border-[#236f7b] bg-white px-4 py-3 text-sm font-bold text-[#236f7b]">Open full WEDRAWPLANS case study →</Link>
+          </div>
+          <p className="mt-2 text-xs leading-5 text-slate-600">Opens the specific council application record in a new tab. Select Documents to see the decision notice and submitted plans.</p>
+        </div>
       </div>
+      {project.slug === SISTOVA_SLUG && <div className="px-4 pt-5 sm:px-6">
+        <h4 className="text-base font-bold text-[#172b39]">Before &amp; after — original 3D architectural design</h4>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <figure className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <SistovaDrawingExtract x={96} y={77} width={1102} height={881} alt="Existing house before the Sistova Road side and rear extension" />
+            <figcaption className="px-3 py-2 text-sm font-semibold text-slate-700">Existing house</figcaption>
+          </figure>
+          <figure className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <SistovaDrawingExtract x={1283} y={77} width={1101} height={881} alt="Approved proposed side and rear extension at Sistova Road showing new rooflights and glazing" />
+            <figcaption className="px-3 py-2 text-sm font-bold text-[#236f7b]">Approved proposed design</figcaption>
+          </figure>
+        </div>
+        <p className="mt-2 text-xs text-slate-600">Enlarged extracts from the original WEDRAWPLANS drawing sheet, not photographs of a completed build.</p>
+      </div>}
       {active && <div className="p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p aria-live="polite" className="text-sm font-semibold text-[#172b39]">{index + 1} of {gallery.length} · {active.caption}</p>
@@ -776,7 +792,7 @@ function WandsworthProjectShowcase({ project, id, heading, status, detail, servi
           </div>
         </div>
         <a href={active.src} target="_blank" rel="noopener noreferrer" className="mt-3 block overflow-hidden rounded-xl border border-slate-200 bg-white">
-          <Image src={active.src} alt={active.alt} width={1440} height={1018} sizes="(max-width: 768px) 100vw, 960px" className="block aspect-[1.414/1] max-h-[500px] w-full object-contain" loading="lazy" />
+          <Image src={active.src} alt={active.alt} width={1440} height={1018} sizes="(max-width: 768px) 100vw, 960px" className="block h-auto w-full object-contain" loading="lazy" />
         </a>
         <p className="mt-2 text-xs text-slate-600">Original architectural drawing. Select to enlarge; proposed design, not a completed building.</p>
         <div className="mt-4 flex gap-2 overflow-x-auto pb-2" aria-label="Select drawing">
@@ -788,10 +804,16 @@ function WandsworthProjectShowcase({ project, id, heading, status, detail, servi
       </div>}
       <div className="flex flex-wrap items-center gap-3 border-t border-slate-100 p-5 sm:p-6">
         <Link href={href} className="rounded-full bg-[#236f7b] px-5 py-3 text-sm font-bold text-white hover:bg-[#194e5b]">View full case study &amp; all drawings →</Link>
-        {project.councilApplicationUrl && <a href={project.councilApplicationUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#236f7b] underline underline-offset-4">{project.slug === PENDLE_SLUG ? "Search council record by reference" : "View official council record"}</a>}
+        {project.councilApplicationUrl && <a href={project.councilApplicationUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#236f7b] underline underline-offset-4">View official council record</a>}
         <Link href={project.relatedService} className="text-sm font-semibold text-[#236f7b] underline underline-offset-4">{serviceLabel}</Link>
         <p className="w-full text-xs leading-5 text-slate-600">The recorded planning outcome applies to this proposal only. Building Regulations approval and construction are separate.</p>
       </div>
     </article>
   );
+}
+
+function SistovaDrawingExtract({ x, y, width, height, alt }: { x: number; y: number; width: number; height: number; alt: string }) {
+  return <div className="relative w-full overflow-hidden bg-white" style={{ aspectRatio: `${width}/${height}` }}>
+    <Image src={SISTOVA_HERO} alt={alt} width={2480} height={1752} unoptimized loading="lazy" style={{ position: "absolute", maxWidth: "none", width: `${2480 / width * 100}%`, height: "auto", left: `${-x / width * 100}%`, top: `${-y / height * 100}%` }} />
+  </div>;
 }
