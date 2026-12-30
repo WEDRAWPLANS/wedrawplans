@@ -1244,8 +1244,16 @@ export const caseStudies: CaseStudy[] = [
     leadAngle: "Thinking about a deeper rear extension than standard permitted development?",
     relatedService: "/extension-plans",
     relatedArea: "/areas/barnet",
-    heroImage: "/images/barnet-project-single-storey.jpg",
-    secondaryImage: "/images/drawings.jpg"
+    heroImage: "/images/case-studies/sefton-avenue-mill-hill-prior-approval/06-proposed-3d-views.webp",
+    secondaryImage: "/images/case-studies/sefton-avenue-mill-hill-prior-approval/03-proposed-ground-floor.webp",
+    galleryImages: [
+      { src: "/images/case-studies/sefton-avenue-mill-hill-prior-approval/01-existing-floor-plans.webp", caption: "Existing ground and first floor plans", alt: "Original kitchen, dining area and first-floor bedrooms at Sefton Avenue, Mill Hill" },
+      { src: "/images/case-studies/sefton-avenue-mill-hill-prior-approval/02-existing-elevations.webp", caption: "Existing front, rear and side elevations", alt: "Original bay window, rear openings and side wall at Sefton Avenue, Mill Hill" },
+      { src: "/images/case-studies/sefton-avenue-mill-hill-prior-approval/03-proposed-ground-floor.webp", caption: "Proposed ground floor and 3D layouts", alt: "Five-metre kitchen extension with double doors to the garden at Sefton Avenue, Mill Hill" },
+      { src: "/images/case-studies/sefton-avenue-mill-hill-prior-approval/04-existing-proposed-sections.webp", caption: "Existing and proposed building sections", alt: "Sections comparing the original house with the proposed kitchen and sloping roof at Sefton Avenue, Mill Hill" },
+      { src: "/images/case-studies/sefton-avenue-mill-hill-prior-approval/05-proposed-elevations.webp", caption: "Proposed front, rear and side elevations", alt: "Unchanged frontage and proposed rear extension with two rooflights at Sefton Avenue, Mill Hill" },
+      { src: "/images/case-studies/sefton-avenue-mill-hill-prior-approval/06-proposed-3d-views.webp", caption: "Proposed 3D views and cutaway", alt: "Cutaway and garden views of the proposed tiled roof and kitchen extension at Sefton Avenue, Mill Hill" },
+    ]
   },
   {
     slug: "hall-lane-chingford-dropped-kerb",

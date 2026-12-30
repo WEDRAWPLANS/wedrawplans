@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CaseStudy } from "../data/caseStudies";
 
-type ProjectKind = "sistova" | "cromwell" | "bernhart" | "hornby" | "pendle";
+type ProjectKind = "sefton" | "sistova" | "cromwell" | "bernhart" | "hornby" | "pendle";
 
 function SistovaFaintWatermark({ small = false }: { small?: boolean }) {
   return (
@@ -25,6 +25,22 @@ const PROJECTS: Record<ProjectKind, {
   localLink: string;
   localText: string;
 }> = {
+  sefton: {
+    eyebrow: "Mill Hill · Single-storey rear extension",
+    heading: "A new kitchen facing the garden",
+    visualIntro: "The cutaway shows how the proposed kitchen opens onto the dining area. Outside, a sloping tiled roof sits below the first-floor windows, with two rooflights above the kitchen.",
+    drawingIntro: "Use the arrows or select a drawing to compare the original house with the proposal. Drawing 4 shows both sections at the same scale.",
+    methodHeading: "How the extension changes the ground floor",
+    method: [
+      { title: "1 · The original layout", body: "The kitchen and dining area shared the back of the house. A separate living room faced the street." },
+      { title: "2 · Moving the kitchen towards the garden", body: "The new kitchen would extend five metres beyond the rear wall. The dining table would sit between the kitchen and the living room, with double doors from the kitchen to the patio." },
+      { title: "3 · Showing the roof and boundary", body: "The ground-floor plan sets the proposal alongside the neighbouring extension. The side elevation shows the fall of the roof towards the garden, while the front remains unchanged." },
+    ],
+    outcome: "Prior approval not required · June 2015",
+    planning: "London Borough of Barnet · 15/03011/PNH",
+    localLink: "/areas/barnet",
+    localText: "Architectural drawings in Barnet",
+  },
   sistova: {
     eyebrow: "Wandsworth · Approved house extension and basement",
     heading: "A coordinated design for a side and rear extension",
@@ -114,13 +130,15 @@ export default function ApprovedDrawingShowcase({
   project: CaseStudy;
   kind: ProjectKind;
 }) {
-  const [drawingIndex, setDrawingIndex] = useState(kind === "sistova" || kind === "bernhart" || kind === "hornby" || kind === "pendle" ? 0 : 1);
+  const [drawingIndex, setDrawingIndex] = useState(kind === "cromwell" ? 1 : 0);
+  const isSefton = kind === "sefton";
+  const showWatermark = isSefton || kind === "sistova";
   const content = PROJECTS[kind];
   const isBernhart = kind === "bernhart";
   const isHornby = kind === "hornby";
   const isPendle = kind === "pendle";
   const drawings = project.galleryImages || [];
-  const leadDrawing = drawings[0];
+  const leadDrawing = isSefton ? drawings.find(sheet => sheet.src === project.heroImage) : drawings[0];
   const selected = drawings[Math.min(drawingIndex, drawings.length - 1)];
   const changeDrawing = (delta: number) =>
     setDrawingIndex((current) => (current + delta + drawings.length) % drawings.length);
@@ -145,10 +163,10 @@ export default function ApprovedDrawingShowcase({
                 className="pointer-events-none object-contain"
                 draggable={false}
               />
-              {kind === "sistova" ? <SistovaFaintWatermark /> : null}
+              {showWatermark ? <SistovaFaintWatermark /> : null}
             </div>
             <figcaption className="flex flex-wrap justify-between gap-2 border-t border-[#e5ece8] px-4 py-3 text-[11px] font-semibold leading-5 text-[#43666b] sm:px-6 sm:text-[12px]">
-              <span>{isPendle ? "Original WEDRAWPLANS full-sheet loft drawing" : isHornby ? "Before & after · approved garage conversion frontage" : isBernhart ? "Original architectural drawing · garage conversion" : "Existing & proposed 3D architectural drawings"}</span>
+              <span>{isSefton ? "Proposed 3D views and cutaway" : isPendle ? "Original WEDRAWPLANS full-sheet loft drawing" : isHornby ? "Before & after · approved garage conversion frontage" : isBernhart ? "Original architectural drawing · garage conversion" : "Existing & proposed 3D architectural drawings"}</span>
               <span>Architectural design by WEDRAWPLANS</span>
             </figcaption>
           </figure>
@@ -157,7 +175,7 @@ export default function ApprovedDrawingShowcase({
 
       <section aria-labelledby="approved-drawing-gallery" className="overflow-hidden rounded-[19px] border border-[#d9e6df] bg-white shadow-[0_14px_40px_rgba(24,64,68,.055)]">
         <div className="border-b border-[#dfe9e3] bg-[#edf5f1] px-4 py-5 sm:px-6">
-          <p className="text-[11px] font-bold uppercase tracking-[.16em] text-[#a66b62]">WEDRAWPLANS · Original approved project drawings</p>
+          <p className="text-[11px] font-bold uppercase tracking-[.16em] text-[#a66b62]">WEDRAWPLANS · {isSefton ? "Original project drawings" : "Original approved project drawings"}</p>
           <h3 id="approved-drawing-gallery" className="mt-1.5 text-[24px] font-semibold text-[#23474b] sm:text-[29px]">Planning Drawings &amp; Design</h3>
           <p className="mt-2 text-[12px] leading-6 text-[#5d7478] sm:text-[13px]">{content.drawingIntro}</p>
         </div>
@@ -184,7 +202,7 @@ export default function ApprovedDrawingShowcase({
                   className="pointer-events-none object-contain"
                   draggable={false}
                 />
-                {kind === "sistova" ? <SistovaFaintWatermark /> : null}
+                {showWatermark ? <SistovaFaintWatermark /> : null}
               </div>
             </figure>
             <div className="border-t border-[#e5ece8] px-3 py-4 sm:px-5">
@@ -201,7 +219,7 @@ export default function ApprovedDrawingShowcase({
                   >
                     <div className="relative h-[82px] rounded-md bg-[#f3f5f3] sm:h-[92px]">
                       <Image src={drawing.src} alt={drawing.alt} fill sizes="117px" className="pointer-events-none object-contain" draggable={false} loading="lazy" />
-                      {kind === "sistova" ? <SistovaFaintWatermark small /> : null}
+                      {showWatermark ? <SistovaFaintWatermark small /> : null}
                     </div>
                     <span className="mt-1.5 block text-center text-[10px] font-bold text-[#41656a]">Drawing {i + 1}</span>
                   </button>
@@ -227,7 +245,7 @@ export default function ApprovedDrawingShowcase({
               </article>
             </div>
           ) : null}
-          <p className="mt-2 text-[12px] leading-6 text-[#4b6b67]">{isPendle ? "A proposed Certificate of Lawfulness confirms the specified loft development would be lawful in the certified circumstances. It is not a planning permission, Building Regulations approval or evidence of completed works." : "This portfolio displays WEDRAWPLANS' original design drawings. Planning permission relates to the recorded application and approved documents, not to any separate Building Regulations approval."}</p>
+          <p className="mt-2 text-[12px] leading-6 text-[#4b6b67]">{isSefton ? "Barnet’s decision concerns the larger home extension notification. Building Regulations approval is separate. The drawings illustrate the proposal." : isPendle ? "A proposed Certificate of Lawfulness confirms the specified loft development would be lawful in the certified circumstances. It is not a planning permission, Building Regulations approval or evidence of completed works." : "This portfolio displays WEDRAWPLANS' original design drawings. Planning permission relates to the recorded application and approved documents, not to any separate Building Regulations approval."}</p>
         </div>
       </section>
 
