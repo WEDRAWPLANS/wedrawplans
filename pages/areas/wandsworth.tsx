@@ -157,7 +157,7 @@ export default function WandsworthAreaPage() {
           <section id="wandsworth-project-showcase" aria-labelledby="wandsworth-showcase-heading" className="border-b border-slate-200 bg-white py-10 sm:py-14">
             <div className="mx-auto max-w-5xl px-4 lg:px-6">
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#236f7b]">Original WEDRAWPLANS architectural drawings</p>
-              <h2 id="wandsworth-showcase-heading" className="mt-2 text-2xl font-bold tracking-tight text-[#172b39] sm:text-3xl">Real Wandsworth house extensions &amp; loft conversion projects</h2>
+              <h2 id="wandsworth-showcase-heading" className="mt-2 text-2xl font-bold tracking-tight text-[#172b39] sm:text-3xl">Approved Wandsworth projects: house extensions &amp; loft conversions</h2>
               <p className="mt-3 max-w-3xl text-[14px] leading-7 text-slate-700">Explore original design drawings and council-recorded planning outcomes from Balham and Furzedown. See how we set out layouts, roof forms, levels, and neighbouring relationships to support property-specific planning applications and lawful development certificates.</p>
               <div className="mt-5 flex flex-wrap gap-3 text-sm font-semibold">
                 <a href="#sistova-road-showcase" className="text-[#236f7b] underline underline-offset-4">Sistova Road · house extension</a>
