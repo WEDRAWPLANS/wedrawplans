@@ -152,7 +152,7 @@ export default function WandsworthAreaPage() {
         <BoroughMasterHeader boroughName={"Wandsworth"} />
 
         <main>
-          <BoroughMasterHero boroughName={"Wandsworth"} formId={"wandsworth-quote"} headline={"Architectural Drawings in Wandsworth for Extensions, Lofts and Building Regs"} featuredDrawing={{ src: SISTOVA_HERO, alt: "Original WEDRAWPLANS proposed rear extension design at Sistova Road, Balham SW12 — enlarged drawing extract", href: SISTOVA_URL, title: "Sistova Road, Balham — side and rear extension with basement lightwell", label: "Wandsworth Council · Planning permission granted", width: 2480, height: 1752, crop: { x: 1858, y: 1152, width: 527, height: 347 } }} />
+          <BoroughMasterHero boroughName={"Wandsworth"} formId={"wandsworth-quote"} headline={"Architectural Drawings in Wandsworth for Extensions, Lofts and Building Regs"} featuredDrawing={{ src: SISTOVA_HERO, alt: "Sistova Road, Balham SW12 — existing and approved proposed 3D views of the side and rear extension", href: SISTOVA_URL, title: "Sistova Road, Balham — side and rear extension with basement lightwell", label: "Wandsworth Council · Planning permission granted", width: 2480, height: 1752, crop: { x: 88, y: 60, width: 2304, height: 916 } }} />
 
           <section id="wandsworth-project-showcase" aria-labelledby="wandsworth-showcase-heading" className="border-b border-slate-200 bg-white py-10 sm:py-14">
             <div className="mx-auto max-w-5xl px-4 lg:px-6">
