@@ -399,9 +399,9 @@ export default function EalingAreaPage() {
                   <div>
                     <h3 className="font-semibold mb-2 uppercase tracking-[0.14em] text-slate-900">Rear extensions</h3>
                     <ul className="list-disc pl-4 space-y-1">
-                      <li>Up to 3 m deep on terrace houses</li>
-                      <li>Up to 4 m on semi detached houses</li>
-                      <li>Up to 6 to 8 m with prior approval</li>
+                      <li>Where permitted development rights apply: up to 3 m beyond the original rear wall for terraced and semi-detached houses</li>
+                      <li>Up to 4 m beyond the original rear wall for detached houses</li>
+                      <li>Eligible larger extensions: up to 6 m (terraced or semi-detached) or 8 m (detached), subject to prior approval and site restrictions</li>
                       <li>Maximum 4 m high for single storey</li>
                     </ul>
                   </div>
