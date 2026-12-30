@@ -1,5 +1,6 @@
 import { getLondonAreaMetadata } from "../../data/londonAreas";
 import { businessReference } from "../../data/businessSchema";
+import AlersRoadShowcase, { alersRoadFeaturedDrawing } from "../../components/AlersRoadShowcase";
 import BoroughIntentCapture from "../../components/BoroughIntentCapture";
 import BoroughMasterHero, { BoroughMasterHeader } from "../../components/BoroughMasterHero";
 import React from "react";
@@ -71,7 +72,9 @@ export default function BexleyAreaPage() {
         <BoroughMasterHeader boroughName={"Bexley"} />
 
         <main>
-          <BoroughMasterHero boroughName={"Bexley"} formId={"bexley-quote"} headline={"Architectural Drawings in Bexleyheath & Bexley for Extensions, Lofts and New Builds"} />
+          <BoroughMasterHero boroughName={"Bexley"} formId={"bexley-quote"} headline={"Architectural Drawings in Bexleyheath & Bexley for Extensions, Lofts and New Builds"} featuredDrawing={alersRoadFeaturedDrawing} />
+
+          <AlersRoadShowcase borough="Bexley" />
 
           <ServiceInternalLinks boroughName="Bexley" />
 
@@ -454,3 +457,4 @@ function TrustPill({ title, body }: { title: string; body: string }) {
     </div>
   );
 }
+

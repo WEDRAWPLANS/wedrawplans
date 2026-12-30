@@ -7,7 +7,7 @@ type BoroughHeaderProps = {
   boroughName: string;
 };
 
-type FeaturedDrawing = { src: string; alt: string; href: string; title: string; label?: string; width?: number; height?: number };
+type FeaturedDrawing = { src: string; alt: string; href: string; title: string; label?: string; width?: number; height?: number; compact?: boolean };
 
 type BoroughHeroProps = {
   boroughName: string;
@@ -91,7 +91,7 @@ export function BoroughMasterHeader({ boroughName }: BoroughHeaderProps) {
 function FeaturedDrawingCard({ drawing, className }: { drawing: FeaturedDrawing; className: string }) {
   return (
     <a href={drawing.href} className={`group overflow-hidden rounded-2xl border border-[#cbded9] bg-white shadow-sm transition hover:border-[#236f7b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#236f7b] ${className}`}>
-      <Image src={drawing.src} alt={drawing.alt} width={drawing.width ?? 1194} height={drawing.height ?? 410} sizes="(min-width: 1024px) 480px, 100vw" loading="lazy" className="block h-auto w-full" />
+      <Image src={drawing.src} alt={drawing.alt} width={drawing.width ?? 1194} height={drawing.height ?? 410} sizes="(min-width: 1024px) 480px, 100vw" loading="lazy" className={drawing.compact ? "block h-auto max-h-[220px] w-full object-contain" : "block h-auto w-full"} />
       <div className="p-4">
         <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#236f7b]">{drawing.label ?? "Sample of approved work · South Croydon"}</p>
         <p className="mt-1 text-[15px] font-semibold text-slate-900">{drawing.title}</p>
@@ -200,3 +200,4 @@ export default function BoroughMasterHero({ boroughName, formId, headline, showc
     </section>
   );
 }
+
