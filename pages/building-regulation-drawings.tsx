@@ -9,7 +9,7 @@ import Link from "next/link";
 import AllumLaneSiteFeature from "../components/AllumLaneSiteFeature";
 import { FormEvent, useMemo, useState } from "react";
 import SmartPlanningAssistant from "../components/SmartPlanningAssistant";
-import { isValidLeadEmail, submitBoroughLead } from "../lib/submitBoroughLead";
+import { getLeadFormMeta, isValidLeadEmail, markLeadFormStarted, resetLeadFormStarted, submitBoroughLead } from "../lib/submitBoroughLead";
 
 declare global {
   interface Window {
@@ -294,6 +294,7 @@ export default function BuildingRegulationDrawingsPage() {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const leadForm = e.currentTarget;
     if (isSubmitting) return;
     if (!isValidLeadEmail(form.email)) {
       trackEvent("form_submit_error", {
@@ -317,12 +318,12 @@ export default function BuildingRegulationDrawingsPage() {
 
     try {
       const wasSubmitted = await submitBoroughLead({
+        ...getLeadFormMeta(leadForm),
         name: form.name,
         email: form.email,
         phone: form.phone,
         postcode: form.postcode,
         service: form.projectType,
-        borough: "London",
         message:
           form.message ||
           "Customer requested a quote for Building Regulation drawings.",
@@ -349,6 +350,8 @@ export default function BuildingRegulationDrawingsPage() {
           "Thank you. Your enquiry has been sent successfully. We will review the project and get back to you shortly.",
       });
       setForm(initialFormState);
+      leadForm.reset();
+      resetLeadFormStarted(leadForm);
     } catch {
       trackEvent("form_submit_error", {
         form_name: "building_regulations_quote",
@@ -614,7 +617,8 @@ export default function BuildingRegulationDrawingsPage() {
                       or just the technical stage. No drawings are needed for an initial quote.
                     </p>
 
-                    <form className="mt-6 space-y-4" onSubmit={handleSubmit} onFocusCapture={(e) => { if (e.currentTarget.dataset.wdpStarted) return; e.currentTarget.dataset.wdpStarted = "1"; trackEvent("form_start", { form_name: "building_regulations_quote", page_path: "/building-regulation-drawings" }); }}>
+                    <form ref={markLeadFormStarted} className="mt-6 space-y-4" onSubmit={handleSubmit} onFocusCapture={(e) => { if (e.currentTarget.dataset.wdpStarted) return; e.currentTarget.dataset.wdpStarted = "1"; trackEvent("form_start", { form_name: "building_regulations_quote", page_path: "/building-regulation-drawings" }); }}>
+<input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 <QuoteSteps first={<>
 <div>
                         <label

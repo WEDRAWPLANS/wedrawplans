@@ -3,7 +3,7 @@ import Head from "next/head";
 import Link from "next/link";
 import type { FormEvent } from "react";
 import React, { useMemo, useState } from "react";
-import { submitBoroughLead } from "../lib/submitBoroughLead";
+import { getLeadFormMeta, markLeadFormStarted, resetLeadFormStarted, submitBoroughLead } from "../lib/submitBoroughLead";
 import { useRouter } from "next/router";
 import { caseStudyBySlug } from "../data/caseStudies";
 import ServiceInternalLinks from "../components/ServiceInternalLinks";
@@ -49,6 +49,7 @@ function normalisePhone(value: string) {
 
 function getBoroughFromPostcode(postcode: string) {
   const p = postcode.trim().toUpperCase();
+  if (/^SM6(?:\s|\d[A-Z]{2}$|$)/.test(p)) return "Sutton";
 
   if (p.startsWith("SE1") || p.startsWith("SE5") || p.startsWith("SE15")) return "Southwark";
   if (
@@ -145,6 +146,7 @@ export default function GetDrawingsQuotePage() {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const leadForm = e.currentTarget;
     setSuccess("");
     setError("");
 
@@ -178,6 +180,7 @@ export default function GetDrawingsQuotePage() {
 
     try {
       const wasSubmitted = await submitBoroughLead({
+        ...getLeadFormMeta(leadForm),
         name: cleanedName,
         email: cleanedEmail,
         phone: cleanedPhone,
@@ -208,6 +211,8 @@ export default function GetDrawingsQuotePage() {
         "Thank you. Your request has been sent successfully. We will contact you shortly."
       );
       setForm(initialForm);
+      leadForm.reset();
+      resetLeadFormStarted(leadForm);
     } catch (err) {
       console.error(err);
       setError(
@@ -488,7 +493,8 @@ export default function GetDrawingsQuotePage() {
                   ))}
                 </div>
 
-                <form id="request-quote" onSubmit={handleSubmit} noValidate>
+                <form ref={markLeadFormStarted} id="request-quote" onSubmit={handleSubmit} noValidate>
+                  <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
                   <div style={{ display: "grid", gap: 14 }}>
                     <div>
                       <label
@@ -532,7 +538,7 @@ export default function GetDrawingsQuotePage() {
                           htmlFor="phone"
                           style={{ display: "block", marginBottom: 6, fontWeight: 700 }}
                         >
-                          Phone / WhatsApp (optional)
+                          Phone / WhatsApp (Optional - fastest for fixed-fee quotes)
                         </label>
                         <input
                           id="phone"

@@ -5,7 +5,7 @@ import Head from "next/head";
 import Link from "next/link";
 import AllumLaneSiteFeature from "../components/AllumLaneSiteFeature";
 import LondonAreaLinks from "../components/LondonAreaLinks";
-import { submitBoroughLead } from "../lib/submitBoroughLead";
+import { markLeadFormStarted, submitBoroughLead } from "../lib/submitBoroughLead";
 
 import ApprovalEvidenceStrip from "../components/ApprovalEvidenceStrip";
 const PHONE_DISPLAY = "020 3654 8508";
@@ -16,7 +16,7 @@ const WHATSAPP_LINK =
 
 export default function PlanningDrawingsPage() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    await submitBoroughLead(e, { boroughName: "Planning Drawings London" });
+    await submitBoroughLead(e);
   }
 
   function scrollToForm() {
@@ -174,7 +174,8 @@ export default function PlanningDrawingsPage() {
               <p className="mt-2 text-sm leading-6 text-slate-600">
                 Send your postcode and project type and we will confirm the most suitable drawing route.
               </p>
-              <form onSubmit={handleSubmit} className="mt-5 space-y-3">
+              <form ref={markLeadFormStarted} onSubmit={handleSubmit} className="mt-5 space-y-3">
+                <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
                 <input name="name" required placeholder="Name" className="w-full rounded-xl border px-4 py-3 text-sm" />
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>

@@ -9,7 +9,7 @@ import BarnetCombinedExtensionPromo from "../components/BarnetCombinedExtensionP
 import React from "react";
 import AllumLaneSiteFeature from "../components/AllumLaneSiteFeature";
 import Head from "next/head";
-import { submitBoroughLead } from "../lib/submitBoroughLead";
+import { markLeadFormStarted, submitBoroughLead } from "../lib/submitBoroughLead";
 
 import ApprovalEvidenceStrip from "../components/ApprovalEvidenceStrip";
 import CranbournePromo from "../components/CranbournePromo";
@@ -20,7 +20,7 @@ const WHATSAPP_LINK =
 
 export default function ExtensionPlansPage() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    await submitBoroughLead(e, { boroughName: "Extension Plans" });
+    await submitBoroughLead(e);
   }
 
   function scrollToForm() {
@@ -282,7 +282,8 @@ export default function ExtensionPlansPage() {
                 No drawings or photos needed. Send a postcode and tell us which extension you are considering.
               </p>
 
-              <form onSubmit={handleSubmit} onFocusCapture={(e) => { if (e.currentTarget.dataset.wdpStarted) return; e.currentTarget.dataset.wdpStarted = "1"; if (typeof window.gtag === "function") window.gtag("event", "form_start", { form_name: "extension_quote", page_path: "/extension-plans" }); }} className="mt-5 space-y-3">
+              <form ref={markLeadFormStarted} onSubmit={handleSubmit} onFocusCapture={(e) => { if (e.currentTarget.dataset.wdpStarted) return; e.currentTarget.dataset.wdpStarted = "1"; if (typeof window.gtag === "function") window.gtag("event", "form_start", { form_name: "extension_quote", page_path: "/extension-plans" }); }} className="mt-5 space-y-3">
+                <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 <QuoteSteps first={<>
 <input aria-label="Property postcode" name="postcode"
                   placeholder="Postcode"

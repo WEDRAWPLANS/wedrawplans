@@ -118,6 +118,25 @@ function getNow() {
   return Date.now();
 }
 
+// Stable callback ref for lead forms: initialise only after browser mount.
+export function markLeadFormStarted(form: HTMLFormElement | null) {
+  if (form && !form.dataset.wdpFormStartedAt) {
+    form.dataset.wdpFormStartedAt = String(getNow());
+  }
+}
+
+export function resetLeadFormStarted(form: HTMLFormElement) {
+  form.dataset.wdpFormStartedAt = String(getNow());
+}
+
+export function getLeadFormMeta(form: HTMLFormElement) {
+  const data = new FormData(form);
+  return {
+    formStartedAt: parseStartedAt(data.get("formStartedAt") || data.get("startedAt") || form.dataset.wdpFormStartedAt || null),
+    hp: firstNonEmpty(data.get("hp"), data.get("website"), data.get("company")),
+  };
+}
+
 function getPagePath() {
   try {
     if (typeof window === "undefined") return "";
@@ -166,7 +185,7 @@ function buildPayloadFromFormEvent(
   );
 
   const startedAt = parseStartedAt(
-    data.get("formStartedAt") || data.get("startedAt")
+    data.get("formStartedAt") || data.get("startedAt") || form.dataset.wdpFormStartedAt || null
   );
 
   const payload = {
@@ -196,6 +215,7 @@ function buildPayloadFromFormEvent(
     ),
     service: firstNonEmpty(
       data.get("projectType"),
+      data.get("extensionType"),
       data.get("service"),
       data.get("serviceType"),
       data.get("project"),
@@ -246,7 +266,7 @@ function buildPayloadFromObject(obj: BoroughLeadObject) {
     email: coerceToString(obj.email),
     phone: coerceToString(obj.phone),
     postcode: coerceToString(obj.postcode),
-    service: coerceToString(obj.service),
+    service: firstNonEmpty(obj.service, obj.raw?.extensionType),
     message: coerceToString(obj.message),
     borough: boroughName,
     hp: firstNonEmpty(obj.hp, obj.website),
@@ -329,6 +349,7 @@ export async function submitBoroughLead(
         alert(`Thank you — your ${label}enquiry has been sent. WEDRAWPLANS will contact you shortly.`);
       }
       form.reset();
+      resetLeadFormStarted(form);
     }
 
     return true;
