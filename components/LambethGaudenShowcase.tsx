@@ -12,7 +12,9 @@ export const gaudenFeaturedDrawing = {
 };
 type Media = { src: string; caption: string; alt: string };
 export default function LambethGaudenShowcase({project}: {project: CaseStudy}) {
-  const images = project.galleryImages || [];
+  const gallery = project.galleryImages || [];
+  const isApprovedElevation = (src: string) => /\/0[34]-proposed-(rear|side)-elevation/.test(src);
+  const images = [...gallery.filter(m => !isApprovedElevation(m.src)), ...gallery.filter(m => isApprovedElevation(m.src))];
   const [index,setIndex] = useState(0);
   const [zoom,setZoom] = useState<Media|null>(null);
   const [large,setLarge] = useState(false);
@@ -34,11 +36,11 @@ export default function LambethGaudenShowcase({project}: {project: CaseStudy}) {
       <section aria-label="Original architectural drawing slideshow" className="overflow-hidden rounded-[19px] border border-[#d9e6df] bg-white shadow-[0_14px_40px_rgba(24,64,68,.055)]">
         <div className="border-b border-[#dfe9e3] bg-[#edf5f1] px-4 py-5 sm:px-6">
           <h3 className="text-[23px] font-semibold leading-tight text-[#23474b]">Architectural drawings &amp; design details</h3>
-          <p className="mt-2 text-[13px] leading-6 text-[#5d7478]">Original WEDRAWPLANS drawing sheets with full company templates. Use the arrows or select a thumbnail; click the main sheet to enlarge.</p>
+          <p className="mt-2 text-[13px] leading-6 text-[#5d7478]">Explore the detailed WEDRAWPLANS floor plans, sections, joist layouts, roof plans and construction details, with original company drawing templates. Use the arrows or select a thumbnail; click the main sheet to enlarge.</p>
         </div>
         {selected && <>
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 pb-2 pt-4 sm:px-6">
-            <div><p aria-live="polite" className="text-[11px] font-bold uppercase tracking-[.12em] text-[#8a7470]">Drawing {index+1} of {images.length}</p><h4 className="mt-1 font-semibold text-[#284f52]">{selected.caption}</h4>{(index === 2 || index === 3) && <p className="mt-1 text-xs font-semibold text-emerald-800">Council-approved elevation · Rev C</p>}</div>
+            <div><p aria-live="polite" className="text-[11px] font-bold uppercase tracking-[.12em] text-[#8a7470]">Drawing {index+1} of {images.length}</p><h4 className="mt-1 font-semibold text-[#284f52]">{selected.caption}</h4>{isApprovedElevation(selected.src) && <p className="mt-1 text-xs font-semibold text-emerald-800">Council-approved elevation · Rev C</p>}</div>
             <div className="flex gap-2">
               <button type="button" aria-label="Previous drawing" onClick={()=>change(-1)} className="flex h-10 w-10 items-center justify-center rounded-full border border-[#bdd5ce] bg-white text-xl text-[#245b60] hover:bg-[#eff7f3]">‹</button>
               <button type="button" aria-label="Next drawing" onClick={()=>change(1)} className="flex h-10 w-10 items-center justify-center rounded-full border border-[#bdd5ce] bg-white text-xl text-[#245b60] hover:bg-[#eff7f3]">›</button>
@@ -52,7 +54,7 @@ export default function LambethGaudenShowcase({project}: {project: CaseStudy}) {
             <div className="flex snap-x gap-2.5 overflow-x-auto pb-2" aria-label="Select architectural drawing">
               {images.map((m,i)=><button key={m.src} type="button" onClick={()=>setIndex(i)} aria-label={"View drawing "+(i+1)+": "+m.caption} aria-pressed={i===index} className={"w-[102px] shrink-0 snap-start rounded-xl border p-1.5 transition sm:w-[117px] "+(i===index?"border-[#3e9d9c] bg-[#e9f5f1]":"border-[#dfebe6] bg-white hover:border-[#9bc6bc]")}><div className="relative h-[82px] rounded-md bg-[#f3f5f3] sm:h-[92px]"><Image src={m.src} alt="" fill sizes="117px" className="object-contain" loading="lazy"/></div><span className="mt-1 block text-center text-[10px] font-bold leading-4 text-[#41656a]">{m.caption}</span></button>)}
             </div>
-            <p className="mt-2 text-[11px] leading-5 text-[#526d70]">Drawings 3 and 4 are council-approved elevation sheets. The remaining sheets illustrate the separate architectural and technical design package; see the decision notice for the official approved drawing schedule.</p>
+            <p className="mt-2 text-[11px] leading-5 text-[#526d70]">The six detailed architectural drawing sheets lead this gallery, followed by the two council-approved revised elevations. See the decision notice for the official approved drawing schedule.</p>
           </div>
         </>}
       </section>
