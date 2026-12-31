@@ -250,8 +250,8 @@ export default function LambethAreaPage() {
                   <div>
                     <h3 className="font-semibold mb-2 uppercase tracking-[0.14em] text-slate-900">Rear extensions</h3>
                     <ul className="list-disc pl-4 space-y-1">
-                      <li>Up to 3 m deep on terrace houses</li>
-                      <li>Up to 4 m on detached houses (3 m for other houses)</li>
+                      <li>Up to 3 m deep on attached houses</li>
+                      <li>Up to 4 m on detached houses</li>
                       <li>Larger rear extensions up to 6 m (other houses) or 8 m (detached houses) may require prior approval if eligible</li>
                       <li>Maximum 4 m high for single storey</li>
                     </ul>
@@ -259,19 +259,19 @@ export default function LambethAreaPage() {
                   <div>
                     <h3 className="font-semibold mb-2 uppercase tracking-[0.14em] text-slate-900">Loft conversions</h3>
                     <ul className="list-disc pl-4 space-y-1">
-                      <li>Up to 40 to 50 cubic metres volume</li>
-                      <li>No extensions on the front roof slope</li>
-                      <li>Side windows obscure glazed and fixed</li>
+                      <li>Up to 40 m³ additional roof space for terraced houses or 50 m³ for other houses, including previous roof enlargements</li>
+                      <li>No enlargement beyond the principal roof slope facing a highway</li>
+                      <li>Upper-floor side windows must meet obscure glazing and opening-height conditions</li>
                       <li>External materials to be similar</li>
                     </ul>
                   </div>
                   <div>
                     <h3 className="font-semibold mb-2 uppercase tracking-[0.14em] text-slate-900">Outbuildings</h3>
                     <ul className="list-disc pl-4 space-y-1">
-                      <li>Maximum 2.5 m high near boundaries</li>
+                      <li>Maximum 2.5 m high within 2 m of a boundary</li>
                       <li>Cannot be used as a separate dwelling</li>
                       <li>Use must be incidental to the house</li>
-                      <li>Not more than 50 percent of garden area</li>
+                      <li>Qualifying additions must satisfy the 50% land coverage rule</li>
                     </ul>
                   </div>
                 </div>
