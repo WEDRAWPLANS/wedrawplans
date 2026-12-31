@@ -34,6 +34,7 @@ const PROJECTS = [
     areaHref: "/areas/hounslow",
     areaLabel: "Drawings in Hounslow",
   },
+  { id: "home-approved-gauden", councilLabel: "Lambeth planning permission · 27 June 2022", name: "Gauden Road, Clapham", title: "Approved conservation-area residential extension", description: "Explore original WEDRAWPLANS planning and technical drawings, construction photographs and the council assessment in the Sibella Road Conservation Area.", href: "/case-studies/gauden-road-clapham-conservation-extension", image: "/images/case-studies/gauden-road-clapham-conservation-extension/construction-steel-brickwork.webp", alt: "Original Gauden Road construction-stage brickwork, timber joists and steel framing", areaHref: "/areas/lambeth", areaLabel: "Drawings in Lambeth" },
 ] as const;
 
 export default function HomeFeaturedResidentialApprovals() {

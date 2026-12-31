@@ -3,14 +3,15 @@ import { getLondonAreaMetadata } from "../../data/londonAreas";
 import { businessReference } from "../../data/businessSchema";
 import BoroughIntentCapture from "../../components/BoroughIntentCapture";
 import BoroughMasterHero, { BoroughMasterHeader } from "../../components/BoroughMasterHero";
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
+import { caseStudies, type CaseStudy } from "../../data/caseStudies";
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 import { submitBoroughLead } from "../../lib/submitBoroughLead";
 import ServiceInternalLinks from "../../components/ServiceInternalLinks";
 
-import ApprovalEvidenceStrip from "../../components/ApprovalEvidenceStrip";
+
 const PHONE_DISPLAY = "020 3654 8508";
 const PHONE_LINK = "tel:+442036548508";
 const EMAIL = "info@wedrawplans.com";
@@ -19,10 +20,14 @@ const WHATSAPP_LINK =
   "https://wa.me/442036548508?text=Hello%20WEDRAWPLANS%2C%20I%20would%20like%20a%20quote%20for%20plans%20in%20Wandsworth";
 const GOOGLE_BUSINESS_PROFILE_LINK = "https://share.google/D3KId64vHtHSKPALr";
 
-const HERO_IMAGE = "/images/hero.jpg";
 const LOCAL_IMAGE = "/images/wandsworth-area.jpg";
-const PROJECT_IMAGE_1 = "/images/drawings.jpg";
-const PROJECT_IMAGE_2 = "/images/hero.jpg";
+const SISTOVA_SLUG = "sistova-road-wandsworth-extension-basement";
+const PENDLE_SLUG = "pendle-road-wandsworth-max-space-loft-conversion";
+const SISTOVA_HERO = "/images/case-studies/sistova-road-wandsworth-extension-basement/01-before-after-3d-design-views.webp";
+const SISTOVA_URL = `/case-studies/${SISTOVA_SLUG}`;
+const PENDLE_URL = `/case-studies/${PENDLE_SLUG}`;
+const sistova = caseStudies.find((project) => project.slug === SISTOVA_SLUG);
+const pendle = caseStudies.find((project) => project.slug === PENDLE_SLUG);
 
 const areaMetadata = getLondonAreaMetadata("Wandsworth");
 
@@ -88,7 +93,7 @@ export default function WandsworthAreaPage() {
       name: "Architectural drawings in Wandsworth",
       provider: businessReference,
       url: "https://www.wedrawplans.co.uk/areas/wandsworth",
-      image: "https://www.wedrawplans.co.uk/images/hero.jpg",
+      image: `https://www.wedrawplans.co.uk${SISTOVA_HERO}`,
       areaServed: [
         "Wandsworth",
         "Wandsworth Town",
@@ -125,14 +130,14 @@ export default function WandsworthAreaPage() {
           content="Extensions, loft conversions, refurbishments and building regulation drawings in Wandsworth. Fixed fees, initial survey within 48 hours and full planning support."
         />
         <meta property="og:url" content="https://www.wedrawplans.co.uk/areas/wandsworth" />
-        <meta property="og:image" content="https://www.wedrawplans.co.uk/images/hero.jpg" />
+        <meta property="og:image" content={`https://www.wedrawplans.co.uk${SISTOVA_HERO}`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Architectural Drawings in Wandsworth | WEDRAWPLANS" />
         <meta
           name="twitter:description"
           content="Extensions, lofts, refurbishments and building regs drawings in Wandsworth. Initial survey within 48 hours."
         />
-        <meta name="twitter:image" content="https://www.wedrawplans.co.uk/images/hero.jpg" />
+        <meta name="twitter:image" content={`https://www.wedrawplans.co.uk${SISTOVA_HERO}`} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJson) }}
@@ -147,83 +152,35 @@ export default function WandsworthAreaPage() {
         <BoroughMasterHeader boroughName={"Wandsworth"} />
 
         <main>
-          <BoroughMasterHero boroughName={"Wandsworth"} formId={"wandsworth-quote"} headline={"Architectural Drawings in Wandsworth for Extensions, Lofts and Building Regs"} />
+          <BoroughMasterHero boroughName={"Wandsworth"} formId={"wandsworth-quote"} headline={"Architectural Drawings in Wandsworth for Extensions, Lofts and Building Regs"} featuredDrawing={{ src: SISTOVA_HERO, alt: "Sistova Road, Balham SW12 — existing and approved proposed 3D views of the side and rear extension", href: SISTOVA_URL, title: "Sistova Road, Balham — side and rear extension with basement lightwell", label: "Wandsworth Council · Planning permission granted", width: 2480, height: 1752, crop: { x: 88, y: 60, width: 2304, height: 916 } }} />
 
-          <section className="border-b border-slate-200 bg-white py-10">
+          <section id="wandsworth-project-showcase" aria-labelledby="wandsworth-showcase-heading" className="border-b border-slate-200 bg-white py-10 sm:py-14">
             <div className="mx-auto max-w-5xl px-4 lg:px-6">
-              <h2 className="text-center text-[18px] font-semibold uppercase tracking-[0.16em] text-slate-900">
-                Example extension scheme
-              </h2>
-
-              <p className="mx-auto mt-3 max-w-3xl text-center text-[13px] leading-7 text-slate-700">
-                A visual example showing how a project can move from concept stage through drawing presentation and
-                onward into a more build ready package. This section is here to help homeowners understand the
-                quality and clarity expected from a professional drawing set.
-              </p>
-
-              <div className="mt-6 grid items-stretch gap-6 md:grid-cols-2">
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-black shadow-lg">
-                  <video
-                    controls
-                    playsInline
-                    preload="metadata"
-                    poster="/images/video-main-poster.jpg"
-                    className="h-full w-full object-cover"
-                  >
-                    <source src="/videos/barnet-planning-project.mp4" type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={scrollToForm}
-                  className="overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-lg transition hover:-translate-y-0.5"
-                >
-                  <Image
-                    src={PROJECT_IMAGE_1}
-                    alt="House extension planning drawing sheet with proposed floor plans, elevations and 3D views"
-                    width={900}
-                    height={700}
-                    className="h-full w-full object-cover"
-                  />
-                </button>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#236f7b]">Original WEDRAWPLANS architectural drawings</p>
+              <h2 id="wandsworth-showcase-heading" className="mt-2 text-2xl font-bold tracking-tight text-[#172b39] sm:text-3xl">Approved Wandsworth projects: house extensions &amp; loft conversions</h2>
+              <p className="mt-3 max-w-3xl text-[14px] leading-7 text-slate-700">Explore original design drawings and council-recorded planning outcomes from Balham and Furzedown. See how we set out layouts, roof forms, levels, and neighbouring relationships to support property-specific planning applications and lawful development certificates.</p>
+              <div className="mt-5 flex flex-wrap gap-3 text-sm font-semibold">
+                <a href="#sistova-road-showcase" className="text-[#236f7b] underline underline-offset-4">Sistova Road · house extension</a>
+                <a href="#pendle-road-showcase" className="text-[#236f7b] underline underline-offset-4">Pendle Road · loft conversion</a>
+                <a href="#local-approvals-wandsworth" className="text-[#236f7b] underline underline-offset-4">More Wandsworth projects</a>
               </div>
-
-              <p className="mx-auto mt-4 max-w-3xl text-center text-[13px] leading-7 text-slate-700">
-                A complete drawing package prepared clearly, professionally, and ready for the next stage of review,
-                planning or technical development.
-              </p>
-
-              <div className="mt-5 flex flex-wrap justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={scrollToForm}
-                  className="rounded-full bg-[#64b7c4] px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.16em] text-white shadow-sm hover:bg-[#4da4b4]"
-                >
-                  Request drawing fees instantly
-                </button>
-
-                <a
-                  href={GOOGLE_BUSINESS_PROFILE_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-[13px] font-semibold text-slate-800 shadow-sm hover:bg-slate-900 hover:text-white"
-                >
-                  <span>⭐</span>
-                  <span>Google Profile</span>
-                </a>
+              <div className="mt-7 space-y-8">
+                {sistova && <WandsworthProjectShowcase project={sistova} id="sistova-road-showcase" heading="Sistova Road, Balham SW12 — side & rear extension with basement" status="Planning permission granted" detail="Single-storey side and rear extension, basement enlargement and rear lightwell. Our drawings communicate the additional space, neighbouring relationships and revised design information considered by Wandsworth Council." serviceLabel="Explore house extension drawings" initialIndex={1} />}
+                {pendle && <WandsworthProjectShowcase project={pendle} id="pendle-road-showcase" heading="Pendle Road, Furzedown SW16 — maximum practical roof space" status="Lawful Development Certificate granted" detail="Rear dormer loft conversion with three front rooflights, two proposed bedrooms and a bathroom. The recorded scheme includes 33.42 m³ of additional roof volume, as set out in the project calculation drawings." serviceLabel="Explore loft conversion drawings" initialIndex={0} />}
+              </div>
+              <div className="mt-8 rounded-2xl border border-[#cbded9] bg-[#f4f8f7] p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
+                <div>
+                  <h3 className="text-lg font-bold text-[#172b39]">Planning a similar project in Wandsworth?</h3>
+                  <p className="mt-1 text-sm leading-6 text-slate-700">Tell us your postcode and proposal. We will identify the appropriate route and agree a fixed drawing quote. Every property is assessed individually.</p>
+                </div>
+                <a href="#borough-quote" className="mt-4 inline-flex shrink-0 rounded-full bg-[#236f7b] px-5 py-3 text-sm font-bold text-white hover:bg-[#194e5b] sm:mt-0">Get a fixed-fee quote</a>
               </div>
             </div>
           </section>
 
           <ServiceInternalLinks boroughName="Wandsworth" />
 
-<ApprovalEvidenceStrip
-  slugs={["sistova-road-wandsworth-extension-basement"]}
-  title="Approved side and rear extension in Wandsworth"
-  intro="The Sistova Road project includes a single-storey side/rear extension, basement enlargement and a rear lightwell. Explore the approved scheme and WEDRAWPLANS drawing package."
-/>
+
 
           <section className="border-b border-slate-200 bg-white py-10">
             <div className="mx-auto max-w-5xl space-y-10 px-4 lg:px-6">
@@ -307,13 +264,7 @@ export default function WandsworthAreaPage() {
 
                 <div className="space-y-6">
                   <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-md">
-                    <Image
-                      src="/images/drawings.jpg"
-                      alt="House extension planning drawing sheet with proposed floor plans, elevations and 3D views"
-                      width={800}
-                      height={500}
-                      className="h-56 w-full object-cover"
-                    />
+                    <Link href={SISTOVA_URL} className="block border-b border-slate-100 bg-[#f4f8f7] p-4 text-sm font-semibold text-[#236f7b] underline underline-offset-4">See Sistova Road's actual plans, elevations and sections →</Link>
                     <div className="space-y-2 p-5">
                       <h3 className="text-[14px] font-semibold uppercase tracking-[0.14em] text-slate-900">
                         Technical drawings builders can price from
@@ -361,13 +312,7 @@ export default function WandsworthAreaPage() {
                   <h3 className="text-[14px] font-semibold uppercase tracking-[0.14em] text-slate-900">
                     Wandsworth areas we cover
                   </h3>
-                  <Image
-                    src={LOCAL_IMAGE}
-                    alt="Wandsworth streets and local housing across Battersea Balham Earlsfield Tooting and surrounding areas"
-                    width={800}
-                    height={500}
-                    className="mb-3 rounded-xl object-cover"
-                  />
+
                   <p className="text-[13px] text-slate-700">
                     Drawings for the whole borough of Wandsworth, including:
                   </p>
@@ -411,13 +356,7 @@ export default function WandsworthAreaPage() {
                       <li>Small infill schemes</li>
                     </ul>
                   </div>
-                  <Image
-                    src={PROJECT_IMAGE_2}
-                    alt="Glazed rear house extension and dormer loft conversion viewed from the garden"
-                    width={800}
-                    height={500}
-                    className="mt-2 rounded-xl object-cover"
-                  />
+                  <Link href={PENDLE_URL} className="block rounded-xl border border-[#cbded9] bg-[#f4f8f7] p-4 text-sm font-semibold text-[#236f7b] underline underline-offset-4">See the Pendle Road original loft drawings →</Link>
                 </div>
               </div>
 
@@ -432,44 +371,17 @@ export default function WandsworthAreaPage() {
                   Our clear 3D visuals and detailed plans help you visualise the finished space and give builders everything needed for accurate pricing.
                 </p>
 
-                <div className="grid gap-6 md:grid-cols-2">
-                  <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                    <Image
-                      src={PROJECT_IMAGE_1}
-                      alt="House extension planning drawing sheet with proposed floor plans, elevations and 3D views"
-                      width={900}
-                      height={700}
-                      className="h-64 w-full object-cover"
-                    />
-                    <div className="space-y-2 p-5">
-                      <h3 className="text-[14px] font-semibold uppercase tracking-[0.14em] text-slate-900">
-                        Exterior and planning transformation
-                      </h3>
-                      <p className="text-[13px] leading-7 text-slate-700">
-                        Good drawings do more than show added floor area. They help shape massing, openings,
-                        proportions and the overall quality of the finished extension.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                    <Image
-                      src={PROJECT_IMAGE_2}
-                      alt="Glazed rear house extension and dormer loft conversion viewed from the garden"
-                      width={900}
-                      height={700}
-                      className="h-64 w-full object-cover"
-                    />
-                    <div className="space-y-2 p-5">
-                      <h3 className="text-[14px] font-semibold uppercase tracking-[0.14em] text-slate-900">
-                        Interior and technical outcome
-                      </h3>
-                      <p className="text-[13px] leading-7 text-slate-700">
-                        Proposed drawings communicate the improved arrangement clearly so clients, planners and
-                        builders understand the space gain, external form and construction intent from the start.
-                      </p>
-                    </div>
-                  </div>
+                <div className="grid gap-4 md:grid-cols-2">
+                  <Link href={SISTOVA_URL} className="rounded-xl border border-[#cbded9] bg-white p-5 shadow-sm hover:border-[#236f7b]">
+                    <h3 className="text-sm font-semibold text-[#172b39]">Exterior and planning transformation — Sistova Road</h3>
+                    <p className="mt-2 text-[13px] leading-7 text-slate-700">See the existing and proposed 3D design, massing, openings and external proportions in the original drawings.</p>
+                    <p className="mt-2 text-sm font-semibold text-[#236f7b]">View the approved project →</p>
+                  </Link>
+                  <Link href={PENDLE_URL} className="rounded-xl border border-[#cbded9] bg-white p-5 shadow-sm hover:border-[#236f7b]">
+                    <h3 className="text-sm font-semibold text-[#172b39]">Interior and roof-space design — Pendle Road</h3>
+                    <p className="mt-2 text-[13px] leading-7 text-slate-700">Explore the proposed bedrooms, bathroom, stair arrangement and roof-volume calculation in the original drawing set.</p>
+                    <p className="mt-2 text-sm font-semibold text-[#236f7b]">View the lawful development project →</p>
+                  </Link>
                 </div>
               </div>
 
@@ -834,4 +746,74 @@ function TrustPill({ title, body }: { title: string; body: string }) {
       <div className="mt-2 text-[12px] leading-6 text-slate-600">{body}</div>
     </div>
   );
+}
+
+function WandsworthProjectShowcase({ project, id, heading, status, detail, serviceLabel, initialIndex }: { project: CaseStudy; id: string; heading: string; status: string; detail: string; serviceLabel: string; initialIndex: number }) {
+  const gallery = project.galleryImages ?? [];
+  const [index, setIndex] = useState(Math.min(initialIndex, Math.max(gallery.length - 1, 0)));
+  const active = gallery[index];
+  const href = `/case-studies/${project.slug}`;
+  return (
+    <article id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-16 overflow-hidden rounded-2xl border border-[#cbded9] bg-white shadow-sm">
+      <div className="border-b border-[#e0e8e4] bg-[#f4f8f7] p-5 sm:p-6">
+        <p className="text-xs font-bold text-emerald-800">{status} · {project.decisionDate}</p>
+        <h3 id={`${id}-heading`} className="mt-2 text-xl font-bold text-[#172b39] sm:text-2xl">{heading}</h3>
+        <p className="mt-2 text-sm leading-6 text-slate-700">{detail}</p>
+        <div className="mt-4 rounded-xl border border-[#cbded9] bg-white p-4">
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#236f7b]">Independent planning evidence</p>
+          <p className="mt-1 text-sm font-semibold text-[#172b39]">{project.authority} · {project.reference}</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {project.councilApplicationUrl && <a href={project.councilApplicationUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-lg bg-[#236f7b] px-4 py-3 text-sm font-bold text-white hover:bg-[#194e5b]">View council planning documents ↗</a>}
+            <Link href={href} className="inline-flex items-center rounded-lg border border-[#236f7b] bg-white px-4 py-3 text-sm font-bold text-[#236f7b]">Open full WEDRAWPLANS case study →</Link>
+          </div>
+          <p className="mt-2 text-xs leading-5 text-slate-600">Opens the specific council application record in a new tab. Select Documents to see the decision notice and submitted plans.</p>
+        </div>
+      </div>
+      {project.slug === SISTOVA_SLUG && <div className="px-4 pt-5 sm:px-6">
+        <h4 className="text-base font-bold text-[#172b39]">Before &amp; after — original 3D architectural design</h4>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <figure className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <SistovaDrawingExtract x={96} y={77} width={1102} height={881} alt="Existing house before the Sistova Road side and rear extension" />
+            <figcaption className="px-3 py-2 text-sm font-semibold text-slate-700">Existing house</figcaption>
+          </figure>
+          <figure className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <SistovaDrawingExtract x={1283} y={77} width={1101} height={881} alt="Approved proposed side and rear extension at Sistova Road showing new rooflights and glazing" />
+            <figcaption className="px-3 py-2 text-sm font-bold text-[#236f7b]">Approved proposed design</figcaption>
+          </figure>
+        </div>
+        <p className="mt-2 text-xs text-slate-600">Enlarged extracts from the original WEDRAWPLANS drawing sheet, not photographs of a completed build.</p>
+      </div>}
+      {active && <div className="p-4 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p aria-live="polite" className="text-sm font-semibold text-[#172b39]">{index + 1} of {gallery.length} · {active.caption}</p>
+          <div className="flex gap-2">
+            <button type="button" onClick={() => setIndex((index + gallery.length - 1) % gallery.length)} aria-label="Previous drawing" className="rounded-full border border-[#cbded9] px-4 py-2 font-semibold text-[#236f7b]">‹</button>
+            <button type="button" onClick={() => setIndex((index + 1) % gallery.length)} aria-label="Next drawing" className="rounded-full border border-[#cbded9] px-4 py-2 font-semibold text-[#236f7b]">›</button>
+          </div>
+        </div>
+        <a href={active.src} target="_blank" rel="noopener noreferrer" className="mt-3 block overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <Image src={active.src} alt={active.alt} width={1440} height={1018} sizes="(max-width: 768px) 100vw, 960px" className="block h-auto w-full object-contain" loading="lazy" />
+        </a>
+        <p className="mt-2 text-xs text-slate-600">Original architectural drawing. Select to enlarge; proposed design, not a completed building.</p>
+        <div className="mt-4 flex gap-2 overflow-x-auto pb-2" aria-label="Select drawing">
+          {gallery.map((drawing, i) => <button key={drawing.src} type="button" aria-label={drawing.caption} aria-pressed={i === index} onClick={() => setIndex(i)} className={`w-28 shrink-0 rounded-lg border p-1 text-left text-xs ${i === index ? "border-[#236f7b] bg-[#f4f8f7] font-bold" : "border-slate-200 bg-white"}`}>
+            <Image src={drawing.src} alt="" width={180} height={127} sizes="110px" loading="lazy" className="h-16 w-full rounded object-contain" />
+            <span className="block px-1 py-1">Drawing {i + 1}</span>
+          </button>)}
+        </div>
+      </div>}
+      <div className="flex flex-wrap items-center gap-3 border-t border-slate-100 p-5 sm:p-6">
+        <Link href={href} className="rounded-full bg-[#236f7b] px-5 py-3 text-sm font-bold text-white hover:bg-[#194e5b]">View full case study &amp; all drawings →</Link>
+        {project.councilApplicationUrl && <a href={project.councilApplicationUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#236f7b] underline underline-offset-4">View official council record</a>}
+        <Link href={project.relatedService} className="text-sm font-semibold text-[#236f7b] underline underline-offset-4">{serviceLabel}</Link>
+        <p className="w-full text-xs leading-5 text-slate-600">The recorded planning outcome applies to this proposal only. Building Regulations approval and construction are separate.</p>
+      </div>
+    </article>
+  );
+}
+
+function SistovaDrawingExtract({ x, y, width, height, alt }: { x: number; y: number; width: number; height: number; alt: string }) {
+  return <div className="relative w-full overflow-hidden bg-white" style={{ aspectRatio: `${width}/${height}` }}>
+    <Image src={SISTOVA_HERO} alt={alt} width={2480} height={1752} unoptimized loading="lazy" style={{ position: "absolute", maxWidth: "none", width: `${2480 / width * 100}%`, height: "auto", left: `${-x / width * 100}%`, top: `${-y / height * 100}%` }} />
+  </div>;
 }

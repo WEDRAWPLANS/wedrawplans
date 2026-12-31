@@ -9,6 +9,7 @@ import Image from "next/image";
 import { submitBoroughLead } from "../../lib/submitBoroughLead";
 import AreaTopHeader from "../../components/AreaTopHeader";
 import ServiceInternalLinks from "../../components/ServiceInternalLinks";
+import VerneyBrentFeature from "../../components/VerneyBrentFeature";
 
 const PHONE_DISPLAY = "020 3654 8508";
 const PHONE_LINK = "tel:+442036548508";
@@ -103,6 +104,8 @@ export default function BrentAreaPage() {
         <main>
           <BoroughMasterHero boroughName={"Brent"} formId={"brent-quote"} headline={"Plans for extensions, lofts and conversions in Brent"} />
 
+          <VerneyBrentFeature />
+
           <ServiceInternalLinks boroughName="Brent" />
 
           <section className="bg-white border-b border-slate-200 py-10">
@@ -143,11 +146,11 @@ export default function BrentAreaPage() {
 
                 <div className="rounded-2xl bg-white shadow-md border border-slate-100 overflow-hidden">
                   <Image
-                    src="/images/drawings.jpg"
-                    alt="House extension planning drawing sheet with proposed floor plans, elevations and 3D views"
+                    src="/images/case-studies/verney-street-brent/drawing-02-id-05-proposed-floor-and-roof-plans.webp"
+                    alt="Original WEDRAWPLANS approved planning floor and roof plans for Verney Street, Brent"
                     width={800}
                     height={500}
-                    className="object-cover w-full h-48 md:h-56"
+                    className="object-contain w-full h-48 md:h-56 bg-slate-50"
                   />
                   <div className="p-5 space-y-2">
                     <h3 className="text-[14px] font-semibold uppercase tracking-[0.14em] text-slate-900">

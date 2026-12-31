@@ -550,4 +550,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.wedrawplans.co.uk/case-studies/gauden-road-clapham-conservation-extension</loc>
+  </url>
+  <url>
+    <loc>https://www.wedrawplans.co.uk/case-studies/verney-street-neasden-brent-extension-outbuilding</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
