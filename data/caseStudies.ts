@@ -1613,10 +1613,69 @@ export const caseStudies: CaseStudy[] = [
     "mediaNote": "Original WEDRAWPLANS planning drawings and submitted supporting documents. Property identifiers and personal name fields are masked in portfolio images."
   },
 
+  {
+  "slug": "bouverie-gardens-brent-solar-panel-planning",
+  "title": "Solar Panel Planning in a Conservation Area, Brent HA3",
+  "shortTitle": "Bouverie Gardens, HA3 · Solar panel planning",
+  "seoDescription": "Solar panel planning in Brent's Mount Stewart Conservation Area: 16 PV modules, 8.32 kWp, original rooftop drawings and 3D views. Planning under consideration.",
+  "location": "Bouverie Gardens, Brent HA3",
+  "authority": "London Borough of Brent",
+  "reference": "Under consideration",
+  "year": "2026",
+  "service": "Rooftop solar panel planning drawings and heritage-sensitive solar PV design",
+  "outcome": "Planning under consideration",
+  "approved": false,
+  "summary": "WEDRAWPLANS prepared architectural plans, elevations and 3D views for a proposed 16-panel, 8.32 kWp rooftop solar installation in Brent's Mount Stewart Conservation Area. The front roof stays clear. A Design and Access Statement was prepared and submitted as part of the planning package. Planning remains under consideration.",
+  "proof": "Original planning drawings and manufacturer specification illustrate the proposed roof-parallel PV array, side and rear roof locations, visibility and retained roof form. No council approval or completed installation is claimed.",
+  "leadAngle": "Need solar panel planning drawings for a conservation area or other sensitive site in London?",
+  "relatedService": "/solar-panel-planning-drawings",
+  "relatedArea": "/areas/brent",
+  "heroImage": "/images/case-studies/bouverie-gardens-brent-solar/hero-bouverie-solar-3d.webp",
+  "secondaryImage": "/images/case-studies/bouverie-gardens-brent-solar/drawing-02-pp-03-proposed-rooftop-solar-panel-layout.webp",
+  "galleryImages": [
+    {
+      "src": "/images/case-studies/bouverie-gardens-brent-solar/drawing-01-pp-00-solar-pv-design-3d-presentation.webp",
+      "alt": "WEDRAWPLANS PP-00: Solar PV design & 3D presentation — Bouverie Gardens, Brent HA3",
+      "caption": "PP-00 · Solar PV design & 3D presentation"
+    },
+    {
+      "src": "/images/case-studies/bouverie-gardens-brent-solar/drawing-02-pp-03-proposed-rooftop-solar-panel-layout.webp",
+      "alt": "WEDRAWPLANS PP-03: Proposed rooftop solar panel layout — Bouverie Gardens, Brent HA3",
+      "caption": "PP-03 · Proposed rooftop solar panel layout"
+    },
+    {
+      "src": "/images/case-studies/bouverie-gardens-brent-solar/drawing-03-pp-04-proposed-elevations-visibility.webp",
+      "alt": "WEDRAWPLANS PP-04: Proposed elevations & visibility — Bouverie Gardens, Brent HA3",
+      "caption": "PP-04 · Proposed elevations & visibility"
+    },
+    {
+      "src": "/images/case-studies/bouverie-gardens-brent-solar/drawing-04-pp-01-existing-rooftop-plan.webp",
+      "alt": "WEDRAWPLANS PP-01: Existing rooftop plan — Bouverie Gardens, Brent HA3",
+      "caption": "PP-01 · Existing rooftop plan"
+    },
+    {
+      "src": "/images/case-studies/bouverie-gardens-brent-solar/drawing-05-pp-02-existing-elevations.webp",
+      "alt": "WEDRAWPLANS PP-02: Existing elevations — Bouverie Gardens, Brent HA3",
+      "caption": "PP-02 · Existing elevations"
+    }
+  ],
+  "highlights": [
+    "16 rooftop solar panels, 8.32 kWp proposed DC capacity",
+    "10 side roof modules and six rear roof modules",
+    "Front roof remains unpanelled",
+    "Roof plans, elevations and 3D architectural illustration",
+    "Design and Access Statement prepared and submitted"
+  ],
+  "wdpService": "Architectural planning drawings, visual presentation and supporting planning, design and heritage assessment for the householder solar panel proposal.",
+  "projectNote": "Planning under consideration. No approval or installed-system performance claimed. Site plan, property identifiers and the supporting statement itself are withheld.",
+  "mediaNote": "Five original WEDRAWPLANS planning sheets with private identifiers concealed. No location plan or statement pages displayed."
+},
+
 ]
 
 export function categoryForCaseStudy(item: CaseStudy): string {
   const service = item.service.toLowerCase();
+  if (/solar panel|solar pv|photovoltaic/.test(service)) return "Solar panel planning";
   if (/garden room|outbuilding|garden studio|garden office|care building/.test(service)) return "Garden rooms & outbuildings";
   if (/loft|dormer|gable/.test(service)) return "Loft conversions";
   if (/kerb|crossover/.test(service)) return "Dropped kerbs";
