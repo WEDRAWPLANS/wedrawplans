@@ -227,6 +227,10 @@ export default function SolarPanelPlanningDrawingsPage() {
               Our role is the architectural and planning presentation: clear roof plans, elevations, locations and dimensions that can be assessed by the council.
               Electrical design, system performance and MCS installation design remain with the specialist solar installer.
             </p>
+            <Link href="/case-studies/bouverie-gardens-brent-solar-panel-planning" className="mt-5 grid gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-[#f1f7f5] p-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] sm:items-center hover:border-[#246d76]">
+              <img src="/images/case-studies/bouverie-gardens-brent-solar/hero-bouverie-solar-3d.webp" alt="WEDRAWPLANS proposed rooftop solar panel design at Bouverie Gardens, Brent" width={1500} height={842} loading="lazy" className="w-full rounded-xl object-contain" />
+              <div><p className="text-xs font-semibold text-[#795313]">Planning under consideration · Brent HA3</p><h3 className="mt-2 text-xl font-bold text-[#203d42]">Bouverie Gardens — solar panels in a conservation area</h3><p className="mt-2 text-sm leading-7 text-slate-700">Explore original planning drawings for a proposed 16-panel, 8.32 kWp installation in Mount Stewart Conservation Area. See the rooftop layout, 3D presentation, elevations and heritage-sensitive planning strategy.</p><span className="mt-3 inline-flex font-semibold text-[#246d76] underline">Explore our solar panel planning case study →</span></div>
+            </Link>
           </div>
         </section>
 
