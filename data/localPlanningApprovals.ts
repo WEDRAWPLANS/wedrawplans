@@ -68,6 +68,7 @@ const historic: Row[] = [
 // Dates below appear in the current case-study data. Incomplete or multi-decision
 // records are intentionally not counted until the individual dates are confirmed.
 const existing: Row[] = [
+  ["lambeth","Clapham","SW4","Gauden Road","21/04897/FUL","2022-06-27",F,"Permission granted","Single-storey rear extension at second-floor level and new metal handrail","Sibella Road Conservation Area"],
   ["barnet","Mill Hill","NW7","Sunbury Avenue","20/3400/HSE","2020-10-12",H,"Permission granted","Single-storey rear extension replacing the earlier kitchen"],
   ["barnet","Mill Hill","NW7","Sunbury Avenue","20/5459/HSE","2021-01-28",H,"Permission granted","Two-storey rear extension"],
   ["barnet","Mill Hill","NW7","Sunbury Avenue","20/5460/HSE","2021-03-08",H,"Permission granted","Two-storey side extension"],
@@ -89,7 +90,7 @@ const existing: Row[] = [
   ["harrow","Pinner","HA5","Cannon Lane","P/4793/21","2022-03-08",H,"Permission granted","5m rear extension and house alterations"],
 ];
 
-const galleryRefs = new Set(["16/2012/192","2026/1634/P","PA2026/0478/CLP","23/2690/191","2026/1748","20/1467/PNH","18/5641/FUL","26/0062/192","P/2026/2306","19/4015/CE","20/0899/F","DC/25/141346","P/0076/21","2019/01824/CLP","P/4793/21"]);
+const galleryRefs = new Set(["21/04897/FUL","16/2012/192","2026/1634/P","PA2026/0478/CLP","23/2690/191","2026/1748","20/1467/PNH","18/5641/FUL","26/0062/192","P/2026/2306","19/4015/CE","20/0899/F","DC/25/141346","P/0076/21","2019/01824/CLP","P/4793/21"]);
 const toSlug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const makeApproval = (row: Row, evidenceSource: Approval["evidenceSource"]): Approval => {
   const [boroughSlug,district,outwardPostcode,street,applicationRef,decisionDate,applicationType,outcome,summary,conservationArea] = row;
