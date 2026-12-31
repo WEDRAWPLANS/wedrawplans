@@ -10,7 +10,9 @@ import { submitBoroughLead } from "../../lib/submitBoroughLead";
 import ServiceInternalLinks from "../../components/ServiceInternalLinks";
 
 import ApprovalEvidenceStrip from "../../components/ApprovalEvidenceStrip";
-import GaudenProjectPromo from "../../components/GaudenProjectPromo";
+import LambethGaudenShowcase, { gaudenFeaturedDrawing } from "../../components/LambethGaudenShowcase";
+import { caseStudies } from "../../data/caseStudies";
+const gauden = caseStudies.find(project => project.slug === "gauden-road-clapham-conservation-extension");
 const PHONE_DISPLAY = "020 3654 8508";
 const PHONE_LINK = "tel:+442036548508";
 const WHATSAPP_LINK =
@@ -59,7 +61,7 @@ export default function LambethAreaPage() {
     name: "Architectural drawings in Lambeth",
     provider: businessReference,
     url: "https://www.wedrawplans.co.uk/areas/lambeth",
-    image: "https://www.wedrawplans.co.uk/images/hero.jpg",
+    image: "https://www.wedrawplans.co.uk/images/case-studies/gauden-road-clapham-conservation-extension/01-floor-plan-section.webp",
     areaServed: [
       "Lambeth",
       "Clapham",
@@ -98,10 +100,10 @@ export default function LambethAreaPage() {
         <BoroughMasterHeader boroughName={"Lambeth"} />
 
         <main>
-          <BoroughMasterHero boroughName={"Lambeth"} formId={"lambeth-quote"} headline={"Loft conversion and house extension drawings in Lambeth"} />
+          <BoroughMasterHero boroughName={"Lambeth"} formId={"lambeth-quote"} headline={"Loft conversion and house extension drawings in Lambeth"} featuredDrawing={gaudenFeaturedDrawing} />
+          {gauden && <LambethGaudenShowcase project={gauden} />}
 
           <ServiceInternalLinks boroughName="Lambeth" />
-          <GaudenProjectPromo context="lambeth" />
 
 <ApprovalEvidenceStrip
   slugs={["electric-avenue-brixton-shopfront"]}
@@ -144,11 +146,11 @@ export default function LambethAreaPage() {
 
                 <div className="rounded-2xl bg-white shadow-md border border-slate-100 overflow-hidden">
                   <Image
-                    src="/images/drawings.jpg"
-                    alt="House extension planning drawing sheet with proposed floor plans, elevations and 3D views"
+                    src="/images/case-studies/gauden-road-clapham-conservation-extension/02-floor-roof-joist-plans.webp"
+                    alt="Original WEDRAWPLANS Gauden Road floor plan and joist layouts"
                     width={800}
                     height={500}
-                    className="object-cover w-full h-48 md:h-56"
+                    className="object-contain w-full h-48 md:h-56 bg-[#f7f9f6]"
                   />
                   <div className="p-5 space-y-2">
                     <h3 className="text-[14px] font-semibold uppercase tracking-[0.14em] text-slate-900">
@@ -215,11 +217,11 @@ export default function LambethAreaPage() {
                     </ul>
                   </div>
                   <Image
-                    src="/images/hero.jpg"
-                    alt="Glazed rear house extension and dormer loft conversion viewed from the garden"
+                    src="/images/case-studies/gauden-road-clapham-conservation-extension/03-proposed-rear-elevation.webp"
+                    alt="Gauden Road original proposed rear elevation drawing"
                     width={800}
                     height={500}
-                    className="rounded-xl object-cover mt-2"
+                    className="rounded-xl object-contain mt-2 max-h-56 w-full bg-[#f7f9f6]"
                   />
                 </div>
               </div>
