@@ -10,6 +10,7 @@ import { submitBoroughLead } from "../../lib/submitBoroughLead";
 import ServiceInternalLinks from "../../components/ServiceInternalLinks";
 
 import ApprovalEvidenceStrip from "../../components/ApprovalEvidenceStrip";
+import GaudenProjectPromo from "../../components/GaudenProjectPromo";
 const PHONE_DISPLAY = "020 3654 8508";
 const PHONE_LINK = "tel:+442036548508";
 const WHATSAPP_LINK =
@@ -100,6 +101,7 @@ export default function LambethAreaPage() {
           <BoroughMasterHero boroughName={"Lambeth"} formId={"lambeth-quote"} headline={"Loft conversion and house extension drawings in Lambeth"} />
 
           <ServiceInternalLinks boroughName="Lambeth" />
+          <GaudenProjectPromo context="lambeth" />
 
 <ApprovalEvidenceStrip
   slugs={["electric-avenue-brixton-shopfront"]}

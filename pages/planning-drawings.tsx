@@ -1,3 +1,4 @@
+import GaudenProjectPromo from "../components/GaudenProjectPromo";
 import { businessReference } from "../data/businessSchema";
 import IntentAreaDirectory from "../components/IntentAreaDirectory";
 import React from "react";
@@ -304,6 +305,7 @@ export default function PlanningDrawingsPage() {
           </div>
         </section>
 
+        <GaudenProjectPromo context="planning" />
         <LondonAreaLinks heading="Planning drawings in every London borough" />
 
         <section className="bg-slate-50">

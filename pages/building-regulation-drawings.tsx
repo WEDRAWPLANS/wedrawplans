@@ -1,3 +1,4 @@
+import GaudenProjectPromo from "../components/GaudenProjectPromo";
 import {CoreConversion,CoreServiceSchema,CoreFaq} from "../components/CoreConversion";
 import QuoteSteps from "../components/QuoteSteps";
 import HomeownerServiceJourney from "../components/HomeownerServiceJourney";
@@ -814,6 +815,7 @@ export default function BuildingRegulationDrawingsPage() {
         <HomeownerServiceJourney current="building" quoteAnchor="#quote-form" />
 
           <BuildingRegProofShowcase />
+          <GaudenProjectPromo context="technical" />
 
           <section className="border-b border-slate-200 bg-white py-8">
             <div className="mx-auto max-w-6xl px-4 lg:px-6">

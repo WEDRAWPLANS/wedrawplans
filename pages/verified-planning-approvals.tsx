@@ -1,3 +1,4 @@
+import GaudenProjectPromo from "../components/GaudenProjectPromo";
 import type { GetStaticProps } from "next";
 import Head from "next/head";
 import Image from "next/image";
@@ -176,6 +177,7 @@ export default function VerifiedPlanningApprovals({ indexable }: PageProps) {
             </div>
           </div>
         </section>
+        <GaudenProjectPromo context="evidence" />
         {wandsworthProject?.councilApplicationUrl ? (
           <section className="border-b border-[#e1e8e4] bg-white">
             <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">

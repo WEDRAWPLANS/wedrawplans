@@ -36,6 +36,92 @@ export type CaseStudy = {
 };
 
 export const caseStudies: CaseStudy[] = [
+{
+  "slug": "gauden-road-clapham-conservation-extension",
+  "title": "Conservation area extension approved in Clapham, Lambeth",
+  "shortTitle": "Gauden Road, Clapham · Conservation area",
+  "seoDescription": "Lambeth-approved conservation area extension in Clapham SW4. Explore original WEDRAWPLANS planning drawings, technical details and construction photographs.",
+  "location": "Gauden Road, Clapham, Lambeth SW4",
+  "authority": "London Borough of Lambeth",
+  "reference": "21/04897/FUL",
+  "year": "2022",
+  "service": "Second-floor residential rear extension in Sibella Road Conservation Area",
+  "outcome": "Planning permission granted",
+  "approved": true,
+  "featured": true,
+  "summary": "A challenging rear extension to a Victorian property in the Sibella Road Conservation Area. An earlier proposal had been refused in January 2019, followed by a revised permission in November 2019. WEDRAWPLANS prepared revised elevations for the later scheme and a separate technical drawing package. Lambeth granted planning permission on 27 June 2022. Browse the complete original branded drawings, council evidence and genuine construction-stage photographs.",
+  "proof": "Lambeth's delegated officer report considers historic character, the extension's scale and materials, the existing handrail, neighbouring daylight, outlook and privacy. The updated stock-brick proposal and matching balustrade were accepted subject to conditions. Twenty neighbours were consulted and no objections were received. The council's decision dated 27 June 2022 grants a single-storey rear extension at second-floor level with a new metal handrail (Flat F). This historical grant is not proof of construction completion, present validity or Building Control certification.",
+  "leadAngle": "Planning a house or flat extension in a conservation area in Clapham, Stockwell, Brixton or elsewhere in Lambeth?",
+  "relatedService": "/extension-plans",
+  "relatedArea": "/areas/lambeth",
+  "heroImage": "/images/case-studies/gauden-road-clapham-conservation-extension/construction-steel-brickwork.webp",
+  "secondaryImage": "/images/case-studies/gauden-road-clapham-conservation-extension/03-proposed-rear-elevation.webp",
+  "galleryImages": [
+    {
+      "src": "/images/case-studies/gauden-road-clapham-conservation-extension/01-floor-plan-section.webp",
+      "alt": "WEDRAWPLANS original Gauden Road drawing sheet: Floor plan, services & section",
+      "caption": "Floor plan, services & section"
+    },
+    {
+      "src": "/images/case-studies/gauden-road-clapham-conservation-extension/02-floor-roof-joist-plans.webp",
+      "alt": "WEDRAWPLANS original Gauden Road drawing sheet: Floor plan & joist layouts",
+      "caption": "Floor plan & joist layouts"
+    },
+    {
+      "src": "/images/case-studies/gauden-road-clapham-conservation-extension/03-proposed-rear-elevation.webp",
+      "alt": "WEDRAWPLANS original Gauden Road drawing sheet: Proposed rear elevation",
+      "caption": "Proposed rear elevation"
+    },
+    {
+      "src": "/images/case-studies/gauden-road-clapham-conservation-extension/04-proposed-side-elevations.webp",
+      "alt": "WEDRAWPLANS original Gauden Road drawing sheet: Proposed side elevations",
+      "caption": "Proposed side elevations"
+    },
+    {
+      "src": "/images/case-studies/gauden-road-clapham-conservation-extension/05-elevations-roof-window.webp",
+      "alt": "WEDRAWPLANS original Gauden Road drawing sheet: Elevations & roof window detail",
+      "caption": "Elevations & roof window detail"
+    },
+    {
+      "src": "/images/case-studies/gauden-road-clapham-conservation-extension/06-wall-floor-window-details.webp",
+      "alt": "WEDRAWPLANS original Gauden Road drawing sheet: Wall, floor & window details",
+      "caption": "Wall, floor & window details"
+    },
+    {
+      "src": "/images/case-studies/gauden-road-clapham-conservation-extension/07-roof-plan-ventilation.webp",
+      "alt": "WEDRAWPLANS original Gauden Road drawing sheet: Roof plan, section & ventilation",
+      "caption": "Roof plan, section & ventilation"
+    },
+    {
+      "src": "/images/case-studies/gauden-road-clapham-conservation-extension/08-warm-roof-details.webp",
+      "alt": "WEDRAWPLANS original Gauden Road drawing sheet: Warm-roof construction details",
+      "caption": "Warm-roof construction details"
+    }
+  ],
+  "decisionDate": "27 June 2022",
+  "councilApplicationUrl": "https://planning.lambeth.gov.uk/online-applications/applicationDetails.do?activeTab=documents&keyVal=R49TIMBOMUS00",
+  "approvedDrawings": "The decision lists the Design and Access Statement, Heritage Statement, existing and proposed second-floor and roof plans, rear and side elevations (revision C), section and west elevation, and location plan. Two approved elevation sheets appear in the gallery; the other six are original technical drawings, not council-approved planning sheets.",
+  "keyConditions": [
+    "Development must commence within three years of the decision.",
+    "Development must follow the approved plans and drawings, subject to conditions.",
+    "External finishes and making good must match the adjacent original work unless otherwise approved; coping must use traditional materials to match the existing.",
+    "The approved extension's flat roof must not be used as a roof terrace, sitting-out area or other amenity space."
+  ],
+  "highlights": [
+    "Sibella Road Conservation Area (CA58), Clapham",
+    "Documented planning history: refusal in January 2019, approval in November 2019 and further permission in June 2022",
+    "Revised elevations show a matching handrail and London stock brick",
+    "Officer assessed the adjoining flat's daylight, privacy and outlook",
+    "20 neighbours consulted; zero objections recorded",
+    "Eight original architectural drawing sheets and four construction photographs"
+  ],
+  "wdpService": "WEDRAWPLANS prepared the revised architectural elevations and a dedicated Building Regulations drawing package including floor and roof layouts, joist layouts, sections, roof and window details. The technical sheets reflect different design revisions and should not be taken as proof that every detail was constructed or certified.",
+  "homeownerGuidance": "Conservation-area extensions need a site-specific design approach, particularly where flats, roof forms, materials and neighbouring amenity are involved. Discuss your property, planning history and drawing requirements with WEDRAWPLANS. Separate Building Regulations drawing services can be agreed where needed.",
+  "projectNote": "The construction-stage photographs include February 2022 files, before the June 2022 decision. Earlier permission existed in 2019. Photographs do not establish which permission was implemented or whether the completed works were certified.",
+  "mediaNote": "Full-sheet WEDRAWPLANS drawings with original title blocks. Client name and precise address identifiers concealed; planning and technical sheets are distinct.",
+  "constructionSlot": false
+},
+
   {
     "slug": "bernhart-close-barnet-garage-conversion-rear-extension",
     "title": "Bernhart Close, Edgware — Conservation Area Garage Conversion & Rear Extension",
