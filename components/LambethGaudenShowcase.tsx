@@ -8,7 +8,7 @@ const CASE_URL = "/case-studies/gauden-road-clapham-conservation-extension";
 export const gaudenFeaturedDrawing = {
   src: BASE + "01-floor-plan-section.webp", alt: "Original WEDRAWPLANS Gauden Road floor plan, services and section with complete drawing title block",
   href: "#gauden-project", title: "Gauden Road, Clapham SW4 – approved conservation-area residential extension",
-  label: "Featured Lambeth homeowner project · Planning permission granted", width: 3000, height: 2122,
+  label: "WEDRAWPLANS project · Lambeth Council planning permission granted", width: 3000, height: 2122,
 };
 type Media = { src: string; caption: string; alt: string };
 export default function LambethGaudenShowcase({project}: {project: CaseStudy}) {
@@ -75,7 +75,7 @@ export default function LambethGaudenShowcase({project}: {project: CaseStudy}) {
           </section>
         </div>
         <aside className="self-start rounded-[17px] border border-[#dbe7e2] bg-white p-5 sm:p-6" aria-label="Gauden Road planning evidence">
-          <p className="text-[11px] font-bold uppercase tracking-[.12em] text-[#28674f]">Planning permission granted</p>
+          <p className="text-[11px] font-bold uppercase tracking-[.12em] text-[#28674f]">WEDRAWPLANS project · Planning permission granted</p>
           <h3 className="mt-2 text-xl font-semibold text-[#284549]">Approved conservation-area extension</h3>
           <dl className="mt-4 grid gap-x-5 sm:grid-cols-2">{[["Location","Gauden Road, Clapham SW4"],["Planning authority","London Borough of Lambeth"],["Application reference","21/04897/FUL"],["Decision date","27 June 2022"],["Conservation area","Sibella Road (CA58)"],["Proposal","Single-storey rear extension at second-floor level"]].map(([label,value])=><div key={label} className="border-t border-[#e4ebe7] py-3.5"><dt className="text-[11px] font-medium uppercase tracking-[.1em] text-[#66797b]">{label}</dt><dd className="mt-1 text-[13px] font-semibold leading-6 text-[#253f41]">{value}</dd></div>)}</dl>
           <a href={project.councilApplicationUrl} target="_blank" rel="noopener noreferrer" className="mt-4 block rounded-xl border border-[#bddbd4] bg-[#f1f8f3] px-4 py-3 text-[13px] font-bold text-[#246d76]">View official council planning documents ↗</a>
