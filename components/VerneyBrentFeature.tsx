@@ -18,8 +18,8 @@ export default function VerneyBrentFeature() {
         <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-[#26747a]">WEDRAWPLANS · Brent flagship project</p>
         <h2 id="verney-brent-heading" className="mt-3 max-w-4xl text-2xl font-semibold tracking-tight text-[#203d42] sm:text-3xl">Verney Street, Neasden NW10 — Approved conservation-area extension and garden outbuilding</h2>
         <p className="mt-3 text-sm font-semibold text-[#216b56]">Planning permission granted · Brent Council 26/2350 · 7 December 2026</p>
-        <div className="mt-6 grid gap-6 lg:grid-cols-[1.65fr_1fr]">
-          <div className="overflow-hidden rounded-2xl border border-[#dce5e2] bg-white">
+        <div className="mt-6 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
+          <div className="min-w-0 overflow-hidden rounded-2xl border border-[#dce5e2] bg-white">
             <div className="relative bg-[#f9faf9]">
               <Link href={href+"#drawings"} aria-label={"Open Verney Street case study: "+current.caption} className="relative block h-[285px] sm:h-[400px]">
                 <Image src={current.src} alt={current.alt} fill sizes="(max-width: 1024px) 90vw, 55vw" className="object-contain p-8" />
@@ -31,7 +31,7 @@ export default function VerneyBrentFeature() {
               <p className="text-sm font-semibold text-[#263d43]">{current.caption}</p>
               <span className="shrink-0 text-xs text-[#5c7278]">{index+1} / {slides.length}</span>
             </div>
-            <div className="flex gap-2 overflow-x-auto px-4 pb-4">
+            <div className="flex w-full min-w-0 max-w-full gap-2 overflow-x-auto overscroll-x-contain px-4 pb-4">
               {slides.map((slide,i) => <button key={slide.src} type="button" aria-pressed={i===index} aria-label={slide.caption} onClick={()=>setIndex(i)} className={"relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border bg-white "+(i===index?"border-[#246d76] ring-1 ring-[#246d76]":"border-slate-200")}><Image src={slide.src} alt={slide.alt} fill sizes="96px" className="object-contain p-1" /></button>)}
             </div>
           </div>

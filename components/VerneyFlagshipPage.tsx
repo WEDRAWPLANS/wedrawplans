@@ -134,7 +134,7 @@ export default function VerneyFlagshipPage({ item, indexable }: { item: CaseStud
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       </Head>
       <CaseStudyHeader />
-      <main className="min-h-screen bg-white">
+      <main className="min-h-screen w-full min-w-0 bg-white [&>footer]:pb-10 sm:[&>footer]:pb-0">
         <div className="verney-flagship" ref={rootRef}>
           {/* Static, owner-approved project HTML; all original media are independent local WebP assets. */}
           <style dangerouslySetInnerHTML={{ __html: verneyCss }} />
@@ -148,6 +148,7 @@ export default function VerneyFlagshipPage({ item, indexable }: { item: CaseStud
         <div className="mx-auto max-w-6xl px-5 py-8">
           <div className="flex flex-wrap gap-4 text-sm font-semibold text-[#256d75]">
             <Link href="/areas/brent">Architectural drawings in Brent →</Link>
+            <Link href="/case-studies/bouverie-gardens-brent-solar-panel-planning">Bouverie Gardens: conservation-area solar panel planning →</Link>
             <Link href="/case-studies">Explore all planning case studies →</Link>
             <Link href="/verified-planning-approvals">Verified planning approvals →</Link>
           </div>
