@@ -26,6 +26,7 @@ type PageProps = { item: CaseStudy; indexable: boolean };
 export default function CaseStudyPage({ item, indexable }: PageProps) {
   const isReddings = item.slug === "the-reddings-mill-hill-extension-basement-loft";
   const isAllum = item.slug === "allum-lane-elstree-major-house-extension";
+  const isGauden = item.slug === "gauden-road-clapham-conservation-extension";
   const isSistova = item.slug === "sistova-road-wandsworth-extension-basement";
   const isBernhart = item.slug === "bernhart-close-barnet-garage-conversion-rear-extension";
   const isHornby = item.slug === "hornby-close-camden-garage-conversion";
@@ -50,7 +51,7 @@ export default function CaseStudyPage({ item, indexable }: PageProps) {
   const isReddingsClose = item.slug === reddingsCloseExtension || item.slug === reddingsCloseLoft;
   const otherReddingsClose = isReddingsClose ? caseStudies.find((project) =>
     project.slug === (item.slug === reddingsCloseExtension ? reddingsCloseLoft : reddingsCloseExtension)) : undefined;
-  const isFeaturedLayout = isReddingsClose || isSunburyExtension || isReddings || isAllum || isSistova || isBernhart || isHornby || isPendle || isCromwell || isBrockley || isHarrowStudios || isCannon || isSunburyCare || isGreenwichTen || isHendonHMO || isCranbourneCombined || isSuttonLoft || isLeicesterCombined || isGrangeCombined || isHyde || isWoolwich || isWarbeck;
+  const isFeaturedLayout = isGauden || isReddingsClose || isSunburyExtension || isReddings || isAllum || isSistova || isBernhart || isHornby || isPendle || isCromwell || isBrockley || isHarrowStudios || isCannon || isSunburyCare || isGreenwichTen || isHendonHMO || isCranbourneCombined || isSuttonLoft || isLeicesterCombined || isGrangeCombined || isHyde || isWoolwich || isWarbeck;
   const canonical = "https://www.wedrawplans.co.uk/case-studies/" + item.slug;
   const quoteHref = "#case-study-quote";
   const casePathForSunburyOutbuilding = "/case-studies/sunbury-avenue-mill-hill-accessible-garden-care-outbuilding";

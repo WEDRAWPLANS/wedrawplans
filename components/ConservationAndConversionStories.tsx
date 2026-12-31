@@ -72,7 +72,7 @@ export function BernhartConservationStory() {
           </div>
         </div>
         <p className="mt-7 text-[13px] leading-7 text-[#62777a]">
-          Explore another related WEDRAWPLANS example: <Link className="font-semibold text-[#207681] underline underline-offset-4" href="/case-studies/dryfield-road-edgware-conservation-extension">Dryfield Road conservation-area rear extension</Link>, or learn about <Link className="font-semibold text-[#207681] underline underline-offset-4" href="/areas/barnet">architectural drawings in Barnet</Link>.
+          Explore another related WEDRAWPLANS example: <Link className="font-semibold text-[#207681] underline underline-offset-4" href="/case-studies/dryfield-road-edgware-conservation-extension">Dryfield Road conservation-area rear extension</Link>, <Link className="font-semibold text-[#207681] underline underline-offset-4" href="/case-studies/gauden-road-clapham-conservation-extension">Gauden Road conservation-area extension in Clapham</Link>, or learn about <Link className="font-semibold text-[#207681] underline underline-offset-4" href="/areas/barnet">architectural drawings in Barnet</Link>.
         </p>
       </div>
     </section>

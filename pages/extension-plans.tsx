@@ -1,3 +1,4 @@
+import GaudenProjectPromo from "../components/GaudenProjectPromo";
 import {CoreConversion,CoreServiceSchema,CoreFaq} from "../components/CoreConversion";
 import QuoteSteps from "../components/QuoteSteps";
 import Link from "next/link";
@@ -636,6 +637,7 @@ export default function ExtensionPlansPage() {
                 <li>Previous extensions and cumulative impact</li>
               </ul>
             </div>
+            <GaudenProjectPromo context="extension" />
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
