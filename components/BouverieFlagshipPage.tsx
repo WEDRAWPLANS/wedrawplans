@@ -119,7 +119,7 @@ export default function BouverieFlagshipPage({ item, indexable }: { item: CaseSt
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       </Head>
       <CaseStudyHeader />
-      <main className="min-h-screen bg-white">
+      <main className="min-h-screen w-full min-w-0 bg-white [&>footer]:pb-10 sm:[&>footer]:pb-0">
         <div className="bouverie-flagship" ref={rootRef}>
           {/* Static, owner-approved project HTML; all original media are independent local WebP assets. */}
           <style dangerouslySetInnerHTML={{ __html: bouverieCss }} />
@@ -133,6 +133,7 @@ export default function BouverieFlagshipPage({ item, indexable }: { item: CaseSt
         <div className="mx-auto max-w-6xl px-5 py-8">
           <div className="flex flex-wrap gap-4 text-sm font-semibold text-[#256d75]">
             <Link href="/areas/brent">Architectural drawings in Brent →</Link>
+            <Link href="/case-studies/verney-street-neasden-brent-extension-outbuilding">Verney Street: approved extension and outbuilding →</Link>
             <Link href="/case-studies">Explore all planning case studies →</Link>
             <Link href="/solar-panel-planning-drawings">Solar panel planning drawings across London →</Link>
           </div>
