@@ -59,7 +59,7 @@ export default function BrentAreaPage() {
     name: "Architectural drawings in Brent",
     provider: businessReference,
     url: "https://www.wedrawplans.co.uk/areas/brent",
-    image: "https://www.wedrawplans.co.uk/images/drawings.jpg",
+    image: "https://www.wedrawplans.co.uk/images/case-studies/verney-street-brent/hero-verney-proposed-3d.webp",
     areaServed: [
       "Brent",
       "Willesden",
@@ -102,7 +102,7 @@ export default function BrentAreaPage() {
       <div className="min-h-screen w-full min-w-0 overflow-x-clip bg-[#f8f4f0] text-slate-900">
         <BoroughMasterHeader boroughName={"Brent"} />
         <main>
-          <BoroughMasterHero boroughName={"Brent"} formId={"brent-quote"} headline={"Plans for extensions, lofts and conversions in Brent"} />
+          <BoroughMasterHero boroughName={"Brent"} formId={"brent-quote"} headline={"Plans for extensions, lofts and conversions in Brent"} featuredDrawing={{src:"/images/case-studies/verney-street-brent/hero-verney-proposed-3d.webp",alt:"Original WEDRAWPLANS 3D design for the approved Verney Street rear extension and garden outbuilding in Brent",href:"/case-studies/verney-street-neasden-brent-extension-outbuilding",title:"Verney Street, Neasden — approved rear extension and garden outbuilding",label:"Approved Brent project · 26/2350",width:1601,height:1513,compact:true}} />
 
           <VerneyBrentFeature />
 
@@ -218,11 +218,11 @@ export default function BrentAreaPage() {
                     </ul>
                   </div>
                   <Image
-                    src="/images/hero.jpg"
-                    alt="Glazed rear house extension and dormer loft conversion viewed from the garden"
+                    src="/images/case-studies/verney-street-brent/drawing-03-id-08-garden-outbuilding-plans-elevations-3d.webp"
+                    alt="Original WEDRAWPLANS garden outbuilding plans, elevations and 3D design for the approved Verney Street scheme in Brent"
                     width={800}
                     height={500}
-                    className="rounded-xl object-cover mt-2"
+                    className="rounded-xl object-contain bg-white mt-2"
                   />
                 </div>
               </div>
