@@ -10,6 +10,7 @@ import PendleLoftStory from "../../components/PendleLoftStory";
 import { BernhartConservationStory, HornbyGarageConversionStory } from "../../components/ConservationAndConversionStories";
 import { BARNET_COUNCIL_DOCUMENTS } from "../../data/councilPlanningEvidence";
 import WarbeckFlagshipPage from "../../components/WarbeckFlagshipPage";
+import VerneyFlagshipPage from "../../components/VerneyFlagshipPage";
 import { sunburyExtension } from "../../components/MillHillShowcases";
 
 function Detail({ label, value }: { label: string; value: string }) {
@@ -115,6 +116,7 @@ export default function CaseStudyPage({ item, indexable }: PageProps) {
     ],
   };
 
+  if (item.slug === "verney-street-neasden-brent-extension-outbuilding") return <VerneyFlagshipPage item={item} indexable={indexable} />;
   if (isWarbeck) return <WarbeckFlagshipPage item={item} indexable={indexable} />;
 
   return (
