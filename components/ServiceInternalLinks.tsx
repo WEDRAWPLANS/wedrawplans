@@ -224,7 +224,7 @@ const BOROUGH_APPROVED_CASES: Record<string, string[]> = {
   Harrow: ["burnt-oak-broadway-harrow-retail-flats"],
   "Hammersmith and Fulham": ["warbeck-road-hammersmith-fulham-loft-certificate"],
   "Hammersmith & Fulham": ["warbeck-road-hammersmith-fulham-loft-certificate"],
-  Lambeth: ["electric-avenue-brixton-shopfront"],
+  Lambeth: ["gauden-road-clapham-conservation-extension", "electric-avenue-brixton-shopfront"],
   "Tower Hamlets": ["mile-end-road-listed-building-heritage"],
   "Waltham Forest": ["hall-lane-chingford-dropped-kerb"],
 };
