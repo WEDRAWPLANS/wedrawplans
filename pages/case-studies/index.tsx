@@ -11,7 +11,6 @@ const QUOTE = "/get-drawings-quote";
 const PROJECT_BASE = "/case-studies/";
 const PRIORITY_PROJECT_SLUGS = [
   "sistova-road-wandsworth-extension-basement",
-  "gauden-road-clapham-conservation-extension",
   "cranbourne-drive-hoddesdon-planning-project",
   "allum-lane-elstree-major-house-extension",
   "cromwell-road-hounslow-rear-extension",
@@ -20,6 +19,7 @@ const PRIORITY_PROJECT_SLUGS = [
   "pendle-road-wandsworth-max-space-loft-conversion",
   "cannon-lane-pinner-5-metre-rear-extension",
   "sunbury-avenue-mill-hill-side-rear-extension",
+  "gauden-road-clapham-conservation-extension",
   "sunbury-avenue-mill-hill-accessible-garden-care-outbuilding",
   "warbeck-road-hammersmith-fulham-loft-certificate",
   "sevington-road-hendon-seven-bedroom-hmo-planning-approval",
