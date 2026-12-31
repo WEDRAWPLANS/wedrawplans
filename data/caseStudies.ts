@@ -1513,6 +1513,106 @@ export const caseStudies: CaseStudy[] = [
     featured: true
   },
 
+  {
+    "slug": "verney-street-neasden-brent-extension-outbuilding",
+    "title": "Approved Rear Extension & Garden Outbuilding in Brent, Neasden NW10",
+    "shortTitle": "Verney Street, Neasden · Conservation Area",
+    "seoDescription": "Brent planning approval 26/2350 for a conservation area rear infill extension and retrospective outbuilding in Neasden NW10. Original drawings, heritage statement and council decision.",
+    "location": "Verney Street, Neasden, Brent NW10",
+    "authority": "London Borough of Brent",
+    "reference": "26/2350",
+    "year": "2026",
+    "service": "Single-storey rear infill extension and retrospective garden outbuilding in Neasden Village Conservation Area",
+    "outcome": "Planning permission granted",
+    "approved": true,
+    "featured": true,
+    "summary": "A complex householder planning approval within the Neasden Village Conservation Area. WEDRAWPLANS prepared the architectural planning drawings, 31-page Planning, Design, Access & Heritage Statement and Flood Risk Assessment for a single-storey rear infill extension, retrospective garden outbuilding retention and removal of the existing canopy. Brent Council granted permission on 7 December 2026, subject to conditions.",
+    "proof": "Brent Council's delegated officer report concluded that the rear infill extension and low garden outbuilding would preserve the conservation area's special character and would not cause unacceptable impacts on neighbouring amenity. The Heritage Officer raised no objection. The decision lists the original drawing schedule, Design, Access & Heritage Statement and Flood Risk Assessment.",
+    "leadAngle": "Planning a rear extension, garden outbuilding or conservation-area alteration in Neasden, Wembley, Willesden or elsewhere in Brent?",
+    "relatedService": "/extension-plans",
+    "relatedArea": "/areas/brent",
+    "heroImage": "/images/case-studies/verney-street-brent/hero-verney-proposed-3d.webp",
+    "secondaryImage": "/images/case-studies/verney-street-brent/drawing-02-id-05-proposed-floor-and-roof-plans.webp",
+    "galleryImages": [
+      {
+        "src": "/images/case-studies/verney-street-brent/drawing-01-id-01-proposed-3d-views.webp",
+        "alt": "WEDRAWPLANS ID-01: Proposed 3D views at Verney Street, Brent",
+        "caption": "ID-01 · Proposed 3D views"
+      },
+      {
+        "src": "/images/case-studies/verney-street-brent/drawing-02-id-05-proposed-floor-and-roof-plans.webp",
+        "alt": "WEDRAWPLANS ID-05: Proposed floor and roof plans at Verney Street, Brent",
+        "caption": "ID-05 · Proposed floor and roof plans"
+      },
+      {
+        "src": "/images/case-studies/verney-street-brent/drawing-03-id-08-garden-outbuilding-plans-elevations-3d.webp",
+        "alt": "WEDRAWPLANS ID-08: Garden outbuilding: plans, elevations & 3D at Verney Street, Brent",
+        "caption": "ID-08 · Garden outbuilding: plans, elevations & 3D"
+      },
+      {
+        "src": "/images/case-studies/verney-street-brent/drawing-04-id-06-proposed-elevations.webp",
+        "alt": "WEDRAWPLANS ID-06: Proposed elevations at Verney Street, Brent",
+        "caption": "ID-06 · Proposed elevations"
+      },
+      {
+        "src": "/images/case-studies/verney-street-brent/drawing-05-id-07-proposed-section.webp",
+        "alt": "WEDRAWPLANS ID-07: Proposed section at Verney Street, Brent",
+        "caption": "ID-07 · Proposed section"
+      },
+      {
+        "src": "/images/case-studies/verney-street-brent/drawing-06-id-pre02-pre-existing-plans.webp",
+        "alt": "WEDRAWPLANS ID-PRE02: Pre-existing plans at Verney Street, Brent",
+        "caption": "ID-PRE02 · Pre-existing plans"
+      },
+      {
+        "src": "/images/case-studies/verney-street-brent/drawing-07-id-pre03-pre-existing-elevations.webp",
+        "alt": "WEDRAWPLANS ID-PRE03: Pre-existing elevations at Verney Street, Brent",
+        "caption": "ID-PRE03 · Pre-existing elevations"
+      },
+      {
+        "src": "/images/case-studies/verney-street-brent/drawing-08-id-pre04-pre-existing-section.webp",
+        "alt": "WEDRAWPLANS ID-PRE04: Pre-existing section at Verney Street, Brent",
+        "caption": "ID-PRE04 · Pre-existing section"
+      },
+      {
+        "src": "/images/case-studies/verney-street-brent/drawing-09-id-02-existing-floor-and-roof-plans.webp",
+        "alt": "WEDRAWPLANS ID-02: Existing floor and roof plans at Verney Street, Brent",
+        "caption": "ID-02 · Existing floor and roof plans"
+      },
+      {
+        "src": "/images/case-studies/verney-street-brent/drawing-10-id-03-existing-elevations.webp",
+        "alt": "WEDRAWPLANS ID-03: Existing elevations at Verney Street, Brent",
+        "caption": "ID-03 · Existing elevations"
+      },
+      {
+        "src": "/images/case-studies/verney-street-brent/drawing-11-id-04-existing-section.webp",
+        "alt": "WEDRAWPLANS ID-04: Existing section at Verney Street, Brent",
+        "caption": "ID-04 · Existing section"
+      }
+    ],
+    "decisionDate": "7 December 2026",
+    "councilApplicationUrl": "https://pa.brent.gov.uk/online-applications/applicationDetails.do?activeTab=documents&keyVal=DCAPR_178842",
+    "approvedDrawings": "The decision lists the location plan, ID-01 to ID-07, ID-PRE02, ID-PRE03, ID-PRE04, the Planning, Design, Access & Heritage Statement and Flood Risk Assessment. The ID-08 outbuilding sheet is reproduced from the approved supporting statement and is not separately listed in the decision schedule.",
+    "keyConditions": [
+      "Development must begin within three years of the permission date.",
+      "Development must follow the drawings and documents listed in the approved schedule.",
+      "Exterior materials must be of a similar appearance to the existing dwelling.",
+      "The extension roof must not be used as a balcony, terrace or sitting-out area.",
+      "The outbuilding is limited to incidental domestic use; no primary living accommodation, self-contained dwelling or commercial storage relating to other premises."
+    ],
+    "highlights": [
+      "Neasden Village Conservation Area and Article 4 context",
+      "Rear infill and retrospective outbuilding planning approval",
+      "Eleven architectural drawing slides, including ID-08",
+      "31-page Planning, Design, Access & Heritage Statement",
+      "Flood Risk Assessment and official decision notice"
+    ],
+    "wdpService": "WEDRAWPLANS prepared the coordinated architectural planning drawing package, combined planning, design, access and heritage statement, and flood risk assessment for the householder application.",
+    "homeownerGuidance": "Planning applications for extensions, outbuildings and rooftop solar panels in conservation areas need a property-specific assessment of character, use, siting and applicable planning restrictions. Share your postcode and proposal for a fixed-fee quotation.",
+    "projectNote": "The approval is a planning permission, not Building Regulations approval or evidence that the proposed extension has been built. The earlier same-street precedent is not claimed as a WEDRAWPLANS project.",
+    "mediaNote": "Original WEDRAWPLANS planning drawings and submitted supporting documents. Property identifiers and personal name fields are masked in portfolio images."
+  },
+
 ]
 
 export function categoryForCaseStudy(item: CaseStudy): string {
