@@ -333,9 +333,9 @@ export default function HarrowAreaPage() {
                   <div>
                     <h3 className="mb-2 font-semibold uppercase tracking-[0.14em] text-slate-900">Rear extensions</h3>
                     <ul className="list-disc space-y-1 pl-4">
-                      <li>Up to 3m deep on terrace houses</li>
-                      <li>Up to 4m on semi detached houses</li>
-                      <li>Up to 6m to 8m with prior approval where eligible</li>
+                      <li>Where permitted development rights apply: up to 3 m beyond the original rear wall for terraced and semi-detached houses</li>
+                      <li>Up to 4 m beyond the original rear wall for detached houses</li>
+                      <li>Eligible larger extensions: up to 6 m (terraced or semi-detached) or 8 m (detached), subject to prior approval and site restrictions</li>
                       <li>Maximum 4m high for many single storey cases</li>
                     </ul>
                   </div>
