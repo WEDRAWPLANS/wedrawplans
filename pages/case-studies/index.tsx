@@ -20,6 +20,7 @@ const PRIORITY_PROJECT_SLUGS = [
   "verney-street-neasden-brent-extension-outbuilding",
   "sunbury-avenue-mill-hill-side-rear-extension",
   "gauden-road-clapham-conservation-extension",
+  "bouverie-gardens-brent-solar-panel-planning",
   "cannon-lane-pinner-5-metre-rear-extension",
   "sunbury-avenue-mill-hill-accessible-garden-care-outbuilding",
   "warbeck-road-hammersmith-fulham-loft-certificate",
