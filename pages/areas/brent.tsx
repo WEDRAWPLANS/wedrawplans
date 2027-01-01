@@ -153,6 +153,10 @@ const POSTCODES = [
     "Kenton, Queensbury and Mount Stewart"
   ],
   [
+    "W10",
+    "Kensal Green and southern borough-edge streets"
+  ],
+  [
     "HA1 · HA8",
     "Northwick Park and northern borough-edge areas"
   ]
