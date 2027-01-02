@@ -208,7 +208,7 @@ export default function LoftProjectShowcase() {
               <div className="grid min-w-0 items-start gap-5 p-3 sm:p-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
                 <div className="min-w-0">
                   {feature.drawings.length ? (
-                    <ProjectMediaSlider projects={[{...feature.project, galleryImages: feature.drawings, outcome: feature.outcome ?? feature.project.outcome}]} mode="project" />
+                    <ProjectMediaSlider projects={[{...feature.project, galleryImages: feature.drawings, outcome: feature.outcome ?? feature.project.outcome}]} mode="project" initialIndex={feature.id === "sunbury" ? 2 : 0} />
                   ) : (
                     <div className="flex min-h-[290px] flex-col justify-center rounded-2xl border border-[#c8ded5] bg-[#f2f8f4] p-6 sm:p-8">
                       <p className="text-sm font-bold text-[#26755b]">{feature.project.authority}</p>

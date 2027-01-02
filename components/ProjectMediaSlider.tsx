@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { CaseStudy } from "../data/caseStudies";
 
 type Slide = { project: CaseStudy; src: string; alt: string; caption: string };
-type Props = { projects: CaseStudy[]; mode: "project" | "hub" };
+type Props = { projects: CaseStudy[]; mode: "project" | "hub"; initialIndex?: number };
 
 export function projectMedia(project: CaseStudy) {
   const allowed = (src: string) => Boolean(src) &&
@@ -26,7 +26,7 @@ export function projectMedia(project: CaseStudy) {
   });
 }
 
-export default function ProjectMediaSlider({ projects, mode }: Props) {
+export default function ProjectMediaSlider({ projects, mode, initialIndex = 0 }: Props) {
   const slides: Slide[] = mode === "hub"
     ? projects.map((project) => ({ project, ...projectMedia(project)[0] || { src: "", alt: "", caption: "" } }))
     : projects.flatMap((project) => {
@@ -36,14 +36,15 @@ export default function ProjectMediaSlider({ projects, mode }: Props) {
           : [{ project, src: "", alt: "", caption: "" }];
       });
 
-  const [index, setIndex] = useState(0);
+  const startIndex = Math.min(Math.max(0, Math.floor(initialIndex)), Math.max(0, slides.length - 1));
+  const [index, setIndex] = useState(startIndex);
   const [lightbox, setLightbox] = useState(false);
   const touchStart = useRef<number | null>(null);
   const current = slides[index] || slides[0];
   const length = slides.length;
   const canChange = length > 1;
 
-  useEffect(() => { setIndex(0); setLightbox(false); }, [mode]);
+  useEffect(() => { setIndex(startIndex); setLightbox(false); }, [mode, startIndex]);
   useEffect(() => {
     if (!lightbox) return;
     function keydown(event: KeyboardEvent) {
