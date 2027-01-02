@@ -1,7 +1,9 @@
 import { createFaqPageSchema } from "../../lib/faqSchema";
 import { getLondonAreaMetadata } from "../../data/londonAreas";
 import { businessReference } from "../../data/businessSchema";
-import AlersRoadShowcase, { alersRoadNearbyFeaturedDrawing } from "../../components/AlersRoadShowcase";
+import AlersRoadShowcase from "../../components/AlersRoadShowcase";
+import { AlnwickGreenwichFeature, WoolwichGreenwichFeature, GreenwichHomeownerServices, GreenwichLocalCoverage, alnwickFeaturedDrawing } from "../../components/GreenwichHomeownerShowcase";
+import Link from "next/link";
 import BoroughIntentCapture from "../../components/BoroughIntentCapture";
 import BoroughMasterHero, { BoroughMasterHeader } from "../../components/BoroughMasterHero";
 import React from "react";
@@ -12,6 +14,9 @@ import ServiceInternalLinks from "../../components/ServiceInternalLinks";
 import AreaTopHeader from "../../components/AreaTopHeader";
 
 import ApprovalEvidenceStrip from "../../components/ApprovalEvidenceStrip";
+const EMAIL = "info@wedrawplans.com";
+const EMAIL_LINK = "mailto:info@wedrawplans.com";
+const GOOGLE_BUSINESS_PROFILE_LINK = "https://share.google/D3KId64vHtHSKPALr";
 const PHONE_DISPLAY = "020 3654 8508";
 const PHONE_LINK = "tel:+442036548508";
 const WHATSAPP_LINK =
@@ -36,7 +41,7 @@ export default function GreenwichAreaPage() {
     name: "Architectural drawings in Greenwich",
     provider: businessReference,
     url: "https://www.wedrawplans.co.uk/areas/greenwich",
-    image: "https://www.wedrawplans.co.uk/images/drawings.jpg",
+    image: "https://www.wedrawplans.co.uk/images/case-studies/alnwick-road-eltham-lawful-loft/04.webp",
     areaServed: [
       "Greenwich",
       "West Greenwich",
@@ -56,22 +61,50 @@ export default function GreenwichAreaPage() {
 
   const visibleFaq = [
     {
-      question: "Do I need planning permission for a rear extension in Greenwich?",
-      answer: "Not always. Many rear extensions in Greenwich can be carried out under permitted development. We confirm the correct route once we review your address and house type.",
+        "question": "Do I need planning permission for a rear extension in Greenwich?",
+        "answer": "Not always. Many rear extensions in Greenwich can be carried out under permitted development. We confirm the correct route once we review your address and house type."
     },
     {
-      question: "Is Greenwich strict with loft conversions and extensions?",
-      answer: "Greenwich can be strict in conservation areas and on streets with strong character, especially around central Greenwich and Blackheath borders. Careful design and clear drawings are important.",
+        "question": "Is Greenwich strict with loft conversions and extensions?",
+        "answer": "Greenwich can be strict in conservation areas and on streets with strong character, especially around central Greenwich and Blackheath borders. Careful design and clear drawings are important."
     },
     {
-      question: "How long does Greenwich Council take to decide?",
-      answer: "Householder planning applications normally take six to eight weeks after validation. Lawful Development Certificates usually take around four to six weeks.",
+        "question": "How long does Greenwich Council take to decide?",
+        "answer": "Many householder applications have an eight-week decision target after validation, but times vary by application type, complexity, consultation and any agreed extension. We discuss the likely next steps."
     },
     {
-      question: "Do you manage the full application to Greenwich Council?",
-      answer: "Yes. We prepare drawings, complete forms, upload documents, submit to Greenwich Council and respond to planning officer queries.",
+        "question": "Do you manage the full application to Greenwich Council?",
+        "answer": "Yes. We prepare drawings, complete forms, upload documents, submit to Greenwich Council and respond to planning officer queries."
     },
-  ];
+    {
+        "question": "What is a Lawful Development Certificate?",
+        "answer": "A certificate confirms the lawfulness of the specific proposal or existing use described in it. Alnwick Road is a historic proposed-development certificate, distinct from householder planning permission."
+    },
+    {
+        "question": "Can I add a rear dormer or change a hip to a gable?",
+        "answer": "It depends on the existing property, roof design, development limits and planning restrictions. We review the proposal before advising on the appropriate drawings and application."
+    },
+    {
+        "question": "Can I extend a home in a conservation area?",
+        "answer": "A conservation area designation may affect permitted development rights and the design approach. We check the site and discuss appropriate materials, appearance and scope."
+    },
+    {
+        "question": "How much are planning drawings in Greenwich?",
+        "answer": "Packages start from £750 for qualifying straightforward extension or loft planning drawings. Survey, council fees, technical work and specialist costs are separately scoped unless expressly included."
+    },
+    {
+        "question": "Do I need Building Regulations drawings after a lawful certificate?",
+        "answer": "A lawful certificate does not provide Building Regulations approval. The technical scope and structural design requirements are assessed separately before construction."
+    },
+    {
+        "question": "Do you cover Eltham, Charlton, Plumstead and Abbey Wood?",
+        "answer": "Yes. We cover Greenwich and surrounding areas, including Kidbrooke, Woolwich, Thamesmead and the borough boundaries. Send your postcode for property-specific advice."
+    },
+    {
+        "question": "Do I need to send drawings before a quote?",
+        "answer": "No. Your postcode and a short description are enough to start. We will explain survey requirements and the agreed fixed fee."
+    }
+];
   const faqJson = createFaqPageSchema(visibleFaq);
 
   return (
@@ -99,16 +132,21 @@ export default function GreenwichAreaPage() {
       <div className="min-h-screen w-full min-w-0 overflow-x-clip bg-[#f8f4f0] text-slate-900">
         <BoroughMasterHeader boroughName={"Greenwich"} />
         <main>
-          <BoroughMasterHero boroughName={"Greenwich"} formId={"greenwich-quote"} headline={"Plans for extensions, lofts and refurbishments in Greenwich"} featuredDrawing={alersRoadNearbyFeaturedDrawing} />
+          <BoroughMasterHero boroughName={"Greenwich"} formId={"greenwich-quote"} headline={"Plans for extensions, lofts and refurbishments in Greenwich"} featuredDrawing={alnwickFeaturedDrawing} />
 
+          <nav aria-label="Greenwich page sections" className="border-b border-[#dce9e4] bg-white"><div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-5 gap-y-2 px-4 py-4 text-sm font-semibold text-[#236f7b]"><a href="#alnwick-project">Alnwick Road</a><a href="#alers-project">Alers Road</a><a href="#woolwich-project">Woolwich Road</a><a href="#greenwich-services">Drawing services</a><a href="#greenwich-postcodes">Local areas</a><a href="#greenwich-faqs">FAQs</a><a href="#borough-quote" className="underline">Get a quote</a></div></nav>
+          <AlnwickGreenwichFeature />
           <AlersRoadShowcase borough="Greenwich" />
+          <WoolwichGreenwichFeature />
+          <GreenwichHomeownerServices />
+          <GreenwichLocalCoverage />
 
           <ServiceInternalLinks boroughName="Greenwich" />
 
 <ApprovalEvidenceStrip
-  slugs={["chestnut-rise-plumstead-greenwich-ten-flats-lawfulness","700-woolwich-road-greenwich-two-new-flats","alnwick-road-eltham-lawful-loft"]}
-  title="Greenwich planning outcomes: ten established flats, two new flats and lawful loft works"
-  intro="Discover three distinct Greenwich outcomes: a Certificate of Lawfulness confirming ten established flats in Plumstead, planning permission for two additional flats in Charlton, and lawful-development certification for a loft project in Eltham."
+  slugs={["alnwick-road-eltham-lawful-loft","700-woolwich-road-greenwich-two-new-flats","chestnut-rise-plumstead-greenwich-ten-flats-lawfulness"]}
+  title="Greenwich planning evidence: lawful loft, additional flats and established residential use"
+  intro="Compare the distinct outcomes: a lawful loft certificate in Eltham, permission for two additional flats in Charlton, and a historic existing-use certificate for ten established flats in Plumstead."
 />
 
           <section aria-labelledby="greenwich-tenflats-feature-heading" className="border-y border-[#d8e6df] bg-[#f2f8f4] py-9 sm:py-12">
@@ -195,11 +233,11 @@ export default function GreenwichAreaPage() {
 
                 <div className="rounded-2xl bg-white shadow-md border border-slate-100 overflow-hidden">
                   <Image
-                    src="/images/drawings.jpg"
-                    alt="House extension planning drawing sheet with proposed floor plans, elevations and 3D views"
+                    src="/images/case-studies/alnwick-road-eltham-lawful-loft/03.webp"
+                    alt="Original Alnwick Road proposed first-floor, loft and roof plans"
                     width={800}
                     height={500}
-                    className="object-cover w-full h-48 md:h-56"
+                    className="object-contain w-full h-48 md:h-56 bg-white"
                   />
                   <div className="p-5 space-y-2">
                     <h3 className="text-[14px] font-semibold uppercase tracking-[0.14em] text-slate-900">
@@ -273,7 +311,7 @@ export default function GreenwichAreaPage() {
                 </div>
               </div>
 
-              <section className="rounded-2xl bg-white border border-slate-200 p-6 md:p-8">
+              <section id="greenwich-faqs" className="scroll-mt-5 rounded-2xl bg-white border border-slate-200 p-6 md:p-8">
                 <h2 className="text-[18px] font-semibold uppercase tracking-[0.16em]">
                   Frequently asked questions in Greenwich
                 </h2>
@@ -350,6 +388,119 @@ export default function GreenwichAreaPage() {
           </section>
           <BoroughIntentCapture slug="greenwich" />
         </main>
+        <footer className="border-t border-[#2a3050] bg-[#20243b]">
+          <div className="mx-auto max-w-6xl px-4 py-10 lg:px-6">
+            <div className="flex flex-col items-center text-center">
+              <Link href="/" className="inline-flex items-center justify-center">
+                <img
+                  src="/images/wedrawplans-logo.png"
+                  alt="WEDRAWPLANS"
+                  loading="lazy"
+                  className="h-20 w-auto object-contain"
+                />
+              </Link>
+
+              <div className="mt-3 text-[11px] uppercase tracking-[0.18em] text-white/70">
+                Architectural Drawing Consultants
+              </div>
+
+              <p className="mt-4 max-w-2xl text-[13px] leading-7 text-white/80">
+                WEDRAWPLANS provide architectural drawings for house extensions, loft conversions, planning applications,
+                Building Regulations and small residential development projects across Greenwich, Eltham, Kidbrooke, Charlton, Woolwich, Plumstead, Abbey Wood and surrounding areas.
+              </p>
+
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
+                <a
+                  href={PHONE_LINK}
+                  className="inline-flex items-center justify-center rounded-full bg-white px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#20243b] shadow-sm hover:bg-slate-100"
+                >
+                  Call {PHONE_DISPLAY}
+                </a>
+
+                <a
+                  href={WHATSAPP_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-full bg-[#25D366] px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white shadow-sm hover:bg-[#1ebe57]"
+                >
+                  WhatsApp us
+                </a>
+
+                <a
+                  href={EMAIL_LINK}
+                  className="inline-flex items-center justify-center rounded-full border border-white/35 px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white hover:bg-white hover:text-[#20243b]"
+                >
+                  Email us
+                </a>
+
+                <a
+                  href={GOOGLE_BUSINESS_PROFILE_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-full border border-white/35 px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white hover:bg-white hover:text-[#20243b]"
+                >
+                  Google Profile
+                </a>
+              </div>
+
+              <div className="mt-8 grid w-full max-w-4xl gap-6 border-t border-white/10 pt-8 text-center md:grid-cols-3">
+                <div>
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/85">Phone</div>
+                  <div className="mt-2 text-[12px] text-white/65">
+                    <a href={PHONE_LINK} className="hover:text-white">
+                      {PHONE_DISPLAY}
+                    </a>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/85">Email</div>
+                  <div className="mt-2 text-[12px] text-white/65">
+                    <a href={EMAIL_LINK} className="hover:text-white">
+                      {EMAIL}
+                    </a>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/85">Studio</div>
+                  <div className="mt-2 text-[12px] leading-6 text-white/65">
+                    201 Borough High Street
+                    <br />
+                    London SE1 1JA
+                    <br />
+                    United Kingdom
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[12px] text-white/65">
+                <Link href="/" className="hover:text-white">
+                  Home
+                </Link>
+                <Link href="/areas" className="hover:text-white">
+                  Areas We Cover
+                </Link>
+                <Link href="/extension-plans" className="hover:text-white">
+                  Extension Drawings
+                </Link>
+                <Link href="/loft-conversion-plans" className="hover:text-white">
+                  Loft Drawings
+                </Link>
+                <Link href="/new-build-plans" className="hover:text-white">
+                  New Build
+                </Link>
+                <Link href="/building-regulation-drawings" className="hover:text-white">
+                  Building Regulations
+                </Link>
+              </div>
+
+              <div className="mt-6 text-[11px] text-white/45">
+                Copyright {new Date().getFullYear()} WEDRAWPLANS. All rights reserved.
+              </div>
+            </div>
+          </div>
+        </footer>
       </div>
     </>
   );

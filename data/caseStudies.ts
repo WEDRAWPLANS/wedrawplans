@@ -1261,8 +1261,44 @@ export const caseStudies: CaseStudy[] = [
     leadAngle: "Planning a loft conversion in Eltham or Greenwich?",
     relatedService: "/lawful-development-certificate-drawings",
     relatedArea: "/areas/greenwich",
-    heroImage: "/images/barnet-project-loft.jpg",
-    secondaryImage: "/images/drawings.jpg"
+    heroImage: "/images/case-studies/alnwick-road-eltham-lawful-loft/04.webp",
+    secondaryImage: "/images/case-studies/alnwick-road-eltham-lawful-loft/03.webp",
+    galleryImages: [
+    {
+        "src": "/images/case-studies/alnwick-road-eltham-lawful-loft/04.webp",
+        "alt": "Original WEDRAWPLANS Alnwick Road, Eltham drawing: P05(A) · Proposed front, side and rear elevations",
+        "caption": "P05(A) · Proposed front, side and rear elevations"
+    },
+    {
+        "src": "/images/case-studies/alnwick-road-eltham-lawful-loft/01.webp",
+        "alt": "Original WEDRAWPLANS Alnwick Road, Eltham drawing: P02 · Existing ground, first floor and roof plans",
+        "caption": "P02 · Existing ground, first floor and roof plans"
+    },
+    {
+        "src": "/images/case-studies/alnwick-road-eltham-lawful-loft/02.webp",
+        "alt": "Original WEDRAWPLANS Alnwick Road, Eltham drawing: P03 · Existing front, side and rear elevations",
+        "caption": "P03 · Existing front, side and rear elevations"
+    },
+    {
+        "src": "/images/case-studies/alnwick-road-eltham-lawful-loft/03.webp",
+        "alt": "Original WEDRAWPLANS Alnwick Road, Eltham drawing: P04(A) · Proposed first floor, loft and roof plans",
+        "caption": "P04(A) · Proposed first floor, loft and roof plans"
+    },
+    {
+        "src": "/images/case-studies/alnwick-road-eltham-lawful-loft/05.webp",
+        "alt": "Original WEDRAWPLANS Alnwick Road, Eltham drawing: P06(A) · Historic roof-volume calculation",
+        "caption": "P06(A) · Historic roof-volume calculation"
+    },
+    {
+        "src": "/images/case-studies/alnwick-road-eltham-lawful-loft/06.webp",
+        "alt": "Original WEDRAWPLANS Alnwick Road, Eltham drawing: P01 · Site plan",
+        "caption": "P01 · Site plan"
+    }
+],
+    councilApplicationUrl: "https://planning.royalgreenwich.gov.uk/online-applications/applicationDetails.do?activeTab=documents&keyVal=_GRNW_DCAPR_88411",
+    approvedDrawings: "Six original historic drawing sheets associated with the 2017 lawful development certificate. The roof-volume sheet is the historic P06(A) drawing; it is not a new calculation or certification.",
+    mediaNote: "Original WEDRAWPLANS drawings with private identifiers concealed. A lawful development certificate is distinct from planning permission and Building Regulations approval.",
+    seoDescription: "Eltham loft conversion in Greenwich: lawful development certificate granted 28 February 2017, with original WEDRAWPLANS roof plans, elevations and council evidence."
   },
   {
     slug: "electric-avenue-brixton-shopfront",
