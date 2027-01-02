@@ -230,7 +230,8 @@ export default function LoftProjectShowcase() {
                   <div className="rounded-xl border border-[#c8ded5] bg-[#f2f8f4] p-4">
                     <h4 className="font-bold text-[#245b41]">Recorded planning outcome</h4>
                     <p className="mt-1">{feature.evidence}</p>
-                    {feature.project.councilApplicationUrl && <a href={feature.project.councilApplicationUrl} className={linkClass} target="_blank" rel="noopener noreferrer">View official council record ↗</a>}
+                    {feature.project.councilApplicationUrl && <a href={feature.project.councilApplicationUrl} className={linkClass} target="_blank" rel="noopener noreferrer">{feature.id === "pendle" ? "Search Wandsworth Council for PA2026/0478/CLP ↗" : "View official council record ↗"}</a>}
+                    {feature.id === "pendle" && <a href="https://www.wandsworth.gov.uk/media/i4ul11fm/decisions_week_ending_29_november_2026.pdf#page=5" className={linkClass} target="_blank" rel="noopener noreferrer">Official decision register · 25 November 2026 ↗</a>}
                     {!!feature.drawings.length && barnetApprovals.filter(record => feature.councilRefs?.includes(record.ref) && record.council).map(record => <a key={record.ref} href={record.council} className={"mr-3 " + linkClass} target="_blank" rel="noopener noreferrer">Council record {record.ref} ↗</a>)}
                   </div>
                   <div>
