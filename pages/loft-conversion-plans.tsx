@@ -8,6 +8,7 @@ import React from "react";
 import Head from "next/head";
 import ApprovalEvidenceStrip from "../components/ApprovalEvidenceStrip";
 import CranbournePromo from "../components/CranbournePromo";
+import LoftProjectShowcase from "../components/LoftProjectShowcase";
 import { submitBoroughLead } from "../lib/submitBoroughLead";
 
 const PHONE_DISPLAY = "020 3654 8508";
@@ -348,6 +349,7 @@ export default function LoftConversionPlansPage() {
           <div className="mx-auto max-w-6xl px-4 py-6">
             <div className="flex flex-wrap gap-2">
               {[
+                ["Real loft case studies", "#loft-projects"],
                 ["Loft types", "#types"],
                 ["Structural engineering included", "#structure"],
                 ["Planning vs permitted development", "#planning"],
@@ -367,6 +369,8 @@ export default function LoftConversionPlansPage() {
             </div>
           </div>
         </section>
+
+        <LoftProjectShowcase />
 
         {/* TYPES */}
         <section id="types" className="bg-white">
@@ -743,8 +747,8 @@ export default function LoftConversionPlansPage() {
         <CoreConversion kind="loft" anchor="#loft-quote"/>
         <CoreFaq kind="loft"/>
               <ApprovalEvidenceStrip
-          slugs={["sutton-loft-conversion-planning-permission-wallington","the-reddings-mill-hill-extension-basement-loft","warbeck-road-hammersmith-fulham-loft-certificate","deans-way-edgware-lawful-loft","alnwick-road-eltham-lawful-loft"]}
-          title="Approved loft conversions, dormers and roof extensions"
+          slugs={["sutton-loft-conversion-planning-permission-wallington","warbeck-road-hammersmith-fulham-loft-certificate","deans-way-edgware-lawful-loft"]}
+          title="More approved loft conversions, dormers and roof extensions"
           intro="Explore original WEDRAWPLANS drawings and council outcomes, including our 2026 Sutton rear-dormer planning approval and other approved loft and rooflight projects."
         />
       <CranbournePromo context="Loft conversions" />
