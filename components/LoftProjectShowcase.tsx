@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ProjectMediaSlider from "./ProjectMediaSlider";
+import WarbeckLoftAnimation from "./WarbeckLoftAnimation";
 import { caseStudyBySlug, type CaseStudy } from "../data/caseStudies";
 import barnetApprovals from "../data/barnetApprovalSamples.json";
 
@@ -221,6 +222,7 @@ export default function LoftProjectShowcase() {
                       {barnetApprovals.filter(record => feature.councilRefs?.includes(record.ref) && record.council).map(record => <a key={record.ref} href={record.council} className={"mt-2 " + linkClass} target="_blank" rel="noopener noreferrer">Official council drawings and decision ↗</a>)}
                     </div>
                   )}
+                  {feature.id === "warbeck" && <div className="mt-4"><WarbeckLoftAnimation /></div>}
                 </div>
                 <div className="min-w-0 space-y-4 px-1 py-1 text-sm leading-6 text-slate-700">
                   <div>
