@@ -53,6 +53,14 @@ export default function CaseStudyPage({ item, indexable }: PageProps) {
   const isReddingsClose = item.slug === reddingsCloseExtension || item.slug === reddingsCloseLoft;
   const otherReddingsClose = isReddingsClose ? caseStudies.find((project) =>
     project.slug === (item.slug === reddingsCloseExtension ? reddingsCloseLoft : reddingsCloseExtension)) : undefined;
+  const loftProjectAnchor = ({
+    "pendle-road-wandsworth-max-space-loft-conversion": "pendle",
+    "sutton-loft-conversion-planning-permission-wallington": "blenheim",
+    "alnwick-road-eltham-lawful-loft": "alnwick",
+    "the-reddings-mill-hill-extension-basement-loft": "the-reddings",
+    "sunbury-avenue-mill-hill-side-rear-extension": "sunbury",
+    "deans-way-edgware-lawful-loft": "deans-way",
+  } as Record<string, string>)[item.slug];
   const isFeaturedLayout = isGauden || isReddingsClose || isSunburyExtension || isReddings || isAllum || isSistova || isBernhart || isHornby || isPendle || isCromwell || isBrockley || isHarrowStudios || isCannon || isSunburyCare || isGreenwichTen || isHendonHMO || isCranbourneCombined || isSuttonLoft || isLeicesterCombined || isGrangeCombined || isHyde || isWoolwich || isWarbeck;
   const canonical = "https://www.wedrawplans.co.uk/case-studies/" + item.slug;
   const quoteHref = "#case-study-quote";
@@ -247,6 +255,7 @@ export default function CaseStudyPage({ item, indexable }: PageProps) {
         </section>
 
         <CaseStudyGalleryQuote projects={[item]} context="project" councilDocumentsHref={primaryCouncilDocumentUrl} />
+        {loftProjectAnchor && <div className="mx-auto max-w-7xl px-5 py-5 sm:px-8"><p className="rounded-xl border border-[#dce9e4] bg-[#f1f7f5] p-5 text-sm leading-7 text-[#405c60]">Planning your own loft? <Link href={"/loft-conversion-plans#loft-project-" + loftProjectAnchor} className="font-semibold text-[#246d77] underline underline-offset-4">Compare this design with our London loft conversion and roof extension drawings</Link>, explore the planning routes and request a fixed-fee quotation.</p></div>}
 
         {otherReddingsClose ? (
           <section className="border-b border-[#dce8e1] bg-[#f1f7f3]" aria-labelledby="reddings-other-project">

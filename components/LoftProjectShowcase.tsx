@@ -14,6 +14,7 @@ const pendle = caseStudyBySlug["pendle-road-wandsworth-max-space-loft-conversion
 const wallington = caseStudyBySlug["sutton-loft-conversion-planning-permission-wallington"];
 const alnwick = caseStudyBySlug["alnwick-road-eltham-lawful-loft"];
 const reddings = caseStudyBySlug["the-reddings-mill-hill-extension-basement-loft"];
+const warbeck = caseStudyBySlug["warbeck-road-hammersmith-fulham-loft-certificate"];
 const sunbury = caseStudyBySlug["sunbury-avenue-mill-hill-side-rear-extension"];
 const deansWay = caseStudyBySlug["deans-way-edgware-lawful-loft"];
 const sunburyBase = "/images/case-studies/sunbury-avenue-extension/full-sheets/";
@@ -90,6 +91,64 @@ const features: Feature[] = [
     drawings: select(reddings, ["3d-aerial.jpg","3d-rear.jpg","full-sheet-04.webp","full-sheet-05.webp","full-sheet-06.webp","full-sheet-07.webp","full-sheet-11.webp","after.jpg","before-20261102.jpg"])
   },
   {
+    id: "warbeck",
+    project: warbeck,
+    heading: "Warbeck Road, Shepherd’s Bush W12 – rear dormer loft conversion and total refurbishment",
+    type: "Rear dormer · Three front rooflights · Complete home refurbishment",
+    intro: "This West London project demonstrates how a rear dormer and three front rooflights can create a master loft suite with an en-suite, walk-in wardrobe and storage as part of a coordinated whole-home refurbishment. The original architectural visualisations, roof elevations, technical drawings and construction photographs show the design from proposal to work in progress.",
+    design: ["P05 Rev A shows a 15.5 m³ rear dormer and three front rooflights.", "The loft plan and technical section explain the new accommodation, staircase, roof and floor construction.", "Separate technical plans coordinate ground-floor open-plan alterations, structural interfaces and building services."],
+    evidence: "Hammersmith & Fulham granted a Certificate of Lawfulness on 12 August 2019 (2019/01824/CLP) for the rear roof extension and three front rooflights. The certificate does not cover the separate internal refurbishment or constitute Building Regulations sign-off.",
+    takeaway: "If you are considering a loft conversion alongside a home renovation in Shepherd’s Bush, Hammersmith, Fulham, Chiswick or West London, we can assess the planning route and coordinate the separate technical drawing stages. The historic technical details are project evidence, not generic specifications for a new build.",
+    areaLabel: "Loft conversion drawings in Hammersmith, Fulham and Shepherd’s Bush",
+    drawings: [
+    {
+        "src": "/images/case-studies/warbeck-road/3d-loft-suite-visual.webp",
+        "alt": "Warbeck Road architectural 3D visual of the proposed loft bedroom and en-suite",
+        "caption": "Original architectural loft-suite 3D study"
+    },
+    {
+        "src": "/images/case-studies/warbeck-road/p05-proposed-elevations-cad.webp",
+        "alt": "Original P05 Rev A Warbeck Road planning elevations showing rear dormer and three front rooflights",
+        "caption": "P05 Rev A · Certified roof elevations and volume calculation"
+    },
+    {
+        "src": "/images/case-studies/warbeck-road/br-05-loft-floor.webp",
+        "alt": "Original Warbeck Road loft plan showing bedroom, en-suite and walk-in wardrobe",
+        "caption": "BR-05 · Loft floor plan"
+    },
+    {
+        "src": "/images/case-studies/warbeck-road/br-16-section-aa.webp",
+        "alt": "Original Warbeck Road technical section showing roof and floor construction",
+        "caption": "BR-16 · Roof and floor section A–A"
+    },
+    {
+        "src": "/images/case-studies/warbeck-road/br-02-ground-floor.webp",
+        "alt": "Original Warbeck Road ground floor refurbishment technical plan",
+        "caption": "BR-02 · Ground-floor refurbishment"
+    },
+    {
+        "src": "/images/case-studies/warbeck-road/br-07-ground-first-plans.webp",
+        "alt": "Original Warbeck Road ground and first floor arrangement drawings",
+        "caption": "BR-07 · Ground and first-floor plans"
+    },
+    {
+        "src": "/images/case-studies/warbeck-road/3d-loft-suite-reverse.webp",
+        "alt": "Warbeck Road proposed loft suite reverse perspective",
+        "caption": "Alternative 3D loft interior view"
+    },
+    {
+        "src": "/images/case-studies/warbeck-road/construction-loft-framing-01.webp",
+        "alt": "Warbeck Road site photograph showing loft framing during construction",
+        "caption": "Original site photograph · Loft framing"
+    },
+    {
+        "src": "/images/case-studies/warbeck-road/construction-stairwell-02.webp",
+        "alt": "Warbeck Road site photograph showing stairwell and roof works in progress",
+        "caption": "Original site photograph · Stairwell and roof works"
+    }
+]
+  },
+  {
     id: "sunbury",
     project: sunbury,
     heading: "Sunbury Avenue, Mill Hill NW7 – a substantial loft and roof redesign",
@@ -130,10 +189,10 @@ export default function LoftProjectShowcase() {
         <div className="max-w-4xl">
           <p className="text-xs font-bold uppercase tracking-[.14em] text-[#26755b]">Original WEDRAWPLANS architectural drawings</p>
           <h2 id="loft-projects-title" className="mt-2 text-2xl font-extrabold tracking-tight text-[#203d42] sm:text-3xl">Real London loft conversions and roof extension case studies</h2>
-          <p className="mt-3 text-sm leading-7 text-slate-700 sm:text-base">Explore our rear dormer, gable-end and hip-to-gable loft conversion designs in Wandsworth, Sutton, Greenwich and Barnet. Each case study shows how the architectural plans address space, headroom, stair access or roof form, with recorded council decisions where applicable. Compare the available original drawings and council records to help decide what could work for your own home.</p>
+          <p className="mt-3 text-sm leading-7 text-slate-700 sm:text-base">Explore our rear dormer, gable-end and hip-to-gable loft conversion designs in Wandsworth, Sutton, Greenwich, Hammersmith &amp; Fulham and Barnet. Each case study shows how the architectural plans address space, headroom, stair access or roof form, with recorded council decisions where applicable. Compare the available original drawings and council records to help decide what could work for your own home.</p>
         </div>
         <nav aria-label="Loft case studies" className="mb-7 mt-5 flex flex-wrap gap-2">
-          {[["Pendle Road","pendle"],["Blenheim Gardens","blenheim"],["Alnwick Road","alnwick"],["The Reddings","the-reddings"],["Sunbury Avenue","sunbury"],["Deans Way","deans-way"],["Deans Lane roof extensions","deans-lane"]].map(([name,id]) => (
+          {[["Pendle Road","pendle"],["Blenheim Gardens","blenheim"],["Alnwick Road","alnwick"],["The Reddings","the-reddings"],["Warbeck Road","warbeck"],["Sunbury Avenue","sunbury"],["Deans Way","deans-way"],["Deans Lane roof extensions","deans-lane"]].map(([name,id]) => (
             <a key={id} href={"#loft-project-" + id} className="rounded-full border border-[#c9ded5] bg-white px-4 py-2 text-sm font-semibold text-[#286b70] hover:bg-[#e3f0e9]">{name}</a>
           ))}
         </nav>

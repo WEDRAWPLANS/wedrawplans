@@ -114,6 +114,7 @@ export default function WarbeckFlagshipPage({ item, indexable }: { item: CaseStu
               <h2 className="mt-2 text-[23px] font-semibold text-[#2c383a]">Planning and Building Regulations drawings across West London</h2>
               <p className="mt-4 text-[14px] leading-8 text-[#5c6a6d]">For homeowners considering loft conversions, roof extensions, open-plan alterations or complete refurbishments, WEDRAWPLANS prepares coordinated architectural planning and Building Regulations drawing packages across Shepherd’s Bush (W12), Hammersmith &amp; Fulham (W6), Chiswick (W4), Acton (W3), Ealing (W5/W13), Notting Hill and Holland Park (W11), Kensington &amp; Chelsea (W8/SW3), and Richmond and Kew.</p>
               <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-[13px] font-semibold text-[#a34a43]">
+                <Link href="/loft-conversion-plans#loft-project-warbeck" className="underline underline-offset-4">Loft conversion drawings and real roof extension examples</Link>
                 <Link href="/areas/hammersmith-and-fulham" className="underline underline-offset-4">Hammersmith &amp; Fulham drawings</Link>
                 <Link href="/areas/ealing" className="underline underline-offset-4">Ealing drawings</Link>
                 <Link href="/areas/kensington-and-chelsea" className="underline underline-offset-4">Kensington &amp; Chelsea</Link>

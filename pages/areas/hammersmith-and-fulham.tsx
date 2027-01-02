@@ -193,6 +193,7 @@ export default function HammersmithAndFulhamAreaPage() {
                 <h2 id="hf-warbeck-proof" className="mt-2 text-[24px] font-semibold leading-tight text-[#253135]">Warbeck Road: Full architectural refurbishment showcase</h2>
                 <p className="mt-3 text-[13px] leading-7 text-[#586769]">See our 2019 granted loft Certificate of Lawfulness (2019/01824/CLP), proposed rear dormer elevations, loft and ground-floor Building Regulations drawings, construction-progress photography and architectural 3D visualisations. The certificate covers the roof works, not the separate Building Regulations design package.</p>
                 <a href="/case-studies/warbeck-road-hammersmith-fulham-loft-certificate" className="mt-5 inline-flex min-h-11 items-center rounded-full bg-[#a9443f] px-5 py-3 text-[13px] font-bold text-white hover:bg-[#87332f]">View the full Warbeck Road case study →</a>
+                <a href="/loft-conversion-plans#loft-project-warbeck" className="mt-3 block text-[13px] font-semibold text-[#236f7b] underline underline-offset-4">Explore loft conversion drawings for West London homeowners →</a>
               </div>
             </div>
           </section>

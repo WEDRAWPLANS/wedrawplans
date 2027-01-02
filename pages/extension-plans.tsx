@@ -360,6 +360,7 @@ export default function ExtensionPlansPage() {
           </div>
         </section>
         <HomeownerServiceJourney current="extension" quoteAnchor="#extension-quote" />
+        <div className="mx-auto max-w-6xl px-4 pb-6"><p className="rounded-xl border border-[#dce9e4] bg-[#f1f7f5] px-5 py-4 text-sm leading-7 text-slate-700">Extending upwards as well as outwards? Compare our <Link href="/loft-conversion-plans#loft-projects" className="font-semibold text-[#236f7b] underline underline-offset-4">real loft conversion and roof extension drawings</Link>, including <Link href="/loft-conversion-plans#loft-project-the-reddings" className="font-semibold text-[#236f7b] underline underline-offset-4">The Reddings’ combined home transformation</Link>, to plan both stages together.</p></div>
 
         <AllumLaneSiteFeature placement="service" title="Real approved extension drawings — Allum Lane, Elstree" intro="See how front, side and rear additions, integrated glazing, a new roof design and a 45-degree right-of-light study were presented in a coordinated Hertsmere householder planning package." />
 
