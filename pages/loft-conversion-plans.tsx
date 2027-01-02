@@ -250,7 +250,7 @@ export default function LoftConversionPlansPage() {
                 <div className="text-sm font-extrabold">
                   A real WEDRAWPLANS lawful loft scheme
                 </div>
-                <div className="mt-2 text-sm leading-relaxed text-slate-200">Pendle Road, Wandsworth: a 2026 lawful-development certificate demonstrating maximum practical roof-space use, two rooms and a bathroom. <a href="/case-studies/pendle-road-wandsworth-max-space-loft-conversion" className="mt-3 block font-bold text-white underline underline-offset-4">Explore the approved lawful-development drawings</a></div>
+                <div className="mt-2 text-sm leading-relaxed text-slate-200">Pendle Road, Wandsworth: a 2026 lawful-development certificate demonstrating maximum practical roof-space use, two rooms and a bathroom. <a href="/case-studies/pendle-road-wandsworth-max-space-loft-conversion" className="mt-3 block font-bold text-white underline underline-offset-4">Explore the approved lawful-development drawings</a><a href="#loft-projects" className="mt-2 block font-bold text-white underline underline-offset-4">See our loft conversion drawings and roof extension projects on this page ↓</a></div>
               </div>
             </div>
 
@@ -747,7 +747,7 @@ export default function LoftConversionPlansPage() {
         <CoreConversion kind="loft" anchor="#loft-quote"/>
         <CoreFaq kind="loft"/>
               <ApprovalEvidenceStrip
-          slugs={["sutton-loft-conversion-planning-permission-wallington","warbeck-road-hammersmith-fulham-loft-certificate","deans-way-edgware-lawful-loft"]}
+          slugs={["sutton-loft-conversion-planning-permission-wallington","warbeck-road-hammersmith-fulham-loft-certificate","reddings-close-mill-hill-lawful-loft"]}
           title="More approved loft conversions, dormers and roof extensions"
           intro="Explore original WEDRAWPLANS drawings and council outcomes, including our 2026 Sutton rear-dormer planning approval and other approved loft and rooflight projects."
         />
