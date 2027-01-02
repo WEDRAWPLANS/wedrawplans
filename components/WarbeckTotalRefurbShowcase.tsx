@@ -1,5 +1,6 @@
 import { useState } from "react";
 import WarbeckWatermark from "./WarbeckWatermark";
+import WarbeckLoftAnimation from "./WarbeckLoftAnimation";
 
 const BASE = "/images/case-studies/warbeck-road/";
 const COUNCIL = "https://property.lbhf.gov.uk/NECSWS/ES/Presentation/Planning/OnlinePlanning/OnlinePlanningOverview?applicationNumber=2019%2F01824%2FCLP&guid=84f6c954-95ad-4217-af79-803a51dad2e7#";
@@ -156,6 +157,8 @@ export default function WarbeckTotalRefurbShowcase() {
           </div>
         </div>
       </section>
+
+      <WarbeckLoftAnimation />
 
       <section aria-labelledby="warbeck-3d-gallery">
         <h3 id="warbeck-3d-gallery" className="text-[23px] font-semibold text-[#2c383a] sm:text-[29px]">3D Architectural Visualisations</h3>

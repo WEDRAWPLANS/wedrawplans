@@ -493,6 +493,7 @@ export const caseStudies: CaseStudy[] = [
     location: "Wallington, Sutton SM6",
     authority: "London Borough of Sutton",
     reference: "DM2026/00755",
+    councilApplicationUrl: "https://planningregister.sutton.gov.uk/online-applications/applicationDetails.do?activeTab=summary&keyVal=TH19NGKCHXM00",
     year: "2026",
     decisionDate: "3 November 2026",
     service: "Loft conversion with rear dormer, side rooflights, bedroom and en-suite",

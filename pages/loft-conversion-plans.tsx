@@ -8,6 +8,7 @@ import React from "react";
 import Head from "next/head";
 import ApprovalEvidenceStrip from "../components/ApprovalEvidenceStrip";
 import CranbournePromo from "../components/CranbournePromo";
+import LoftProjectShowcase from "../components/LoftProjectShowcase";
 import { submitBoroughLead } from "../lib/submitBoroughLead";
 
 const PHONE_DISPLAY = "020 3654 8508";
@@ -249,7 +250,7 @@ export default function LoftConversionPlansPage() {
                 <div className="text-sm font-extrabold">
                   A real WEDRAWPLANS lawful loft scheme
                 </div>
-                <div className="mt-2 text-sm leading-relaxed text-slate-200">Pendle Road, Wandsworth: a 2026 lawful-development certificate demonstrating maximum practical roof-space use, two rooms and a bathroom. <a href="/case-studies/pendle-road-wandsworth-max-space-loft-conversion" className="mt-3 block font-bold text-white underline underline-offset-4">Explore the approved lawful-development drawings</a></div>
+                <div className="mt-2 text-sm leading-relaxed text-slate-200">Pendle Road, Wandsworth: a 2026 lawful-development certificate demonstrating maximum practical roof-space use, two rooms and a bathroom. <a href="/case-studies/pendle-road-wandsworth-max-space-loft-conversion" className="mt-3 block font-bold text-white underline underline-offset-4">Explore the approved lawful-development drawings</a><a href="#loft-projects" className="mt-2 block font-bold text-white underline underline-offset-4">See our loft conversion drawings and roof extension projects on this page ↓</a></div>
               </div>
             </div>
 
@@ -348,6 +349,7 @@ export default function LoftConversionPlansPage() {
           <div className="mx-auto max-w-6xl px-4 py-6">
             <div className="flex flex-wrap gap-2">
               {[
+                ["Real loft case studies", "#loft-projects"],
                 ["Loft types", "#types"],
                 ["Structural engineering included", "#structure"],
                 ["Planning vs permitted development", "#planning"],
@@ -368,6 +370,8 @@ export default function LoftConversionPlansPage() {
           </div>
         </section>
 
+        <LoftProjectShowcase />
+
         {/* TYPES */}
         <section id="types" className="bg-white">
           <div className="mx-auto max-w-6xl px-4 py-10">
@@ -386,22 +390,26 @@ export default function LoftConversionPlansPage() {
                 {
                   t: "Rooflight loft conversion (Velux)",
                   d:
-                    "The simplest loft type where the roof shape is mostly kept. Great when the existing roof has enough headroom. Still needs correct structural design, insulation build-ups, stair positioning and fire safety planning."
+                    "The simplest loft type where the roof shape is mostly kept. Great when the existing roof has enough headroom. Still needs correct structural design, insulation build-ups, stair positioning and fire safety planning.",
+                  example: { href: "#loft-project-warbeck", label: "Warbeck Road: rooflights alongside a rear dormer" }
                 },
                 {
                   t: "Rear dormer loft conversion",
                   d:
-                    "A rear dormer adds headroom and usable floor area. Common in terraces and semis. The dormer size, set-backs, materials, window positions and neighbour impact must be presented clearly for planning where required."
+                    "A rear dormer adds headroom and usable floor area. Common in terraces and semis. The dormer size, set-backs, materials, window positions and neighbour impact must be presented clearly for planning where required.",
+                  example: { href: "#loft-project-pendle", label: "Pendle Road: rear dormer design drawings" }
                 },
                 {
                   t: "Mansard loft conversion",
                   d:
-                    "Mansards maximise space by altering the roof profile, often used in London terraces. These usually require planning and must be designed carefully to match street character, roof rhythm and local guidance."
+                    "Mansards maximise space by altering the roof profile, often used in London terraces. These usually require planning and must be designed carefully to match street character, roof rhythm and local guidance.",
+                  example: { href: "#loft-project-deans-lane", label: "Deans Lane: mansard roof extension permissions" }
                 },
                 {
                   t: "Hip to gable loft conversion",
                   d:
-                    "Often used on semi-detached homes where the hipped roof limits space. The gable conversion increases volume and usually pairs well with a rear dormer for a larger master suite layout."
+                    "Often used on semi-detached homes where the hipped roof limits space. The gable conversion increases volume and usually pairs well with a rear dormer for a larger master suite layout.",
+                  example: { href: "#loft-project-the-reddings", label: "The Reddings: hip-to-gable roof design" }
                 }
               ].map((x) => (
                 <div key={x.t} className="rounded-2xl border p-6">
@@ -409,6 +417,7 @@ export default function LoftConversionPlansPage() {
                   <div className="mt-2 text-sm leading-relaxed text-slate-700">
                     {x.d}
                   </div>
+                  <a href={x.example.href} className="mt-3 inline-block text-sm font-semibold text-[#236f7b] underline underline-offset-4">{x.example.label} →</a>
                   <div className="mt-4">
                     <button
                       onClick={scrollToForm}
@@ -530,6 +539,7 @@ export default function LoftConversionPlansPage() {
                 >
                   View permitted development and LDC drawings
                 </a>
+                <p className="mt-2 text-sm text-slate-700">Compare the <a href="#loft-project-alnwick" className="font-semibold text-[#236f7b] underline">Alnwick Road certificate</a> and the <a href="#loft-project-deans-way" className="font-semibold text-[#236f7b] underline">Deans Way hip-to-gable certificate</a>.</p>
               </div>
 
               <div className="rounded-2xl border p-6">
@@ -542,6 +552,7 @@ export default function LoftConversionPlansPage() {
                   We design with officer expectations in mind so decisions are
                   easier and faster.
                 </div>
+                <p className="mt-3 text-sm text-slate-700">See how the <a href="#loft-project-blenheim" className="font-semibold text-[#236f7b] underline">Blenheim Gardens dormer gained full planning permission</a> in Sutton.</p>
               </div>
             </div>
 
@@ -573,6 +584,7 @@ export default function LoftConversionPlansPage() {
               Regulations packs are designed to make approval smoother and
               reduce build-stage surprises.
             </p>
+            <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-700">Explore the original technical drawings for <a href="#loft-project-warbeck" className="font-semibold text-[#236f7b] underline">Warbeck Road’s loft and refurbishment</a> and <a href="#loft-project-sunbury" className="font-semibold text-[#236f7b] underline">Sunbury Avenue’s coordinated roof design</a>. For your own project, see our <Link href="/building-regulation-drawings" className="font-semibold text-[#236f7b] underline">Building Regulations drawing service</Link>.</p>
 
             <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
               {[
@@ -743,9 +755,9 @@ export default function LoftConversionPlansPage() {
         <CoreConversion kind="loft" anchor="#loft-quote"/>
         <CoreFaq kind="loft"/>
               <ApprovalEvidenceStrip
-          slugs={["sutton-loft-conversion-planning-permission-wallington","the-reddings-mill-hill-extension-basement-loft","warbeck-road-hammersmith-fulham-loft-certificate","deans-way-edgware-lawful-loft","alnwick-road-eltham-lawful-loft"]}
-          title="Approved loft conversions, dormers and roof extensions"
-          intro="Explore original WEDRAWPLANS drawings and council outcomes, including our 2026 Sutton rear-dormer planning approval and other approved loft and rooflight projects."
+          slugs={["reddings-close-mill-hill-lawful-loft","tithe-walk-mill-hill-loft-conversion"]}
+          title="More approved loft conversions, dormers and roof extensions"
+          intro="Explore more WEDRAWPLANS loft projects and recorded council outcomes, including other rooflight, rear dormer and permitted-development designs."
         />
       <CranbournePromo context="Loft conversions" />
         <IntentAreaDirectory context="loft" />
