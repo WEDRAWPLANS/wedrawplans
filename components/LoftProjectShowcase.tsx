@@ -1,0 +1,178 @@
+import Link from "next/link";
+import ProjectMediaSlider from "./ProjectMediaSlider";
+import { caseStudyBySlug, type CaseStudy } from "../data/caseStudies";
+import barnetApprovals from "../data/barnetApprovalSamples.json";
+
+type Drawing = NonNullable<CaseStudy["galleryImages"]>[number];
+
+function select(project: CaseStudy, filenames: string[]): Drawing[] {
+  const drawings = project.galleryImages || [];
+  return filenames.flatMap(file => drawings.filter(drawing => drawing.src.endsWith("/" + file)));
+}
+
+const pendle = caseStudyBySlug["pendle-road-wandsworth-max-space-loft-conversion"];
+const alnwick = caseStudyBySlug["alnwick-road-eltham-lawful-loft"];
+const reddings = caseStudyBySlug["the-reddings-mill-hill-extension-basement-loft"];
+const sunbury = caseStudyBySlug["sunbury-avenue-mill-hill-side-rear-extension"];
+const sunburyBase = "/images/case-studies/sunbury-avenue-extension/full-sheets/";
+const sunburySheets: Drawing[] = [
+  {src: sunburyBase + "sunbury-br07.webp", alt: "Original WEDRAWPLANS Sunbury Avenue loft services drawing", caption: "BR07 · Preliminary loft services plan"},
+  {src: sunburyBase + "sunbury-br13.webp", alt: "Original WEDRAWPLANS Sunbury Avenue proposed front elevation", caption: "BR13 · Proposed front elevation"},
+  {src: sunburyBase + "sunbury-br11.webp", alt: "Original WEDRAWPLANS Sunbury Avenue proposed right-side elevation", caption: "BR11 · Proposed right-side elevation"},
+  {src: sunburyBase + "sunbury-br14.webp", alt: "Original WEDRAWPLANS Sunbury Avenue proposed left-side elevation", caption: "BR14 · Proposed left-side elevation"},
+];
+
+type Feature = {
+  id: string;
+  project: CaseStudy;
+  heading: string;
+  type: string;
+  intro: string;
+  design: string[];
+  evidence: string;
+  takeaway: string;
+  areaLabel: string;
+  drawings: Drawing[];
+  outcome?: string;
+};
+
+const features: Feature[] = [
+  {
+    id: "pendle",
+    project: pendle,
+    heading: "Pendle Road, Wandsworth SW16 – maximum roof-space dormer loft",
+    type: "Rear dormer · Two loft bedrooms and bathroom",
+    intro: "How much useful living space can a rear dormer create? Our Pendle Road architectural design shows a new loft arrangement with two bedrooms, a bathroom and three front-slope rooflights, designed to make practical use of the existing roof.",
+    design: ["Existing and proposed 3D roof views explain the external change.", "Proposed floor plans coordinate room layouts, daylight and stair access.", "The original roof-volume drawing records 33.42 m³ against the 40 m³ allowance stated for this property."],
+    evidence: "Wandsworth issued the proposed Lawful Development Certificate on 25 November 2026 (PA2026/0478/CLP). It relates to the certified design and conditions, not Building Regulations approval or proof of construction.",
+    takeaway: "A dormer can make otherwise awkward sloping roof space usable. The appropriate volume calculation and planning route depend on the individual property and its planning history.",
+    areaLabel: "Loft drawings in Wandsworth",
+    drawings: select(pendle, ["drawing-01.webp","drawing-00.webp","drawing-06.webp","drawing-04.webp","drawing-05.webp","drawing-08.webp","drawing-02.webp","drawing-03.webp","drawing-07.webp"])
+  },
+  {
+    id: "alnwick",
+    project: alnwick,
+    heading: "Alnwick Road, Eltham SE12 – gable-end and rear dormer loft",
+    type: "Gable-end roof alteration · Rear dormer · Three front rooflights",
+    intro: "This Eltham homeowner project shows how a windowed gable end, rear dormer and three front rooflights can be coordinated in one roof-conversion drawing package. Compare the existing roof profile with the proposed elevations and internal arrangement.",
+    design: ["Proposed and existing elevations show the relationship between the gable and dormer.", "The proposed first-floor, loft and roof plans show the arrangement across levels.", "The original historic roof-volume sheet explains the assessment made for the submitted scheme."],
+    evidence: "Royal Borough of Greenwich granted a Lawful Development Certificate on 28 February 2017 (17/0035/CP). This is confirmation of that specific proposal's lawfulness, not a general approval for neighbouring homes.",
+    takeaway: "A similar house may benefit from a gable-end or rear dormer design, but existing roof geometry, prior alterations and local planning constraints need to be reviewed before relying on permitted development.",
+    areaLabel: "Loft drawings in Greenwich",
+    drawings: select(alnwick, ["04.webp","03.webp","01.webp","02.webp","05.webp","06.webp"])
+  },
+  {
+    id: "the-reddings",
+    project: reddings,
+    heading: "The Reddings, Mill Hill NW7 – hip-to-gable loft and complete home transformation",
+    type: "Hip-to-gable · Rear dormer · Juliette balcony",
+    intro: "A completed Mill Hill home transformation demonstrates how a loft conversion can be integrated with a more extensive renovation. The separate roof enlargement included a hip-to-gable alteration, rear dormer and three front rooflights, coordinated with extensions and basement accommodation.",
+    design: ["Original 3D roof and building views explain the combined architectural design.", "Proposed loft plans, rafter and joist plans, roof sections and elevations show how the roof-space design was developed.", "Completed-home photography shows the wider home-improvement project."],
+    evidence: "Barnet granted householder planning permission for the extension and basement works (18/7533/HSE). The associated roof enlargement was separately certified under 18/4693/192.",
+    takeaway: "When extending multiple floors, coordinating stairs, roof layout, structural design and the different consent routes early can avoid conflicting design information.",
+    areaLabel: "Loft drawings in Barnet",
+    drawings: select(reddings, ["3d-aerial.jpg","3d-rear.jpg","full-sheet-04.webp","full-sheet-05.webp","full-sheet-06.webp","full-sheet-07.webp","full-sheet-11.webp","after.jpg","before-20261102.jpg"])
+  },
+  {
+    id: "sunbury",
+    project: sunbury,
+    heading: "Sunbury Avenue, Mill Hill NW7 – a substantial loft and roof redesign",
+    type: "Loft and roof redesign · Coordinated whole-house improvement",
+    intro: "Sunbury Avenue illustrates how the roof can be considered as part of a larger family-home redesign. The loft and roof drawings sit alongside successive side and rear extension proposals, allowing the accommodation, staircase and building form to be considered together.",
+    design: ["The original loft and roof design sheet illustrates the proposed roof arrangement.", "Preliminary technical sheets show loft services and the relationship with the proposed external elevations.", "The full case study includes the original 3D walkthroughs and planning history."],
+    evidence: "Barnet granted the combined side and rear extension under 22/3075/HSE on 3 August 2022. The wider roof and loft design is a design study, not evidence of separate loft planning consent or Building Control sign-off.",
+    takeaway: "For a larger renovation, assess the scope of the roof extension separately and agree the planning and Building Regulations drawing stages before construction.",
+    areaLabel: "Architectural drawings in Mill Hill and Barnet",
+    outcome: "Side and rear extension permission granted · Loft design study",
+    drawings: [...select(sunbury, ["design-loft-roof.webp"]), ...sunburySheets, ...select(sunbury, ["proposed-elevations.webp","existing-elevations.webp","existing-plans.webp"])]
+  }
+];
+
+const quoteClass = "inline-flex min-h-11 items-center justify-center rounded-full bg-[#236f7b] px-5 py-3 text-center text-sm font-bold text-white hover:bg-[#195860]";
+const linkClass = "inline-flex min-h-11 items-center font-semibold text-[#236f7b] underline underline-offset-4";
+const deansLane = barnetApprovals.filter(record => record.location === "Deans Lane, Edgware HA8").sort((a, b) => a.date.localeCompare(b.date));
+const dateLabel = (date: string) => new Date(date + "T12:00:00Z").toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"});
+
+export default function LoftProjectShowcase() {
+  return (
+    <section id="loft-projects" aria-labelledby="loft-projects-title" className="scroll-mt-40 border-y border-[#dce9e4] bg-[#f1f7f5] py-10 sm:py-14">
+      <div className="mx-auto max-w-6xl min-w-0 px-4 lg:px-6">
+        <div className="max-w-4xl">
+          <p className="text-xs font-bold uppercase tracking-[.14em] text-[#26755b]">Original WEDRAWPLANS architectural drawings</p>
+          <h2 id="loft-projects-title" className="mt-2 text-2xl font-extrabold tracking-tight text-[#203d42] sm:text-3xl">Real London loft conversions and roof extension case studies</h2>
+          <p className="mt-3 text-sm leading-7 text-slate-700 sm:text-base">Explore our rear dormer, gable-end and hip-to-gable loft conversion designs in Wandsworth, Greenwich and Barnet. Each illustrated case study shows how the architectural plans address space, headroom, stair access or roof form, with recorded council decisions where applicable. Compare the original drawings to help decide what could work for your own home.</p>
+        </div>
+        <nav aria-label="Loft case studies" className="mb-7 mt-5 flex flex-wrap gap-2">
+          {[["Pendle Road","pendle"],["Alnwick Road","alnwick"],["The Reddings","the-reddings"],["Sunbury Avenue","sunbury"],["Deans Lane roof extensions","deans-lane"]].map(([name,id]) => (
+            <a key={id} href={"#loft-project-" + id} className="rounded-full border border-[#c9ded5] bg-white px-4 py-2 text-sm font-semibold text-[#286b70] hover:bg-[#e3f0e9]">{name}</a>
+          ))}
+        </nav>
+        <div className="space-y-7 sm:space-y-9">
+          {features.map(feature => (
+            <article key={feature.id} id={"loft-project-" + feature.id} aria-labelledby={"loft-title-" + feature.id} className="min-w-0 scroll-mt-44 overflow-hidden rounded-[20px] border border-[#d7e5df] bg-white shadow-sm">
+              <header className="border-b border-[#dce9e4] bg-[#eaf4ee] px-4 py-5 sm:px-6">
+                <p className="text-xs font-bold text-[#26755b]">{feature.type}</p>
+                <h3 id={"loft-title-" + feature.id} className="mt-2 text-xl font-bold leading-tight text-[#203d42] sm:text-[26px]">{feature.heading}</h3>
+                <p className="mt-3 max-w-4xl text-sm leading-7 text-slate-700">{feature.intro}</p>
+              </header>
+              <div className="grid min-w-0 items-start gap-5 p-3 sm:p-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+                <div className="min-w-0">
+                  <ProjectMediaSlider projects={[{...feature.project, galleryImages: feature.drawings, outcome: feature.outcome ?? feature.project.outcome}]} mode="project" />
+                </div>
+                <div className="min-w-0 space-y-4 px-1 py-1 text-sm leading-6 text-slate-700">
+                  <div>
+                    <h4 className="font-bold text-[#24494c]">What the drawings show</h4>
+                    <ul className="mt-2 list-disc space-y-2 pl-5">{feature.design.map(detail => <li key={detail}>{detail}</li>)}</ul>
+                  </div>
+                  <div className="rounded-xl border border-[#c8ded5] bg-[#f2f8f4] p-4">
+                    <h4 className="font-bold text-[#245b41]">Recorded planning outcome</h4>
+                    <p className="mt-1">{feature.evidence}</p>
+                    {feature.project.councilApplicationUrl && <a href={feature.project.councilApplicationUrl} className={linkClass} target="_blank" rel="noopener noreferrer">View official council record ↗</a>}
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-[#24494c]">What it means for your home</h4>
+                    <p className="mt-1">{feature.takeaway}</p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+                    <Link href={"/case-studies/" + feature.project.slug} className={linkClass}>Explore the full case study →</Link>
+                    <Link href={feature.project.relatedArea} className={linkClass}>{feature.areaLabel}</Link>
+                  </div>
+                  <a href="#loft-quote" className={quoteClass}>Get your fixed-fee loft drawing quote</a>
+                </div>
+              </div>
+            </article>
+          ))}
+          <article id="loft-project-deans-lane" aria-labelledby="deans-lane-title" className="scroll-mt-44 overflow-hidden rounded-[20px] border border-[#d7e5df] bg-white shadow-sm">
+            <header className="border-b border-[#dce9e4] bg-[#eaf4ee] px-4 py-5 sm:px-6">
+              <p className="text-xs font-bold text-[#26755b]">Roof enlargement and development experience · Edgware HA8</p>
+              <h3 id="deans-lane-title" className="mt-2 text-xl font-bold text-[#203d42] sm:text-[26px]">Deans Lane, Barnet – four roof extension planning permissions</h3>
+              <p className="mt-3 max-w-4xl text-sm leading-7 text-slate-700">Our recorded Deans Lane planning portfolio illustrates a different type of roof-space development: first-floor additions and mansard roof extensions creating self-contained flats. Unlike an ordinary domestic loft conversion, such proposals need an assessment of the wider building, access, roof form and planning requirements. Explore the four recorded decisions below.</p>
+            </header>
+            <div className="p-4 sm:p-6">
+              <div className="grid gap-3 sm:grid-cols-2">
+                {deansLane.map(record => (
+                  <article key={record.ref} className="rounded-xl border border-[#dce7e4] p-4">
+                    <p className="text-xs font-bold text-[#26755b]">{record.outcome} · {dateLabel(record.date)}</p>
+                    <h4 className="mt-2 font-semibold text-[#24494c]">{record.scope}</h4>
+                    <p className="mt-2 text-sm text-slate-600">Barnet Council · {record.ref}</p>
+                    <a href={record.council} target="_blank" rel="noopener noreferrer" className={linkClass}>Council application documents ↗</a>
+                  </article>
+                ))}
+              </div>
+              <p className="mt-4 text-sm leading-6 text-slate-600">These are four historic planning decisions, not evidence of completed construction. Each permission relates to its own recorded scheme.</p>
+              <div className="mt-3 flex flex-wrap items-center gap-4">
+                <a href="#loft-quote" className={quoteClass}>Discuss your roof extension</a>
+                <Link href="/areas/barnet" className={linkClass}>Explore our Barnet architectural services</Link>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div className="mt-7 rounded-2xl border border-[#c8ded5] bg-white p-5 sm:p-6">
+          <h3 className="text-lg font-bold text-[#203d42]">From initial loft design to planning and technical drawings</h3>
+          <p className="mt-2 max-w-4xl text-sm leading-7 text-slate-700">Whether you are considering a rear dormer, hip-to-gable conversion, mansard or a larger roof extension, share your property address and brief so we can assess the appropriate route. We will agree the scope of your <Link href="/planning-drawings" className="font-semibold text-[#236f7b] underline">planning drawings</Link> or <Link href="/lawful-development-certificate-drawings" className="font-semibold text-[#236f7b] underline">Lawful Development Certificate drawings</Link>, and the separate <Link href="/building-regulation-drawings" className="font-semibold text-[#236f7b] underline">Building Regulations drawings</Link> and structural engineering coordination where needed.</p>
+          <a href="#loft-quote" className={"mt-4 " + quoteClass}>Get a fixed-fee quote for your own loft conversion</a>
+        </div>
+      </div>
+    </section>
+  );
+}
