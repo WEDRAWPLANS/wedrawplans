@@ -747,9 +747,9 @@ export default function LoftConversionPlansPage() {
         <CoreConversion kind="loft" anchor="#loft-quote"/>
         <CoreFaq kind="loft"/>
               <ApprovalEvidenceStrip
-          slugs={["sutton-loft-conversion-planning-permission-wallington","warbeck-road-hammersmith-fulham-loft-certificate","reddings-close-mill-hill-lawful-loft"]}
+          slugs={["warbeck-road-hammersmith-fulham-loft-certificate","reddings-close-mill-hill-lawful-loft","tithe-walk-mill-hill-loft-conversion"]}
           title="More approved loft conversions, dormers and roof extensions"
-          intro="Explore original WEDRAWPLANS drawings and council outcomes, including our 2026 Sutton rear-dormer planning approval and other approved loft and rooflight projects."
+          intro="Explore more WEDRAWPLANS loft projects and recorded council outcomes, including other rooflight, rear dormer and permitted-development designs."
         />
       <CranbournePromo context="Loft conversions" />
         <IntentAreaDirectory context="loft" />
