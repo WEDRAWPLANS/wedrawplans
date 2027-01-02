@@ -19,7 +19,6 @@ export default function WarbeckLoftAnimation({ wide = false }: { wide?: boolean 
       <figcaption className="px-4 py-4 sm:px-5 md:order-2 lg:px-7 lg:py-6">
         <h4 id="warbeck-loft-animation-title" className="text-lg font-bold tracking-tight text-[#203d42] sm:text-xl">Proposed loft suite – 3D animation</h4>
         <p className="mt-2 text-sm leading-6 text-slate-700">Explore the proposed bedroom, en-suite, storage and stair arrangement from different angles.</p>
-        <p className="mt-3 text-xs leading-5 text-slate-600">42-second silent WEDRAWPLANS architectural design animation. Illustrated proposal, not footage of the completed conversion.</p>
         {wide && <a href="#loft-quote" className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-[#236f7b] px-5 py-3 text-center text-sm font-bold text-white hover:bg-[#195860]">Discuss your loft conversion</a>}
       </figcaption>
       <div className="mx-auto min-w-0 w-full max-w-[480px] justify-self-center md:order-1">{video}</div>
