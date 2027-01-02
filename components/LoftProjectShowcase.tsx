@@ -14,6 +14,7 @@ const pendle = caseStudyBySlug["pendle-road-wandsworth-max-space-loft-conversion
 const alnwick = caseStudyBySlug["alnwick-road-eltham-lawful-loft"];
 const reddings = caseStudyBySlug["the-reddings-mill-hill-extension-basement-loft"];
 const sunbury = caseStudyBySlug["sunbury-avenue-mill-hill-side-rear-extension"];
+const deansWay = caseStudyBySlug["deans-way-edgware-lawful-loft"];
 const sunburyBase = "/images/case-studies/sunbury-avenue-extension/full-sheets/";
 const sunburySheets: Drawing[] = [
   {src: sunburyBase + "sunbury-br07.webp", alt: "Original WEDRAWPLANS Sunbury Avenue loft services drawing", caption: "BR07 · Preliminary loft services plan"},
@@ -34,6 +35,7 @@ type Feature = {
   areaLabel: string;
   drawings: Drawing[];
   outcome?: string;
+  councilRefs?: string[];
 };
 
 const features: Feature[] = [
@@ -71,6 +73,7 @@ const features: Feature[] = [
     evidence: "Barnet granted householder planning permission for the extension and basement works (18/7533/HSE). The associated roof enlargement was separately certified under 18/4693/192.",
     takeaway: "When extending multiple floors, coordinating stairs, roof layout, structural design and the different consent routes early can avoid conflicting design information.",
     areaLabel: "Loft drawings in Barnet",
+    councilRefs: ["18/7533/HSE", "18/4693/192"],
     drawings: select(reddings, ["3d-aerial.jpg","3d-rear.jpg","full-sheet-04.webp","full-sheet-05.webp","full-sheet-06.webp","full-sheet-07.webp","full-sheet-11.webp","after.jpg","before-20261102.jpg"])
   },
   {
@@ -83,8 +86,22 @@ const features: Feature[] = [
     evidence: "Barnet granted the combined side and rear extension under 22/3075/HSE on 3 August 2022. The wider roof and loft design is a design study, not evidence of separate loft planning consent or Building Control sign-off.",
     takeaway: "For a larger renovation, assess the scope of the roof extension separately and agree the planning and Building Regulations drawing stages before construction.",
     areaLabel: "Architectural drawings in Mill Hill and Barnet",
+    councilRefs: ["22/3075/HSE"],
     outcome: "Side and rear extension permission granted · Loft design study",
     drawings: [...select(sunbury, ["design-loft-roof.webp"]), ...sunburySheets, ...select(sunbury, ["proposed-elevations.webp","existing-elevations.webp","existing-plans.webp"])]
+  },
+  {
+    id: "deans-way",
+    project: deansWay,
+    heading: "Deans Way, Edgware HA8 – lawful hip-to-gable and rear dormer",
+    type: "Hip-to-gable roof enlargement · Rear dormer · Side window",
+    intro: "This Edgware homeowner project demonstrates a roof-extension approach for a hipped roof: convert the hip to a gable, add a rear dormer and introduce a side window to facilitate the loft conversion. WEDRAWPLANS prepared the existing and proposed roof and elevation drawings and supported the lawful-development application.",
+    design: ["Hip-to-gable alteration changes the sloping end of the roof to increase useful roof space.", "The rear dormer forms part of the certified roof extension.", "The side window was shown in the proposal; the arrangement is specific to this property."],
+    evidence: "Barnet granted a proposed Lawful Development Certificate on 28 December 2016 (16/7026/192). It certifies the recorded proposal, rather than granting full planning permission or confirming construction.",
+    takeaway: "A hip-to-gable and dormer combination can be a useful design route for a suitable house. Have the actual roof form, previous roof enlargements, permitted-development restrictions and window positions assessed before proceeding.",
+    areaLabel: "Loft conversion drawings in Edgware and Barnet",
+    councilRefs: ["16/7026/192"],
+    drawings: []
   }
 ];
 
@@ -100,10 +117,10 @@ export default function LoftProjectShowcase() {
         <div className="max-w-4xl">
           <p className="text-xs font-bold uppercase tracking-[.14em] text-[#26755b]">Original WEDRAWPLANS architectural drawings</p>
           <h2 id="loft-projects-title" className="mt-2 text-2xl font-extrabold tracking-tight text-[#203d42] sm:text-3xl">Real London loft conversions and roof extension case studies</h2>
-          <p className="mt-3 text-sm leading-7 text-slate-700 sm:text-base">Explore our rear dormer, gable-end and hip-to-gable loft conversion designs in Wandsworth, Greenwich and Barnet. Each illustrated case study shows how the architectural plans address space, headroom, stair access or roof form, with recorded council decisions where applicable. Compare the original drawings to help decide what could work for your own home.</p>
+          <p className="mt-3 text-sm leading-7 text-slate-700 sm:text-base">Explore our rear dormer, gable-end and hip-to-gable loft conversion designs in Wandsworth, Greenwich and Barnet. Each case study shows how the architectural plans address space, headroom, stair access or roof form, with recorded council decisions where applicable. Compare the available original drawings and council records to help decide what could work for your own home.</p>
         </div>
         <nav aria-label="Loft case studies" className="mb-7 mt-5 flex flex-wrap gap-2">
-          {[["Pendle Road","pendle"],["Alnwick Road","alnwick"],["The Reddings","the-reddings"],["Sunbury Avenue","sunbury"],["Deans Lane roof extensions","deans-lane"]].map(([name,id]) => (
+          {[["Pendle Road","pendle"],["Alnwick Road","alnwick"],["The Reddings","the-reddings"],["Sunbury Avenue","sunbury"],["Deans Way","deans-way"],["Deans Lane roof extensions","deans-lane"]].map(([name,id]) => (
             <a key={id} href={"#loft-project-" + id} className="rounded-full border border-[#c9ded5] bg-white px-4 py-2 text-sm font-semibold text-[#286b70] hover:bg-[#e3f0e9]">{name}</a>
           ))}
         </nav>
@@ -117,17 +134,32 @@ export default function LoftProjectShowcase() {
               </header>
               <div className="grid min-w-0 items-start gap-5 p-3 sm:p-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
                 <div className="min-w-0">
-                  <ProjectMediaSlider projects={[{...feature.project, galleryImages: feature.drawings, outcome: feature.outcome ?? feature.project.outcome}]} mode="project" />
+                  {feature.drawings.length ? (
+                    <ProjectMediaSlider projects={[{...feature.project, galleryImages: feature.drawings, outcome: feature.outcome ?? feature.project.outcome}]} mode="project" />
+                  ) : (
+                    <div className="flex min-h-[290px] flex-col justify-center rounded-2xl border border-[#c8ded5] bg-[#f2f8f4] p-6 sm:p-8">
+                      <p className="text-sm font-bold text-[#26755b]">{feature.project.authority}</p>
+                      <h4 className="mt-3 text-2xl font-bold tracking-tight text-[#203d42]">Lawful Development Certificate granted</h4>
+                      <dl className="mt-5 grid gap-4 text-sm text-slate-700 sm:grid-cols-2">
+                        <div><dt className="font-bold">Application reference</dt><dd>{feature.project.reference}</dd></div>
+                        <div><dt className="font-bold">Decision date</dt><dd>{feature.project.decisionDate}</dd></div>
+                        <div className="sm:col-span-2"><dt className="font-bold">Certified proposal</dt><dd>{feature.project.summary}</dd></div>
+                      </dl>
+                      <p className="mt-4 text-sm leading-6 text-slate-700">See the original submitted drawings and decision in the official council documents.</p>
+                      {barnetApprovals.filter(record => feature.councilRefs?.includes(record.ref) && record.council).map(record => <a key={record.ref} href={record.council} className={"mt-2 " + linkClass} target="_blank" rel="noopener noreferrer">Official council drawings and decision ↗</a>)}
+                    </div>
+                  )}
                 </div>
                 <div className="min-w-0 space-y-4 px-1 py-1 text-sm leading-6 text-slate-700">
                   <div>
-                    <h4 className="font-bold text-[#24494c]">What the drawings show</h4>
+                    <h4 className="font-bold text-[#24494c]">{feature.drawings.length ? "What the drawings show" : "What the certified proposal includes"}</h4>
                     <ul className="mt-2 list-disc space-y-2 pl-5">{feature.design.map(detail => <li key={detail}>{detail}</li>)}</ul>
                   </div>
                   <div className="rounded-xl border border-[#c8ded5] bg-[#f2f8f4] p-4">
                     <h4 className="font-bold text-[#245b41]">Recorded planning outcome</h4>
                     <p className="mt-1">{feature.evidence}</p>
                     {feature.project.councilApplicationUrl && <a href={feature.project.councilApplicationUrl} className={linkClass} target="_blank" rel="noopener noreferrer">View official council record ↗</a>}
+                    {!!feature.drawings.length && barnetApprovals.filter(record => feature.councilRefs?.includes(record.ref) && record.council).map(record => <a key={record.ref} href={record.council} className={"mr-3 " + linkClass} target="_blank" rel="noopener noreferrer">Council record {record.ref} ↗</a>)}
                   </div>
                   <div>
                     <h4 className="font-bold text-[#24494c]">What it means for your home</h4>
