@@ -7,10 +7,11 @@ type Drawing = NonNullable<CaseStudy["galleryImages"]>[number];
 
 function select(project: CaseStudy, filenames: string[]): Drawing[] {
   const drawings = project.galleryImages || [];
-  return filenames.flatMap(file => drawings.filter(drawing => drawing.src.endsWith("/" + file)));
+  return filenames.flatMap(file => drawings.filter(drawing => drawing.src.endsWith("/" + file))).map(drawing => ({...drawing, caption: drawing.caption.replace(/^Drawing \d+\s*·\s*/, "")}));
 }
 
 const pendle = caseStudyBySlug["pendle-road-wandsworth-max-space-loft-conversion"];
+const wallington = caseStudyBySlug["sutton-loft-conversion-planning-permission-wallington"];
 const alnwick = caseStudyBySlug["alnwick-road-eltham-lawful-loft"];
 const reddings = caseStudyBySlug["the-reddings-mill-hill-extension-basement-loft"];
 const sunbury = caseStudyBySlug["sunbury-avenue-mill-hill-side-rear-extension"];
@@ -50,6 +51,18 @@ const features: Feature[] = [
     takeaway: "A dormer can make otherwise awkward sloping roof space usable. The appropriate volume calculation and planning route depend on the individual property and its planning history.",
     areaLabel: "Loft drawings in Wandsworth",
     drawings: select(pendle, ["drawing-01.webp","drawing-00.webp","drawing-06.webp","drawing-04.webp","drawing-05.webp","drawing-08.webp","drawing-02.webp","drawing-03.webp","drawing-07.webp"])
+  },
+  {
+    id: "blenheim",
+    project: wallington,
+    heading: "Blenheim Gardens, Wallington SM6 – approved rear dormer loft conversion",
+    type: "Rear dormer · Side rooflights · Bedroom and en-suite",
+    intro: "This recently approved Sutton project shows how an underused loft above an existing upper-floor flat can provide a new bedroom, en-suite and eaves storage. The property lies within an Area of Special Local Character, so the roof changes had to be considered in the context of the existing building and surrounding street.",
+    design: ["The original existing and proposed 3D views illustrate the rear dormer and side rooflights.", "The approved loft plan shows the bedroom, en-suite, retained eaves storage and stair access.", "Existing and proposed elevations and sections explain the roof alteration and its relationship to the building."],
+    evidence: "Sutton Council granted full planning permission on 3 November 2026 (DM2026/00755). The delegated report found the dormer and rooflights sympathetic to the roof form and acceptable within the Area of Special Local Character. The permission is subject to its approved-plan, external-materials and fire-safety conditions; Building Regulations remain separate.",
+    takeaway: "An upper-floor flat may require planning permission for a roof enlargement even where a similar dwellinghouse might qualify for permitted development. Clear existing and proposed drawings help establish the relationship with the building and surrounding area.",
+    areaLabel: "Loft planning drawings in Sutton and Wallington",
+    drawings: select(wallington, ["drawing-01-3d-before-after.webp","drawing-02-proposed-loft-and-roof.webp","drawing-03-proposed-elevations.webp","drawing-04-existing-proposed-sections.webp","drawing-05-proposed-floor-plans.webp","drawing-06-existing-loft-and-roof.webp","drawing-07-existing-floor-plans.webp","drawing-08-existing-elevations.webp"])
   },
   {
     id: "alnwick",
@@ -112,21 +125,21 @@ const dateLabel = (date: string) => new Date(date + "T12:00:00Z").toLocaleDateSt
 
 export default function LoftProjectShowcase() {
   return (
-    <section id="loft-projects" aria-labelledby="loft-projects-title" className="scroll-mt-40 border-y border-[#dce9e4] bg-[#f1f7f5] py-10 sm:py-14">
+    <section id="loft-projects" aria-labelledby="loft-projects-title" className="scroll-mt-[310px] sm:scroll-mt-[280px] border-y border-[#dce9e4] bg-[#f1f7f5] py-10 sm:py-14">
       <div className="mx-auto max-w-6xl min-w-0 px-4 lg:px-6">
         <div className="max-w-4xl">
           <p className="text-xs font-bold uppercase tracking-[.14em] text-[#26755b]">Original WEDRAWPLANS architectural drawings</p>
           <h2 id="loft-projects-title" className="mt-2 text-2xl font-extrabold tracking-tight text-[#203d42] sm:text-3xl">Real London loft conversions and roof extension case studies</h2>
-          <p className="mt-3 text-sm leading-7 text-slate-700 sm:text-base">Explore our rear dormer, gable-end and hip-to-gable loft conversion designs in Wandsworth, Greenwich and Barnet. Each case study shows how the architectural plans address space, headroom, stair access or roof form, with recorded council decisions where applicable. Compare the available original drawings and council records to help decide what could work for your own home.</p>
+          <p className="mt-3 text-sm leading-7 text-slate-700 sm:text-base">Explore our rear dormer, gable-end and hip-to-gable loft conversion designs in Wandsworth, Sutton, Greenwich and Barnet. Each case study shows how the architectural plans address space, headroom, stair access or roof form, with recorded council decisions where applicable. Compare the available original drawings and council records to help decide what could work for your own home.</p>
         </div>
         <nav aria-label="Loft case studies" className="mb-7 mt-5 flex flex-wrap gap-2">
-          {[["Pendle Road","pendle"],["Alnwick Road","alnwick"],["The Reddings","the-reddings"],["Sunbury Avenue","sunbury"],["Deans Way","deans-way"],["Deans Lane roof extensions","deans-lane"]].map(([name,id]) => (
+          {[["Pendle Road","pendle"],["Blenheim Gardens","blenheim"],["Alnwick Road","alnwick"],["The Reddings","the-reddings"],["Sunbury Avenue","sunbury"],["Deans Way","deans-way"],["Deans Lane roof extensions","deans-lane"]].map(([name,id]) => (
             <a key={id} href={"#loft-project-" + id} className="rounded-full border border-[#c9ded5] bg-white px-4 py-2 text-sm font-semibold text-[#286b70] hover:bg-[#e3f0e9]">{name}</a>
           ))}
         </nav>
         <div className="space-y-7 sm:space-y-9">
           {features.map(feature => (
-            <article key={feature.id} id={"loft-project-" + feature.id} aria-labelledby={"loft-title-" + feature.id} className="min-w-0 scroll-mt-44 overflow-hidden rounded-[20px] border border-[#d7e5df] bg-white shadow-sm">
+            <article key={feature.id} id={"loft-project-" + feature.id} aria-labelledby={"loft-title-" + feature.id} className="min-w-0 scroll-mt-[310px] sm:scroll-mt-[280px] overflow-hidden rounded-[20px] border border-[#d7e5df] bg-white shadow-sm">
               <header className="border-b border-[#dce9e4] bg-[#eaf4ee] px-4 py-5 sm:px-6">
                 <p className="text-xs font-bold text-[#26755b]">{feature.type}</p>
                 <h3 id={"loft-title-" + feature.id} className="mt-2 text-xl font-bold leading-tight text-[#203d42] sm:text-[26px]">{feature.heading}</h3>
@@ -174,7 +187,7 @@ export default function LoftProjectShowcase() {
               </div>
             </article>
           ))}
-          <article id="loft-project-deans-lane" aria-labelledby="deans-lane-title" className="scroll-mt-44 overflow-hidden rounded-[20px] border border-[#d7e5df] bg-white shadow-sm">
+          <article id="loft-project-deans-lane" aria-labelledby="deans-lane-title" className="scroll-mt-[310px] sm:scroll-mt-[280px] overflow-hidden rounded-[20px] border border-[#d7e5df] bg-white shadow-sm">
             <header className="border-b border-[#dce9e4] bg-[#eaf4ee] px-4 py-5 sm:px-6">
               <p className="text-xs font-bold text-[#26755b]">Roof enlargement and development experience · Edgware HA8</p>
               <h3 id="deans-lane-title" className="mt-2 text-xl font-bold text-[#203d42] sm:text-[26px]">Deans Lane, Barnet – four roof extension planning permissions</h3>
